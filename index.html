@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="use-iframe" content="true">
 <meta name="html-box-height-mode" content="auto">
-<meta name="description" content="得物个卖首页交互原型。在按类聚合、单品直达、混排三种布局下，切换机会为主和商品为主，比较六种首页方案。">
-<title>得物个卖首页 · 经营机会六种方案对比</title>
+<meta name="description" content="得物个卖中心首页交互原型。实时交易数据与订单、仓发、商品状态联动，点击管理入口查看全部或按状态查看明细。">
+<title>得物个卖首页 · 经营过程数据联动</title>
 <style>
 :root{color-scheme:light;--ink:#102725;--muted:#627572;--deep:#06645d;--line:#e4ecea;--mint:#e6f7f3;--paper:#f4f7f7;--white:#fff;--hot:#006d63;--money:#27705d}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}button:disabled{cursor:default}[hidden]{display:none!important}h1,h2,h3,p{margin:0}.shell{max-width:1000px;margin:auto;background:#eef4f2;border:1px solid #e0e9e6;border-radius:25px;padding:26px;display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,430px);gap:25px;align-items:start}
@@ -188,7 +188,7 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
 .system-bar{background:var(--overview-start)}
 .system-bar .status{font-size:14px;font-weight:600;color:#080809}
 .system-bar .status-right{font-size:12px}
-/* Only merchant controls stick to the handset. The period selector belongs to the scrolling metrics. */
+/* Only merchant controls stick to the handset. */
 .phone-scroll>.account{position:sticky;top:0;z-index:2;height:var(--seller-height);padding:4px 14px 6px 20px;background:linear-gradient(#fff,var(--header-seam));border-bottom:1px solid #e9f0f2}
 .account .account-top{
  display:grid;grid-template-columns:46px max-content minmax(0,1fr) auto;grid-template-rows:28px 23px;
@@ -216,27 +216,16 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
 .account-top .nav-action{position:relative;width:32px;min-height:28px;padding:3px}
 .account-top .topicon{width:22px;height:22px;color:#050507;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .unread-badge{background:var(--notice);right:-2px;top:-1px;font-size:10px;font-weight:500;line-height:13px;min-width:15px;height:15px}
-.trade-data{padding:4px var(--overview-gutter) 9px;background:linear-gradient(var(--header-seam),#f1fcfc 42%,var(--surface) 98%)}
-.trade-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 2px}
-.trade-period{display:block;color:var(--secondary);font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums}
-.trade-period-picker.period{margin-inline-start:auto;background:#e9f1f3;border-radius:4px;gap:0}
-.trade-period-picker.period button{min-height:20px;padding:2px 8px;font-size:11px;font-weight:400;line-height:16px;border-radius:3px;color:#737380}
-.trade-period-picker.period button:is([aria-pressed="true"],[data-selected="true"]){color:var(--ink);background:#fff;box-shadow:0 1px 2px #8997a11a;font-weight:600}
-.trade-metrics,.fulfillment-metrics{display:grid;align-items:stretch}
+.trade-data{padding:6px var(--overview-gutter) 8px;background:linear-gradient(var(--header-seam),#f1fcfc 42%,var(--surface) 98%)}
+.trade-metrics{display:grid;align-items:stretch}
 .trade-metrics{grid-template-columns:1.16fr 1fr 1.08fr .88fr;margin-inline:-10px}
-.fulfillment-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
 .settlement-link,.data-point{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:44px;border:0;border-radius:2px;background:none;padding:2px 0;font-size:var(--caption-size);line-height:16px;color:var(--secondary);text-align:center;font-weight:400;white-space:nowrap}
 .data-point strong{order:-1;font-size:var(--measure);line-height:19px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 .data-point .currency{font-size:.72em;margin-right:1px}
 .settlement-link::before{content:"";position:absolute;left:0;top:6px;bottom:6px;border-left:1px solid #e5e8ec}
 .bill-icon{display:grid;place-items:center;width:18px;height:19px;color:var(--ink)}
 .bill-icon svg{display:block;width:18px;height:18px}
-.data-point:is(:hover,:focus-visible),.settlement-link:is(:hover,:focus-visible),.shortcut:hover{background:#ebfafa}
-.fulfillment-card.panel{padding:4px 8px 0;background:#fff}
-.fulfillment-card .shortcuts{margin:3px 6px 0}
-.shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
-.shortcut{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:0;border-radius:2px;background:transparent;min-width:0;min-height:32px;padding:2px;font-size:12px;font-weight:500;white-space:nowrap}
-.shortcut span[aria-hidden="true"]{color:#a7a7b3;font-size:15px;font-weight:400}
+.data-point:is(:hover,:focus-visible),.settlement-link:is(:hover,:focus-visible){background:#ebfafa}
 .panel.task-panel{padding:8px var(--card-inset) 4px}
 .task-panel .section-head{margin:0 0 1px}
 .task-total{font-variant-numeric:tabular-nums}
@@ -288,12 +277,6 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
 .drawer-primary{border:0;border-radius:5px;background:#007b7f;color:#fff;font-size:13px;font-weight:650;min-height:39px;padding:6px}
 .drawer-primary:hover{background:#006a6e}
 .drawer-feedback{font-size:12px;line-height:1.4;margin:7px 0;color:#006b70}
-.drawer.trade-period-drawer .drawer-body{padding-block:3px 12px}
-.drawer.trade-period-drawer .drawer-list{margin:0}
-.drawer.trade-period-drawer .drawer-list li{display:block;padding:0}
-.drawer.trade-period-drawer .drawer-list .trade-period-option{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:6px 2px;border:0;background:none;color:#172127;font-size:13px;text-align:left}
-.trade-period-option small{color:#5b676d;font-size:11px;text-align:right}
-.drawer.trade-period-drawer .drawer-list .trade-period-option:hover,.drawer.trade-period-drawer .drawer-list .trade-period-option[aria-pressed="true"]{color:#006b70;background:#edf8f7}
 @media(max-width:720px){
  .shell{grid-template-columns:minmax(0,1fr);gap:10px}
  .preview h1{font-size:18px}
@@ -338,8 +321,7 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
  .seller-score,.seller-fee{gap:3px;font-size:10px}
  .data-point,.settlement-link{font-size:10px}
  .trade-metrics{grid-template-columns:1.24fr .95fr 1.12fr .76fr}
- .fulfillment-card.panel,.panel.task-panel,.panel.opportunities{padding-inline:10px}
- .shortcut{font-size:11px}
+ .panel.task-panel,.panel.opportunities{padding-inline:10px}
  .task-action{min-width:58px;font-size:11px}
 }
 @container(max-width:324px){
@@ -795,6 +777,93 @@ body{background:#f3f5f7}
  .comparing .compare-choices .compare-launch b{font-size:12px}
  .comparing .compare-choices .compare-launch .launch-current{font-size:10px}
 }
+/* Process tabs preview a domain. Links and counts open distinct pages. */
+#process-launch{grid-column:1/-1;grid-template-columns:20px auto 1fr auto;align-items:center;grid-template-rows:auto;row-gap:0;min-height:39px}
+#process-launch .launch-current{grid-column:3;grid-row:1;justify-self:end}
+#process-launch::after{grid-column:4;grid-row:1}
+#process-launch svg{grid-row:1}
+.compare-panel[data-subject="process"] .compare-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:10px;position:sticky;top:0;z-index:2;background:#f3f5f7}
+.compare-panel[data-subject="process"] [data-variant]{scroll-margin-top:114px}
+.compare-panel[data-subject="process"] .variant-heading{padding-bottom:9px;border-bottom:1px solid #edf0f1;margin:0}
+.compare-panel[data-subject="process"] .variant-flow{font-weight:400}
+.process-sample,.process-card{display:block;background:#fff;color:#14151a;--ink:#14151a;--rule:#eeeef3;--secondary:#7f7f8e;--caption-size:11px;--measure:16px;--padded:13px}
+.process-sample{pointer-events:none;--padded:4px;--measure:16px}
+.panel.process-card{padding:0;--padded:clamp(10px,4.3cqi,18px)}
+.process-top{display:flex;align-items:center;padding:0 var(--padded);justify-content:space-between;gap:6px}
+.process-tabs{display:flex;margin-left:-10px;align-items:center;gap:4px}
+.process-tab,.process-link,.management-filter{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;white-space:nowrap;position:relative;cursor:pointer}
+.process-tab{font-size:13px;color:#757683;font-weight:500;min-height:35px;min-width:49px;line-height:18px;padding:1px 10px 0}
+.process-tab.selected,.management-filter[aria-pressed=true]{color:var(--ink);font-weight:650}
+.process-tab.selected:after,.management-filter[aria-pressed=true]:after{content:"";position:absolute;bottom:1px;left:50%;border-radius:3px;width:19px;height:2.5px;background:#00bfc0;transform:translateX(-50%)}
+.process-live{display:inline-flex;align-items:center;gap:5px;color:var(--secondary);font-weight:400;font-size:11px;line-height:16px}
+.process-live:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#00babb}
+.process-metrics{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));padding:3px 7px 7px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.process-metrics .data-point{min-height:46px;gap:3px}
+.process-metrics .data-point+.data-point::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--rule)}
+.process-metrics .data-point.actionable strong{color:#f04453}
+.process-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--padded);border-top:1px solid var(--rule)}
+.process-link{gap:6px;padding:0 2px;font-size:12px;font-weight:550;color:var(--ink);min-height:33px}
+.process-link:after{content:"";width:6px;height:6px;border:solid #a6a8b4;border-width:1.25px 1.25px 0 0;transform:rotate(45deg);margin-right:1px}
+.process-top .process-link{color:#008f91;min-height:34px;gap:4px}
+.process-top .process-link:after{border-color:currentColor}
+.process-link:hover,.process-tab:hover,.management-filter:hover{color:#00787c}
+.process-link:active,.process-tab:active,.process-metrics button:active{background:#f1fbfb}
+.process-card button:focus-visible{outline-offset:-2px}
+.process-guide{display:grid;gap:8px;padding:14px 4px 0;color:#515d6a;font-size:12px;line-height:1.55}
+.process-guide>div{display:grid;grid-template-columns:max-content 1fr;column-gap:12px}
+.process-guide b{font-weight:600;color:var(--ink)}
+.process-guide p{padding-top:8px;border-top:1px solid #dfe4e9;color:#5b6972;font-size:11.5px}
+@media(min-width:721px) and (max-height:840px){
+ .process-sample .process-tab{min-height:31px}
+ .process-sample .process-metrics{padding-block:2px 5px}
+ .process-sample .data-point{min-height:41px}
+ .process-sample .process-link{min-height:29px}
+ .compare-panel[data-subject="process"] .variant-heading{padding-bottom:6px}
+ .process-guide{gap:5px;padding-top:10px}
+}
+@media(max-width:720px){
+ #process-launch{min-height:34px;grid-template-columns:16px auto 1fr auto}
+ .process-guide{padding-bottom:10px}
+}
+@media(max-width:360px){#process-launch{grid-template-columns:0 auto 1fr auto}}
+@container(max-width:355px){
+ .process-card,.process-sample{--measure:14px;--caption-size:10.5px}
+ .process-tab{min-width:42px;padding-inline:9px;font-size:12px}
+ .process-link{font-size:11.5px;gap:4px}
+ .process-metrics{padding-inline:2px}
+ .process-tabs{gap:2px;margin-left:-7px}
+}
+/* Second-level management lists follow the same navigation as 经营待办. */
+.manage-filters{display:flex;align-items:stretch;justify-content:space-evenly;min-height:40px;flex:none;background:white;padding-inline:6px;box-shadow:0 1px 0 var(--rule);z-index:1}
+.management-filter{flex:auto;gap:3px;color:#6e707e;padding:0 4px 4px;font-size:12px}
+.management-filter[aria-pressed=true]:after{bottom:0}
+.management-filter small{font-size:10px;font-weight:500;font-variant-numeric:tabular-nums}
+.manage-feed{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 10px 30px;outline:0}
+.manage-summary{padding:11px 4px 9px;color:#777984;font-size:11px;display:flex;justify-content:space-between}
+.manage-record{display:block;background:#fff;border:0;border-radius:5px;text-align:left;width:100%;padding:12px 13px;margin-bottom:8px;color:#17181e}
+.manage-record:hover{box-shadow:inset 0 0 0 1px #9fdede}
+.manage-header,.manage-footer,.manage-main{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.manage-header{font-size:11px;color:#737682}
+.manage-header b{color:#333641;font-weight:500;font-size:12px;white-space:nowrap}
+.manage-record[data-route] .manage-header b{color:#008486}
+.manage-main{justify-content:flex-start;margin-top:10px}
+.manage-thumb{display:grid;place-items:center;flex:none;background:#f7f8fa;border-radius:5px;width:50px;height:50px}
+.manage-thumb img{width:45px;height:45px;object-fit:contain;mix-blend-mode:multiply}
+.manage-thumb svg{width:25px;height:25px;fill:none;stroke:#858b96;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.manage-copy{display:grid;gap:4px;line-height:1.4;min-width:0}
+.manage-copy b{font-size:13px;font-weight:600}
+.manage-copy small{font-size:11px;color:#727482}
+.manage-footer{margin-top:10px;font-size:11px;color:#646775;line-height:1.45}
+.manage-deadline{color:#d53949}
+.manage-action{color:#393c45;font-size:12px;font-weight:500;white-space:nowrap;padding:4px 10px;border:1px solid #dfe2e6;border-radius:3px}
+.manage-record[data-route] .manage-action{color:#00989b;border-color:#57d2d4}
+.manage-empty{padding:30% 8px 0;color:#797b85;text-align:center;font-size:13px}
+@container(max-width:365px){
+ .management-filter{padding-inline:2px;gap:2px;font-size:11px}
+ .management-filter small{font-size:9px}
+ .manage-filters{padding-inline:2px}
+ .manage-record{padding:10px}
+}
 </style>
 </head>
 <body>
@@ -813,6 +882,10 @@ body{background:#f3f5f7}
    </div>
   </div>
   <div class="compare-choices" aria-label="切换首页方案">
+   <button type="button" class="compare-launch" aria-controls="compare-panel" aria-expanded="false" id="process-launch">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M7 16v-2m5 2v-5m5 5v-3"/></svg>
+    <b>经营数据 · 联动预览</b><span class="launch-current" id="current-process"></span>
+   </button>
    <button type="button" class="compare-launch" aria-controls="compare-panel" aria-expanded="false" id="task-launch">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="8" height="16" rx="2"/><rect x="13.5" y="4" width="8" height="16" rx="2"/><path d="M5 9h3m-3 3h3m8-3h3m-3 3h3m-3 3h3"/></svg>
     <b id="task-compare-label">经营待办 · 三种方案</b><span class="launch-current" id="current-task-mode"></span>
@@ -918,7 +991,7 @@ body{background:#f3f5f7}
     <li>点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
     <li>点聚合入口查看这一类的商品，点单品直接操作。单品直达每批最多展示 4 个机会，点「下一批」或左右滑动翻页。混排中已单列的机会不重复计入「其他机会」。</li>
     <li>点「去调价」查看费率活动的适用条件。点「关联公告」可以回看活动通知。已读不会移除仍可操作的机会。</li>
-    <li>点待发货或待售后，模拟处理一单，查看数量变化。点结算账单看明细，点体验综合分看考核周期。</li>
+    <li>点「订单 / 仓发 / 商品」切换数据，点数字查看该状态下的记录。点管理入口查看全部，返回后保留原页签。点结算账单看明细，点体验综合分看考核周期。</li>
    </ol>
   </details>
   <p>待办沿用聚合页的分类和数量，含 13 项原示例和 31 项补充示例。消息场景参考 2026.09.10–12.08 的公告与铃铛盘点，具体接入范围待确认。</p>
@@ -948,14 +1021,6 @@ body{background:#f3f5f7}
      </div>
    </header>
      <section class="trade-data" aria-label="交易数据">
-      <div class="trade-header">
-       <small class="trade-period" id="trade-period-label" aria-live="polite" hidden></small>
-       <div class="period trade-period-picker" id="trade-period-picker" role="group" aria-label="交易数据统计周期">
-        <button type="button" data-period="realtime" aria-pressed="true">实时</button>
-        <button type="button" data-period="recent-day" aria-pressed="false">近1日</button>
-        <button type="button" id="trade-period-more" data-route="trade-periods" aria-label="更多统计周期" aria-haspopup="dialog">更多</button>
-       </div>
-      </div>
       <div class="trade-metrics">
        <button type="button" class="data-point primary-metric" data-route="trade-amount"><span>成交金额</span><strong><span class="currency">¥</span><span id="trade-figure"></span></strong></button>
        <button type="button" class="data-point" data-route="orders-metric"><span>成交订单数</span><strong id="orders-figure"></strong></button>
@@ -964,19 +1029,7 @@ body{background:#f3f5f7}
       </div>
      </section>
    <div class="inner">
-     <section class="panel fulfillment-card" aria-label="履约数据">
-      <div class="fulfillment-metrics">
-       <button type="button" class="data-point" data-route="awaiting-bid"><strong></strong><span>待出价</span></button>
-       <button type="button" class="data-point" data-route="shipment"><strong></strong><span>待发货</span></button>
-       <button type="button" class="data-point" data-route="unsellable"><strong></strong><span>无法动销</span></button>
-       <button type="button" class="data-point" data-route="after-sale"><strong></strong><span>待售后</span></button>
-      </div>
-      <nav class="shortcuts" aria-label="经营管理">
-       <button type="button" class="shortcut" data-route="inventory">商品管理<span aria-hidden="true">›</span></button>
-       <button type="button" class="shortcut" data-route="warehouse">仓发管理<span aria-hidden="true">›</span></button>
-       <button type="button" class="shortcut" data-route="orders">订单管理<span aria-hidden="true">›</span></button>
-      </nav>
-     </section>
+     <section class="panel process-card" id="process-card" aria-label="经营过程数据"></section>
     <section class="panel task-panel" id="tasks" aria-labelledby="task-title">
     <header class="section-head">
      <h2 id="task-title"><button type="button" id="task-trigger" aria-label="经营待办，查看三种方案" aria-expanded="false" aria-controls="compare-panel" title="查看三种经营待办方案">经营待办</button></h2>
@@ -998,6 +1051,11 @@ body{background:#f3f5f7}
   <section class="panel" aria-labelledby="class-title"><header class="section-head"><h2 id="class-title">商家课堂</h2><button class="text-link" data-route="classes">全部课程 ›</button></header><div class="lesson-list"><button class="lesson" data-route="class-pricing"><img data-asset="course-pricing" alt=""><b>个卖经营调价篇</b><span>了解得物调价管理与设置</span></button><button class="lesson" data-route="class-settings"><img data-asset="course-settings" alt=""><b>个卖商家设置篇</b><span>了解得物交易时必要设置</span></button></div></section>
  </div>
  </div>
+ <section class="todo-center" id="manager" aria-labelledby="manage-title" tabindex="-1" hidden>
+  <header class="todo-bar"><button type="button" id="manage-back" aria-label="返回个卖首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><h2 id="manage-title"></h2></header>
+  <nav class="manage-filters" id="manage-filters" aria-label="按状态筛选"></nav>
+  <div class="manage-feed" id="manage-feed" tabindex="0" aria-label="管理列表"></div>
+ </section>
  <section class="todo-center" id="todo-center" aria-labelledby="todo-page-title" tabindex="-1" hidden>
   <header class="todo-bar"><button type="button" id="todo-back" aria-label="返回个卖首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><h2 id="todo-page-title">经营待办</h2></header>
   <nav class="todo-tabs" aria-label="待办分类"><div id="todo-tabs"></div></nav>
@@ -1036,12 +1094,17 @@ body{background:#f3f5f7}
  <header class="compare-heading">
   <div><h2 id="compare-title">经营机会 · 方案对比</h2><p id="compare-hint">点击任一方案替换手机里的模块。</p></div>
   <button id="close-compare" type="button" aria-label="收起方案对比" title="收起方案对比"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <div class="emphasis-picker" id="entry-picker" role="group" aria-label="管理入口展示方式" hidden>
+   <button type="button" data-entry-mode="fixed" aria-pressed="true" aria-controls="comparison-options process-card">三个入口常驻<small>一步直达</small></button>
+   <button type="button" data-entry-mode="compact" aria-pressed="false" aria-controls="comparison-options process-card">仅当前入口<small>节省一行</small></button>
+  </div>
   <div class="emphasis-picker" id="emphasis-picker" role="group" aria-label="经营机会的信息主次" hidden>
    <button type="button" data-emphasis="signal" aria-pressed="true" aria-controls="comparison-options opportunity-module">机会为主<small>先看机会原因</small></button>
    <button type="button" data-emphasis="product" aria-pressed="false" aria-controls="comparison-options opportunity-module">商品为主<small>先看商品名称</small></button>
   </div>
  </header>
  <div id="comparison-options" aria-label="选择首页展示方案" role="group"></div>
+ <div id="process-guide" class="process-guide" hidden></div>
  <div id="compare-rule" class="task-compare-rule" hidden></div>
 </aside>
 <span class="sr-only" id="variant-status" role="status"></span>
@@ -1051,29 +1114,8 @@ body{background:#f3f5f7}
 const assets={"shoe": "data:image/webp;base64,UklGRroFAABXRUJQVlA4IK4FAABwHgCdASqQAJAAPkkkjkWioiERak08KASEtLdwufDZM+1r+0eE/WaltEif4b8ueUfeGfyH/Aflfxm/Mf6n/quObS16AHiDfQPoY+jv+x/kfgK/l/9l/5/YZ9Gwg/MG1e+0+YNq99p6+sTxx0TOT7P9vyE+LbwmGLiiyNMXcTi9pMxDSVfkHacosDcv/TuhPGC8ghvXvMYpsmk9KkrO5kPPo8FOG3NAe1meew+fZAVhP0H/5WAuUeM+IxW75981cR6k6vK1Zb8HzACQ94b5gxDV9A8a/YeRdpbrQ2xDBHf+JmB6UW8RRGMZltTv9oVrOf2/ZOJmTx5samG1ZAAA/v+/QAC9eo5lGVjtuxC/K8048yA27fERHQjl7yC+H6K920w0W0I7hiBdOWw9UKPlWQHtavRiMakgCLS+WQ5MXHe3Hi3xl5j7bsMjNaMBqIeWo+GpngTjq01cztJLR26hziMVt/Hb2+2pDzac+Grz5KpfCChfHj4n3iQogPz29FAC7KUeBtZaGVGXmqJZWyVGcs8bGrvO1q2XsWIFL7bHukIvZYe0rRNqcXaB3unQ02+6n1ZA5OZ1RlRjl67T64bcXeovLVUJ9tFub4IzY2+wSKIRij3gwGe8Cqo1ioAb2p5fRTHkEFQSFucfC+go0Sb0HI5Zmv7N5/7/827C5lfb/SinXdskyQ6m5KOa+JB0tR9oR6wCJbiO1F39VQaT8pXgFdPQn8CG4z5LjyajBYk1wrTEOQy0nNdLa5U/layaWHcI51mONbp5Gf/8VC8lHexh5erhB6/dEkMmUAxK1o1OtMmBi7plaZUrKAQr7P40pofc+GSW6xLkIt7vczf0b8eHACN2xLjYNsW0Kvbv7/VtuWmiURsIH1O+otpJku01miUCivSQMyxTaCqHzKG+L0kk1ob9/BL353VraRR794fAl+8ZldATXgRK3TDbxMC1iPGjS4J6noYbfMpf6LNhw2gYWj+qj73aRD9jVbybO3+bPkhf/X82hL7QCgLRDi0zp/7C6GuyNP7nNzz7MJSu8CiaSBX1ASefnCOk/wFp71/OKlv6aTF7JXqkby3PYQxxZWyiD6Dz+YnVgu6VRc+IxCDdk1HbU3rJpyf1lTsMxNUfgxJdz9icEXPqv/n5OJ2v+i8OKpWEcgMCtOHSxhUoaBRibvGiP30UIvuefEdTeRuYpxqNvgAyJCs2QsAw2TgfftSFqadWLGCLwNzVExUY9fs0vxcnJEEOvoYTg029TNYPcnkl7RobAvZvziPyK5I7L/uR+6pAEhoiz3n5sf59QmzMPOXELFNY3SD2FkjNRMtqIKh127uAsDLF8Vf6w81/HlEUX9+Mp7ZAX2dzL1klCUgvpQDaIxqAqXZO+vKszeOnz9+Fmf9msSr0aE+Uy72FXMIachxfPaT4GhnASn//cI1ew3FLqgxEFMSDlFM6fu41o73SZ406/KGlkuZOdUeuyUetessbszqj7Z2AWYH4MSwCUZTs5vYmOgc6MwAB+bi8lIJP0/TAl7Yoa6eDsyuu/ZX23vVe4l4hc3B3wvl21Fvwu7v/nvLkURt0JWOTOyFRxd85BYNgEWvMBKIk8T2NgXOk7nDas302YEwIA2L+rT22mCGhRD5sfUpCv2yTSkEN2Rc6w8GRbv8cx/CbR1Eff8dp8VL5ryO/RY0LhwC20pUrCI+eviae2853jdLUJ1NbEU4kvG5u+A0OC4Mxy+hA+5/yRK1CflsKxPF/SY50fF4yhh7kKB9GSTEczGSD8E2Y9QJgJL+C9fkHY/hiwmBs8oUO6hW9SdSCE2KIHaKWe8XoejiJLI3rrSDK8HFN1ObItNb3FR08H242vd8/srdKH8Cg2Qb7NyAQOv+A8nZztwJQLIWLAMAsUBm17KI7rrRc2mFxzp5QfQ8YPFkuvLzaBsazv/GfJotTq5DPo7ckgAAAAA==", "jacket": "data:image/webp;base64,UklGRqIEAABXRUJQVlA4IJYEAAAQHACdASqQAJAAPkkkjUSioiEVXHRgKASEtKI7gYwbJJOHP0/9Q499qqapOVSmSf2P0G/pH1J/Tg4M0GwxmojwCEkX8KGa+YracyHv1NhbfGNHB2W5kcaTATH1Aswjx6zb97cco1jhtXcjjMM2ng/IB/vehLGjcuRShkbAfSnvhIz70L08Jei8BJY6hlb5yR0Pc2+3EjCc0Q4CUT4OSyAnuSQ5U18AdfkffGCmmyTb277+JyscGXsfdDYglca3km2DMv0UtCN2gf+HOM+AzJDC78Lq025JrwBIj6ZtGpry2ipRD5FT5Ad8AAD+/PQAEt7HyfVHc/kvSaD7cfoZnuyJ9sJ6ld851PuDGIgJicN3+8lyr+sqVHtovVOG8XpNQdut1fr5Yh6z3VShuvelmzZZoiL81swuskO36vH2cb37GkYKFttXHRmiXRRG+Nns4LYT3xALihPlKbntMD4Zat/M7HbrjoK8hJ+L8E++9uLr+/0zDh7l7f/oGWzjo5VV5Kjth2Ty/Yjs3vQEVym1nrJGT/3vayMgQ2SwPPA745fdDt5LyVlavkEijBffOXz7t8/+GcZkabVB1NZqMwy4f295vOU0RVi8fgatlmHniLOIDc+f4qpjwfSW1IPJRGE8C7+PiBFDmLrQzQTmSr7lJzvP+OiOyqsKDb55vVc2JVKaeS6bA1crz+W84pf0BKHBX1dXaUyJ73oxeEdgJl5BgM3aZaIpFnEEiP7Zkeel60hzWcnaJlxlBPPoPQJjBot3wJeP8Z0Qj2vuc2gw9jVJoIb/m2lZbwbvCjozvayt/BoeLw/hXYuv4tbfM3mLsjH4IMSkn8XYAxuNZWS0Rau3g6/OiqyoXAI97JrmVetnn+nLi5SRrd1fCx37cEun2VjsQ8TG0mNQ+Wq8bTLzh0KvusT2kNGNWOmPZo6NHaYyFceZ9OoLexuJvj3KtjB0Wf0uleN8kEr7UNRz3o0rIgp6jRbJIJW4i1w/K8a89ZMS8vwhfCIrMkBb/VNtnM+8Vq12G6pFYegc4s/rV1Zwy75Z3H0IMnv51ZwxyaA6eifg8y7FkmX6evNowG2jL4NspfmfL3ITWfaRsvJLqYuR9On1m9+XiA/Vg835wRVL1JzVFCBw6b7ODIVTdUpx/CE8hLMiBX5zd7hAxmoRhMjGRxFWFo+hTJyGSMdvM6KwVxXx38MzDmE0ahwjFVYPUKzLf+hlUSz9On7x9x3T/6R5OMiwiKj3LYXavWzLvGs6v9b/7Qw6Tm5y/hakUfjF2fHajhuQZSzeeDz+vElIogbacJHflVrYWJ75uXEW3OVQ3ixXnf2+wLj6/Whi3ILeHwLPEbW4uniuXHOD+T5Co5NVB1vowiouiZO9Rtvx9FbWqe2s7aBNTWzBENUGcARS4a1X6TKHicm3E/RjCHLISYzNN5ENniNxZ14d8MFR2No3bu9qu99+XrD08LGEUKEYNRk9hiQyKF2XHHrRxg8ktEL9IKys4AmLiWP1ImtrtRebpGgchYdcLadubEO2ssgervf+ynmt7Flssh4OgK4pXrMuzwzfbMnjIH9QAAAA", "balance": "data:image/webp;base64,UklGRq4CAABXRUJQVlA4IKICAABwEACdASo0ADQAPkUgjEQioqEUDf4AKAREs4AOBVpbj3T8eMm99mziH9T/Hr8o85K+hf43SMv8z6Cd/NGr/oPTN/0PJl8+f8v3BP5D/T/9l+Z/GgfsyalrN3QWKgYCgrd+WKHiCHyP/KHRMGL2WRwjntW1Je3eMWUmKbda4Q6fv/A3afj5BePrRo2igAD+/73HIo3jLcGMY6Z75GtGsfU1eNnMVz/+aEIgpjKgjTDP0BowAEv0SMrCjC8zz2Zh8wIYA2FlOqe9q5bxsTf8dsABzxzPGJnp1k6jhfyiUA5MH+pla7daYPpFyOBTpVCct4MFU9vYYSFRZ/zYRH/Ea6aD6mge5XiWkHh565sU34nfGyZukjTN4njGvZzoeCTt/UwUDeJ9WqeFNOQ9+E3A0caRL348d1/3sol8ZrMNciYd4+lC4XD+F6D8NnRNmSpT0pTe57Y6USgNY/7yq8JmaSfm/oSoSIPkyojTZa0Kid35gCg9GLFvg62eU885+//nem17d7+5TGcP//Q8/8xn9v/ngE/4ylX1+s7r9xe3lO1DMnVgWvk+Hkxgo7xM47Cio13ozncsl3ejywfywXAdXco9WNcr6Fk00Axy56fXq3hNXqREHxoRjFuUXlthkl5xTZQR9bQp3WDZgZ7qOlm6IzMfKWW1kvDpl5PPCaXocOPgMCGh+DKVcgArOJw+U//5Fej/GIaZIC6h5ZEohW6JPCk///GGDFrfiywNYllt06IHtb5nQ5VbinosVpbWr2eejaYbJf6K1GIm7DkGTFzppUCN1OVdqcDs/mfDke39xH3zjeo9Wdbq/qwAHCGd3bt44GhyYtHuoVk0DJOTldY9NAO2O2S1uepQipyAubrPoFPIl49qbeQ1omOzENzs0mLJ3QAAAA==", "valuation": "data:image/webp;base64,UklGRtYBAABXRUJQVlA4IMoBAADwCwCdASo0ADQAPkUejUQioaGUCgWoKAREtIAGdH4FP7B+KuSo/xmcgZcj/leUr50/6vuBfyL+s/7bpZvY7/ZkxaJQrwD8apDVteFVEY3Lias7u9u9JtPWmGdscj+iyzyEsnZAqSW9AAD+/5gI+WRA/LQeCg2lu/pDZ+KUCwEmKcUk//UA7HsXfoPeuWS7G/7Abn4PUPpRSjJx7S14O/lz+AKCTv9myDa85HI4/PmJOVYT2/t7kyvdt8t9WS7al41gEz8wea36vq082LZ1X4s+850wkdbY3Hgp6HCBXDbhWjW+dG0eoHSvhKrMVIiKuek/UsKr49cCsxd9a9SyxjoWn/ExcJpEXBLh+kyaEnmQGsL4d1XEz+n9BjsOWZcEYrRYmOPjSqVjZLcOdVn/5V/vl0ioWqRTDRxY3tTL+v/2Cv/aX7+bHWw7OHeTjBqG3eRaVlnkOVFMWKSwrV3LmE9Wf/B51CL5jDjQP+ImQPQBGF6uI79d5ZbQ4JHuonzXlqg3GmilH+TRgjzSDaT8qRS3X4zi1m6GHYFmpSP//nJmjfdhOIRb+hf8Q8RlufUowqo8OByeFYXQolqA645pSrfqs7QN3jpxBAAAAA==", "listing": "data:image/webp;base64,UklGRugCAABXRUJQVlA4INwCAACQEgCdASo0ADQAPkUejEQioaESBtgoBES0gAnub5t+EX7O9nN319gMlU9C/G78mdQ7/VfxPy1n41/gPyq/oHnqfwH4gcxD/YvyG9QD+zcgx/M/8x9zvw2/4flW+aP9p7hP8r/oX+o+3Hv8mNzKdokZC5F/wVxBPKlTNY2liwNimCZMj9M7kcvtW7ZtcGaZzdcAb68xN91vCsHyxBmQAP7/vdLf0DSKhXzEsLwiiMmN/nGQUTa6T0dcaZpe4bFvtq4SZxkCIwp4L42svNJBcxN9BaegpEp3DUSLRpHGpfxu3MmlsuKxwez1VqUf2E0IT1KX6v8C+qa2OVT54G0JfeGvMNhfvU/OSYY4sVBAdcyXrtN3KMJxU1xwP1+Bom9u41Z0T34X7X/WasLEOB2GHEEwj6Obktn0lnwoXoWNEt4/S9wYtYdyYVy87B4p6Y5RsS5n96+yoV4cgShj8joaItAzbm1kZ18pliLr/EwqVl//4Lp05aFjGAUEGWql2dv4qGxvYQZgMrWlcRCPZ1WrviHE1fUnZrT2JtrsQ0ShJH/EI4VudIXpu//w1DM8OkGTZ/kcWhBGox+SseuzP4kGxlKbAAf/YpzjGmJTNZfaKp0GdhpY5e6KJVuFAdjOp+mdIjL7eRFvVZXXdaNhXmr1X0Q//Q7L7ZkPKFH//orKtowIyv8mi0ivordsN/q7GsK/qBQ1doIPJ2FxgzTJXoY2Ulojf+n+M+GKz2E5j0KLjH/+IpHQEfarBT3eQVC8Pk55zazxKthH53AU9oCmGUzufdHkIK0aH8iKqwpTYBaGBwfRpM21E9P5at8rAvCWJJ/vDnDZ5gSRfgj59Z6sYIyOODw3mMAR/mj/HbHoatGzOcg4t6XQNv5xxOsrZpnxFUr/85rl9AiGe3+NP1Pb98zitdXtipzV4YlQJk8DDu/22Rb9xpkKD6X4JXNQR+MNFkOEJphsvNdqHDoEYAAAAAA=", "deposit": "data:image/webp;base64,UklGRgwCAABXRUJQVlA4IAACAAAQDwCdASo0ADQAPkUcjESioaETCq4kKAREtIAK8A/gGms91/U/J9POvx4zzf48ZKP+vfkrcgsaP+x9J3/A+2b2p/Nv+99wL+O/z//Z/2D90u8B6Ff6iGKqxDTiqnxoFLsV8fPiyJG5ZS40WiXBHRsGrdOL53UKWm/SalAaQ9wT1AAA/u5iZ1u0X3f7ae+DP841/x/f/t9e/T5pOPlph5KtBuH3cvztc/h7ffORQwl8iW/srDDFKUK7NXlv4mXeaz/SKIkmkSSQw2ozc7ozu2P+tF/4iX+sgGu7Qn4j942UckjfrZW9myg3AdljoG7/BWK165ssVPh2s5bU3m+7QDtVH/Zj6SMmW/xzKwHMRqqBkqyhxyFM9MuK5yUofRfooPOxWXj4L3w6qTNwaVB1oTbR7F1VAtf0cif/v6zm8PIBjn6YAcYO/uJZK6cc+imv3klkXmkB93e9C/dlpaSmVqKj8H1gW85+d6xoLn/P/2PycZXt0cjl7tJhFbjQRdahmBWKvDy6evWYnAOdD/D8+CannAXWPCdAvtRRxZcTviarbXsbhJNDHLAxlQhzuGc3KWgJReuNWQ3fS/QoKPHpjvdLJXQE9b/DpGdca0nAUzLkN1OD0DkI6jS24D2x1UEz93wR4nieFhUz2X5i7qj1pFZBLd0a3aytzxnaWwkyAAAAAA==", "tools": "data:image/webp;base64,UklGRoYBAABXRUJQVlA4IHoBAADQCgCdASo0ADQAPkEei0MioiEY/VQAKAQEtIAK8A/oHUa/DmvefjH+IE8q/jB4lf4zXaX/Vcvh/CDgBlOtzJ3+w6672QmjFC/RK45GiyI2FAno93aQu1NiXoXWuc+EAAD+4wLMwZFBO3+ScwKqSbcdmN6iNNg0WGJMM+hvsmEoZDQiulKrSWNgHlyh78Wbl0ToPVL+0nX8acdzaPFfp9jXQhPisoxocOxeY/zOn8EvLLvEa53zv4S665aHU9K79uhJBRddCt8fmq9abd7Izp+XW8IbZ5/MbfyXsfAs0PHy6BkgQQIZ/9ArD/0xr7qxtRNl0x2D26Vw5kZEGzY8IhecwJljCu94R3PvHca85Ix30v+3fMdgbfeNeZj/xLYEPyZHgeOv//Frba07xJeq5E//kyYUnmcQdujb7wW+jMMfgrHn/86G9Ji/5Uq723B15jkMSp5trqj/Xd//1Byc/om82vXe/8979CwgPBxtvUAUGtSD9qqB8gEAAAA=", "renew": "data:image/webp;base64,UklGRnACAABXRUJQVlA4IGQCAABQEACdASo0ADQAPkUcjESioaEUCgWoKAREtIAK8A0tHtn7AZNJ7r+Sn4waiX+zfkdloPxb/Efl35JX5nxOHGDfAPKZ/r/SI/zPKn9If7L3B/5Z/Rv9h+bHdpLvzKapANFpsRdkCEykTVhL5Gnt+dgNUZLllR10AnMY3tCqlajZY+ubEr55/l5YPOJgAP7+iig//hNgX1tnWflwpa6bA2oM4+sPpQ6FE9qSF/6uIiN60ANUwzbUBzlWo/XN6H2Qw6Lvc//+jXwf/B0NlAdp4v9gqtTuzcNF7narIpKipI1n4fVvuhqJv/g05TL3Gxz9sifJVEwDPowte9BpWnTuYxfh8/bfHcu+6cycINJEBuYKeGUvgF+eKHy9TnVE1JnMy9rbXtAGce/7416PFTfJ8V86dBQXtr3HfSCyEV979ZxhX9/1UwCyjfgQ//6J9/stwKx/vUPvFZiWFxHogx+66k/Hr9Cbc0xF+YVF/7VCNshzFFaHoz36MpQyGi3xXXenTvfbDdOu8KwUGmaS+cY6PggcH34UHOq21S9lM3r+0KbXmw2Z8PiVu/L0qttdjJ8VRRAAo0KFxryVQNRtaHGVoHUrC4r6z3PHS8+DhPpJ4sj+V8W0beZ3HzfVEB/R/PZj82na/0M/lZyMwbxjyqU0jln9//o91Oj7sYbC8phTWbYYEUynn07tIMbHx8qp2vceXXz8H5V1gOdLHU3p4/ZrmH/+oTBT8NRxp9goNvjoxxvBvO9Q8374UAxoQC77LNbQLX9GeBQM2/qsc4Lv+YpMoRzILTrMI+S1x0xnckuMHsyOCfAAAAA=", "idle": "data:image/webp;base64,UklGRrYCAABXRUJQVlA4IKoCAAAwEACdASo0ADQAPkUejEOioaEVCzYsKAREtIAJ65+4c596CSFfWj8jnHP7h+Q2WifSP75xgdxz/m+MGjh87vNt9Cf8H+x/AJ/J/6T/vevn6Jv7JHnazAKQMmCumhxmDHrepqIJh+QwOMQdR7W3w4AbDPzFxSico1AWZkT9Vy8eNZSVMs3CSujkdQAA/v+9xbdueQ03an6Na+rQflnpNfASOCdlSDicTbvf0U++rumyMsoeyIWj/Ec3MkZzOAjjc807a8xvqHmofBSpo3/uKUu7oWYA4i7sJ7OO8E2s7tqp3r6rtmMHm+qaCNcf8fhJM0rb42gn6wtA4r5ZQe7Ot/h/ivwk8/MZg2Ra2v2edv/jCCgxEpw0QjZEZb0lO9U5of6EckFI4/PZZoXKDc9j/E32GVrzWQFSXhJLT8TtO34S6/O8Zdnd3lRmJ/lQRWVEnFoQFa8tIBUs8ctFCo0BakN2J7xEPWHt+raEscO3rLJ7aChP5y88rB3A98Hg76ZldE+BJd2GliKEiSZVHWdceitC+1k+S6jX1PqIE4Q0fqkTr90Co6gm5Qw0NOiXiTix/PB/kadMYT8YomdwVkACEMNlvn30CTIMSKDwS4LDVCyPh/W7A3YiXQtbNOXKdUP/3zdaibM1b55UgTpj+czL3lUZ792VJLzvZG//gnelYslgHoywoXaIGDrySAMqep6wUed5i2L4sw7FSSFxEGdXn5QYcByJ+LmwCfFmLJyRdrbc9ZTpI8vWbr5+P+4aN4pj5jKjV727OFNL5xqlc2Nwodv138/Afbf4lde6Jf3uMgOVO06KZAD/EIXYBtRk8fz3hJ0f7K1FeUIBJ28NM7o2IvrFTUoc3GNlRRdLMZeKyCwqkudjAF+BAXsK0CjF0JO1BWyh3pHZKzQAAAAA", "coupon": "data:image/webp;base64,UklGRkACAABXRUJQVlA4IDQCAABwDwCdASo0ADQAPkUejUSioaETCq3YKAREtIAK4A6qvJu+s2Tcep/k9nvvyHyUn97/J3xM+Ml/uuop/4fo8/2XlQ+hv+X7g/8h/o3+n67noJ/sUW1sxengkf/zHkerjzD33Bz2QYcdM8NoO7FyLjnhIlQlCeKtWlaHAzTupFFoN2kM3YAA/vsLbawen8+dyKog7ZvU5t+8SNZuxGmm8399bngmMkhcbw9E+v+C9+DWC5Zp7Kh4fJpAeAEu8X4L9/LNl//+D7+nxy0eogfhJXV/9/GXfuyeAuVT0u8WOa+sUHxMe7C2e8z0WkqjyxQdqjJf/wa+FtYz+gLLgzN0rtx4j3c5X+u+2/UqeDh/dZ6PKnXbt/4KW6t+Anagu2J2P/4uwZG/rtUz2mSeb85f+WVQXMflizel1OH5Vo6n8CBzzVP/svng0FpP7LQyZ69MUiAK3cfrNTZuFd0lIYmV/3/rMBZj46l6tVHtbvwj+ap8kXru4pq/a3z1/+dmrFCPY42ZsP8HL3Pj2R2r7Bd9ZiS702vpWLzmRoeg5mEY6VjjV4jRZIIApXyiyQxN2DQKko1WVmY2MzyPMGY8kbtCAbs+6Kz5oYbwi4qgOtkxHIOjfNv62mhTCKHqmk6qgdB+xulukh6y3lDXFCv/vYL3JtU9DoRi6EtXgO2zlxtvOxDNXhYrV26Hnix3WE2AqcgW9InNLPQLiduivUZmD+3htBpJrkkhjYivRE+uQtu3j2IkMu8AAAA=", "subsidy": "data:image/webp;base64,UklGRp4BAABXRUJQVlA4IJIBAABQCwCdASo0ADQAPkUcjEQioaEY+OQAKAREtIAGcCeT/kPn3skC9d9Fc1I/+d5e/0P/wvVF/1v5h8YASTW4x/LqNMoQr9LOHmPNWJnM1LAMoK+TuNZqem3cq59tZi5+F4JblIAA/v92JScA8mSREKBVgeI/dZx72MI9ubJEeIHT3+TGUsfsxRuTVh6S8PIhy7zftLJ255PTwehWUH6mbrr7BXNJft6gX3KCZNw2Gibqdlxdp36r3n6//XnyM5crYRjJDWbIqFrmrDd+/lW5LWM1qaQHYJIvnkm+1RCr/8zVRdW7VS9SZpgc/7BFg8pNnIvSdzX7d3uPMZ7Qt3N3xecsSVcVRkX5/0pfzedU0V/tzUAL3nfI27FzX9tNPqL/9ITxIS/+GtEQjml4SnY3AErZUDShNH/tMEkP/HYOzbttDUH9mmwNmP6q9x+PTzu+hvAVUYWVXf+OpafFFPrYgJtr/9Vtv/Gm9Esv15IOjKM8VH4h0WVxOCyoEguY5NSwHqBb4ANmUwFJhOTFmwCL34AAAAA=", "activity": "data:image/webp;base64,UklGRjQCAABXRUJQVlA4ICgCAAAQDgCdASo0ADQAPkUci0OioaEY+cwAKAREtIAJ6S/AV0H91zNe8EYm/vX5VeIBxk3EDRpedN83eiT5t/2nql/5nrq+hWUdBvmNPy2Vj76Ppeyn1GMIF67FH5W7FJf9EIcmEIPlbsa4PsSze6VRbrbW1/K5LLz5yiS4AP7/diqH3U9vXmeCxNdbHL7SL82//M2yWv/hgk4FmP6v/g9t3Q52Uqnul/395N/pgR8J1TmpS6Hrr9OjmuyGciuJm9sfpBwEZV1Po9g3EVbY3Uardf4fQbczMHgu4wgiun/uaPqVm6Og/pd5Dz5Le9nOjwO1OdD/dlkDW9QK3YMMf3w3bkxC3loqv+LBOOtUcNR9SFI81T1aNmv5ZzX0bVaYLR+Tx8IX8uXxvaEOZuCJF+hp3VLp4T4COBiOP/ynW6cMuZMQAc5cX2TFnE+VdpzwfAtBw3qnEZ+n3//tpwBl/QG0NbXN4sRaXLVrkOKmo4Cevl5e8f+xUJUKSS6/+qlN9/dUaXP3UJlHyeUV3mkvTr+Bx/x2r/w7be4Aq9p+Q+CICvylfFwJ0FlvCrl4t/CmLyd7u+PlPlzvGBmK5dpDdS3ZynRwnKCipVeYA5v9lpSZaCaOEViwkwk7URLnzGqwTZem7K70yMH+z+NZalSHpnfIpKT0hzvRfvanzlwDHZ7NpCaVE8gxe3b6/7R+WB65y86gk79Vsg1i8/+DBF4Nz2UFEsnw1a/4VeAAAAA=", "messages": "data:image/webp;base64,UklGRtABAABXRUJQVlA4IMQBAACQCwCdASo0ADQAPkUcjEOioaGXCSXEKAREtIAGdXem/LN7gbUSagNNu9Mf/M8t30F7BP6qf5nr3eiB+wCKGtxNA53sTv34wbN0ExVfPBqX0KYsX6RBhXn9V8FQgHhGwS8hMgvFgAD+/73CL65VQIfypWr79Jk5h9Hvz1H7/xfuK5esTk5vRdwXr5mQJA9n8X+f+PTvNUhWPUmou5wXZYF+iUcTrzd53fLFiTRivYbu+Q/IeN12VoR30Z2j8zaHhouPou3d8eUGcX8NprZp+FWBlrZAMqDBLCPrbKocU+N+7tae3/14doRfvvGJPzQmT0hESRfOiSZgU+eI8ZpNH7xKoR9+4ywq/ju7qT2O+Zq/u7ApQ8c0UlpG1i5xOQCLuWzAWKrYNGXnHQda+XcKzUPhW8FnjEEzW3/XsB8/8m36Xe2i3m0ju1Zhcizyh8oBruEgq7nEVteCVZ8hNcJ3ifhc/83ivBEFABITEW69iPKu1M8/FuLsUjrS4QD+e46kPCG9d3z3w1u/P18Hv/VXqE6f0Df+X2JMORA+B0TGOshZWWL1F9RmqKHb1//j433Xt/fr32fYI1QLP++hJOU3fU0dHwAAAA==", "support": "data:image/webp;base64,UklGRnoCAABXRUJQVlA4IG4CAABQDwCdASo0ADQAPkUcjEOioaGWCq4AKAREtIAJ50+38oD7AZOP7F+T3qN/YN0h/dMlK+d/3f8wLl37A58TOa85/8X3C/5L/Rv8z+bXGUfroghEoIOG+q6nq8bx8yrrh2Nnp8Ab8BdYBW6TPUkc7eRcHM7oVEwzkY/BOzD1DfeUn8NbMAD+/73EjPvZFeF76Il1wWdrniof5Gz570T429Wsf5HdjDG5bX0ZPvqMhiEk0acYv4OWGSbPxgrtHu/H/Fe7/Pm38hBmT/4bpiPy+A0vGmiT0AT1yFN4y+yQq9GKiXsxlCLJYRbFdJ5g8AoiGNalOlUHWoxS/L9rEm8T2so/9ZP56fVTWgtTHsOAlhG0XyVF/13u/3exiH6ALUe//cS4blg7IfzDd/xMcWTdL1AqTzLQ8W6cwNfaaP6MdDj0VL0DI3+Y60YdRI2sFXCBxb5raXNCJ5b1TrMCzJnsf/mi//uM87+WOdgIE2HA2CgZqyyMJIxndVL6EPNgBH1UP21885wQJDff6GyfbNnaSQCYuylB9reY9IUCgE3me4v/NF58md7auf3Qvrd5hvFA1oP4u/R8kI1m2GdX5bFDKpl7YTsXPtU0REPmPo9esgDyAhdTpKHcF6F7ToHrCNRiZbv6hwj5ghQhzeCOO0GbtOB7akjJCFcPMY2MLoXwO8VrkHgVH/awbXYL3g+HM0Awhsy9ESJOOu4JxznATPWz/noWdm9o8oqs8P8wQA2cBN8zkvEOlC8qu4oxnbbGuDJGp8tBR1Em8Ogt07NTy6PEzU0ICi5/emHNT0q9kU9w3DHd5D4D4m9L1QoNXtTQAAAA", "settings": "data:image/webp;base64,UklGRogDAABXRUJQVlA4IHwDAADQFACdASo0ADQAPkUgjEQioiEUDAWoKAREtIAK8A67eag8Xeye443sf2H8qtMM/jv9i/KXgCeN/zf/N8YHea/kP+b4wagB/K/6v/yfZC/df+N/YfNf+Xf3f/ke4F/Jv6N/o/7V7QHra/Yr2P/10//5i0SgeubUa4OxFWvD2AesOmyD6ih2QfN5ppNLKVYjsNkAPJq+Tt/P30gwu4Kv5GGdeM1IyvI0ONybUlix9kQAAP7+ih+mDfB5J+QuSrwsWtgOjeitnwdv+u2dqWB5xMaCXliyDc7gfhefU1NiqKi/OV5DyLJmScVY+9A+JzrmSy1U5HmyTDG34q0UigD29EeE78G5S8r0K/r3v5a0HPX8d1JB9GNjKzxFH6nctwknuMrXp/Cht//9G4t//y4s50ZjuQv3e1Ij1TrN7yf8xXx+H5lQ2eP4voSO5Gc/Neu9dJ4leMbBUMTFs2f2m+phAExWChIAOFuPsu84oPFZERjUlrsUi6wT5tvNDB+S39+GW0f4MmwRm8vSAB4TfKjg/4k/mR+Zp+kA6X/UbE3+yXtoiD7q/+iYTjol3ut3yn62gZQxHHsYc/HLWjwGOqO1jjIJRdyN/4bZsKaO/bSNVZSdsVcMPUOWUvut0zDx0ZFWbbn7axh1IJJ4M7pTqKll7m0cxGBpWXs8UXc5Q4qXt0ftYD6WzZvYXkdaQWZ9hdCq7/Obz2VrnWQd5ecEFU9HsDOnyseGQ6xhm0aHPLYWb13ZQFAH/mb1VgRSW+N8Zrj6AC3h09I/64Wr/AsyvxywFgBZtuA60wFpcx/9Pab7RJ7/Zq/+IWK9q7XJheTfa/wzlvHYHeWCuKmfshYqf/5ZH1oR+QNH2oAMEOYMGFaztqq0XyUZBW5NXFivFZ5R/wZKfiuFZWr1wDgBzulwNDD+bqY5/6A1DqFJFzhHH4RZ7j1bNb44AAPdUwqS8RWloy1oWbJZh64uMfyuhpMynTbusJluI9fmtO+4FqJfgZYfQEE7zjRKGvzrKQ1qq5xW/BkPc8t/qw1x/YPK2yN8MP2hfgabQok88XVO5kecuUQxtLSSFUN72vdw0KEwhoEi8Jl/Ezxw2U52vjZKUHw4oRlw17Uyr88sxs73hpmsaf3ztcW7trZOeuLJyztrseya8oOe3qB8LN/pP6w86esFoxGvTwFIC6ngWyKQ5fkAAAAA", "banner": "data:image/webp;base64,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", "course-pricing": "data:image/webp;base64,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", "course-settings": "data:image/webp;base64,UklGRoweAABXRUJQVlA4IIAeAACwegCdASpoAc4APkUejUSioaES2h4IKAREs7dnsIxduXzVzFfuOd+DH+dfZ+YDcgOrDp1HrX22f2D8jv3g9cfEP4u9ff7F/2/8v08IkHyP7Mfav7J+0X9x/c37w/w/+U8Vfjt/I/lt8Av49/JP7b+Qf96/ZXkwgBfl39E/x392/wf/a/u3wufY+aP6H/kP8//ZPx3+wH+P/0P/S/ct8+eDl+F/53sBf0D/HerX/df+//O+lf9F/0H/d/y3wK/zr+z/7v/Bf5b/x/5b////8pbnNOOFpphsDr97X4mTaygcFBK4k1ZR0xhgR05t09/6D4E6h5ayJJA41Rb3F5uAigzE24Urke8gdPtQYCRMeT8YcihjODsG6Xu9BomyOf98vAzeQ9AmjklFAxaHmej3mgQep+1yb6quPkKgcFr/kJQzvXtkx1bV2rm3QYD4rtKQ2h1vII5hWXLZRgNc4LePPWqnpOW6sixQdfi4fkg4raQK3uUv2x/6ohF4EBn/FP3dRXjaTNqiqP8EkLS2JMsTvUoGa+widFG2hmv4TTBljLMsrDIQXVJd0U4bPpIie4sSooY9vbV2uOUvjbLBOa2QL9q0bqv6hAfe88ooimj7p1C+ff632F5DNQEvI6q+w4WyK/KWkQ57i3ksKzHJiVzeqXu7pVbQ6R/u6PuyBjlcAypNJwM95uifSHrMavsPDTVLJVmrJdwRWZfDdReRQ3ddDeHs0ujwHSRjoFvyWRozCjjGbS6f1S5P6HhYf2okhiyq01BpnKCVliAsy5V8OhBi+nDJT95Un/n9BbGgDNHIRdEhkoDCG67IXIuzEIP99J55f3wBZbZ6brEUzhONrxgjPXWz/UczV3Gk+AotJt3XNawseyNfaKP434tCCb5z9J7dxCb5wm6KUvbjt5+Y5XWoc3K+UFY7k+4UQ6QR7FSUWk+LOwSuL7xB2uy/W9MHPhlrwhX/jRYp/JpQJzifvfO6TXRmRGh0amq/hjaaI237OjyYWtBpPw7nNusduk4Hgcnqxkyz0nWWFY3yOiJXte60G8GAnOKHVBaQ7YlC1LZOlX8UQJORbT392szX1aRVufoGWI6pkokrVZztAt1/Kv48FzkdqzZmWIc9T7mE2gwf4nG+mLyrl3xC2n+F9xY6Hih90FfjBVIom92/1gAjW4vrBig650fv2Uk4OawNgyOoj7kPzqThJXzSO/ZdJJfXkza3R5u0/DRFkSSBxU//pFJ0MDDLVy3QdgK63X78I9KR+17jy54jBUlGOA7T+3PAasZyCuza/RQ2XOYLsQnHcRfmCcdxF+WZDo/cQOcVOzIWcVAA/v1NpaSvV/BBbNlob3VRJYJtNsL//y3v/hrwxTNU96n/w1/ycmKj/6nbfdQTLOZZNMct0n0jE/3uECAv1FpKZRCmlfSzIaOoA/7yWQ/P+tXfQdjP8vRW5hWmub/FBagPdEM7BSsX8IahnGMDoaMTGBSbXvv3sKu9j2z/sbzQRCK0Wp5gdtW8lf34TsGwAjfQzJas3F+KJGqXYIwhzqijIffIG5HCpN0zIGLZHTPfgTWIlNjXQSZCJWIBxb6Ol8/r53VU4oBavJqBSSZTxQcEWBHmC99cQ0kmTIl2nbElFgchcrqmSwznpsAAALtoFYgeFG5pXnF6/EkAxMbjAfvt7m/bS7wlo/0prj/sNS+eTOh3JCQoR6GfVtSpZVRV1yXSfZlv4nC78mh3C9L3Qhivk0KTCyL5Zc2eapMGmDf64vDq/Qq0h/iKphg+wT1sWFIDNUijxirU6eyXrJYfSPp5SgipJvBhE1C/agQU2qM0G/WClSGwU1BbpjvCf73YwRKPabf+aL5ou0IBpFxncEhLaFw89BP82xAtzxbqFHy4Y8H5+brw6D5MqcKJsks64sXufoBS23bSfby1qo/Ph8BH0mNXAt0IKQQBLf/qFwpQ3nA6sej/Fq14zMatxTDtRm4ADfkQi4wKF27p6SXXEs+kIyjHHkvJ4Rnxi7T7bvsIZjxlKXSWr9qDL0gLRdngHeGBJZZm405NdU8r0iMRd4RbZtH7xfX/rueAHnGqfE8XXOVnm8K2460lq46UzVq19YGmNIISqTFww3GUaUUp7DkOslUQKJXK9fZvgx2MjtYo3VxoXereY3Q0cag3BDb+mZLkcaG/mbh4vCN9nUKVHLiN//4M3k3WEOFxzADg5d5/k11s0I+LmfFgr4HzoDYFU/R0eKOEbfISG1G4YOcGLos1RI7yU9b1OVuf8EUQmscXsECaj+VWzCS+6ukPI9MSzgBL8deGYMfJK5nX6PTqHzM+6aLXRt7/DcPwLz5q5LnWPfWGZqlOsG29Yy2PMDzske/yEI+3Av/8CqderK6aKR53Fv34vI990jAY0LzwE/fuGY0PZi0OnRjhSL3v8PF6JCNvuPNB+HvxM9MBsXO/+xsgnOzMzPLBZU1rZz4TqcqAF6gvhy0+Bb9HAG8f2PujvvSCRyGYjGRL0Pu2aNZMx4huxR2hCBwHK4wAqC3bX2TBxxeB1Hd5Ycz2DXNdg9lrQRqXoFhBZ6UuoKkmXLtChxd9jxeNG8qMZ+VEyKd5lIdmWJj2peVCezlbBLp5L8FoSEw/zn+Yn/giAXBdBr2wX941rW5xQPPMYOy46PdC4Ph0SarrWYxtYdVsjwdTevwFCwhT40WYbGLXJ9JVQ2kbZ0ZL2hk4c5SnKUIncZfkKvN6FZVcYTUySFWJX7Crdsa8RkQ2xFapb9hMbfDcpvoQDxbXM8X/nO50N0PvqkA/HZjAAtz/FdERogS1VdjVD5ozeRcD2Vv+f+aLb+F8C5YDZn7rN60Xr5fzvQaQtG1s9O0jyOKQT8Hs2G7K+njDghdPpcU8agc00euWEA9WG66q+z57n7BnaadSb88vOesVz9C4qECUYJNUDcbmuWjojKlnIKWdwYYRgXZN9RhKAwYQ++Da0NNYnvR1xWOI33HRc9m82KfsilOFO/323f/GXCfcWeQx3MKlrkyNKLWex9ULMJrCjpw1a9tNDu1REs46GgVpPDs2pYc4ZHpEe3PjQbJn0J+8NyGiqXwlunorUJdxyXoV1JaXA6yfTN3gckFCUCjWfhkG99WgF68JYXhkw1obD0xKHsYZUHHNbAHn+TnEKVjBLBcc5V4wpkaoMGK8bqKjHBHznI1LR0FFzqIQf7i0DueomB4AL9JkwDPZK8EQNIv0j4TpE3r/tVcebFxLIQPfLpXuziUjVpVLiMfhHOMpcGTHAw8QCQyjnSFM/EdPpAI4hiyuljF5schIdhEcspkHJzJ+gwy1pFXc3FC3fQecXR+6HIat+0rwm8+IrpFQgG6fL9A8bLDnn7hOU1hSW9kGO28VwPdvpFWJVX44awXxqUQ6h81VcCg5PS1VQhn4qVseMD/i11MN9EinIiAb6WIkUPcNDmiY5WDQh/9NNMpE+Fz6kcuteYMqMQ+jecfo8MAX1jwsmVeIM5mO/z+z0vRfIBHuAjDAQCKvS/GjI3+o+HxcOU+oGDVu8lEshaVG7B3t4OfV2BqjMsRJyvImDOibaIVqirOsU5LYSayzB1fySpHZuQSjqdpl+WnHb9ynQzWtVdN+HPrlqAnPD47p//PnVB4zwcXe9AzWuWtsGUlpph2+qDx2QzF0z4ZK19JOqzrNZBnkYggXGrXcS+Pp8Y9hDgyWROriXVcM8BmWQnZ+dukXbA0NjaFFyLuiCGoKgAh8buudwO4N+O7hZuMWdN4/KGjxjpBkuYrZdhAqBfI3L7ITCetDPd7JLZRKK1AuWgy8HsdZYI2Zm16scboIXSamgl0+QkRtppd1+XsnvlwKgAET1Rp8WnC+rEFvJHwcREaCn5JkWfYWB/TU7MZj9dYDQYN5cjWV2Dr4Y858xFhHNG3Fq+DxpIZE0esmkTXACq7COwblit0fmDAJTNRvXqgbK529pPUogpmlXAZAnejVLyM0JwLRwiN+juL40+GnCnbp25lktcjbQFINNQQFRGraVR9kVH8Lr6MrPcmxD6fCT3Kkavxxh2pfVLQ8BByiQHXzPr2fyNPTMB7ZugkiZWaB1rEuGQ6dKno428fmNyK3m5qsZ5Q4+VyoHGDJtIDwbaKJSBOmekGd25TeNUDQEYT7hBfAP0tasKDRx5WzdOybovB697HwKMDlrZM5SdQhXQG0xBWab3CuQjAKOm71IX0ntCH2tNIMjU4LB7hKlIRAnOQdz5U9ECHZmox7+gsXjGmAlZKghWgYnf6Hd5dPIP0kmZPvhsWP0I1Acd8ONrVsHTjdRcoYHUCJFp+/uXVmEVTk4/wC8+f3GRyrfqCxmn7w5fWD8ClwCFHFed+O4vIN89fKfYuieuLq2FE75QGxrMC8L5aYeb6pdjxbT88kFhbiQrjOQWrlRdPhFLo0oxx1BLp+J41b4ixrB14wqyL4np329k0cmsQdG+q7wX6Ai2HBQs7KuVY7OYrPPzhW8ynIG48F8nhFioilngvT4LrEH9sNu4Yj9HkWLH8kcSq7J3xa9WhsgOBw1h0EgtWwQL9idRZ/QX5E1kZ0LruOcnam6A1OYrl4/80Z7KpIXDokgC201ZGcTsytGWoqN0MrcyLjxt+udDhUZ700AZgpd14SZX+x3R/Wt0riqBgwu0ADADRWB+6jmnUh8DDiv/m/QUnEC7XhdTon3s4XMbrmR6jXHalqEUNjyorqp/YjHA1Sw/Un/iX9hmdWIcgFMv/ByJa8XXlNR8K5Hr5PaHjcaRaAlbC5FGgRwoVqqsNrPznGnV4a6Iftes+c61fRDclqhCtQJYzPupoobaFUBpS7RcvfJAwwZCUKU8MnPMfG9jYYX/5MSuBN2O4P+53bJbRBuHJe1L3jCaIg4KfZ1Qcdx6TK+/nozw4COGDjB2M5nnEAhFhhCZjFlRJysE11dYii4hOREF1YgQV4AUvXxfs38jZfZt1Pv/8gPwqcI2sZ0SEchQf/pyK8t/mWTecN3sKuzTlLP3IKrhMJhIX8UTpf7KJOriuzNt1HRkUjLKBc9yzSoYRGs2zjfv2TRtUK/9YDw7ro2VkvK6lPIS7S//TKHRGaiqBWwJkmEAaEwFkQ9Wdx4gui2any/AC0kLXqoSL7fFFCdavDdaWqPjbdeCnoClUf/y+0aBBdNWPuDCZpq/Bc+Cu4Y3rIpvkV82FR5UudtBqPED0dnx1fiUD4Gq2KI0Y60bDs6Xaq+R50lKLHONJmoN04f4Q1HMjeeM65DmCnsS/+xqqmmyl7kLwbSISfHjIv86TAVH5yKiac8+qH9yaj/q/9scwAMx1uyBd2m857Bca44KMCVcqeGLQTKBqvE1NwN8QNx4CscAlLNsDSo4Hc3d8TVUAXOLY5/HpCieNLtusVox3EnONWTcDNHaqekrvWoxuZuQ3o34sEHeyZtNfdOlDMUjIdetvhFCrIbVn8JgeaTxmdV3AxK/lOgdUR8bc+Qu5WX+i2AJlolFgb4rMSlIIoX7Jr6R7wk5XnlzgOGekbALtyJPT47/svv1s8MEErbGrY95676jZ47rmTKoLc36AyUzy4uDThLvvKNMeOolhPIbazatndk0xxJgufKxbRwrw6zA25hGmEOTnoJaRaMB4tXuFsZY30HCBLIAWShsQ3BZj3yrxjg02MJolrLTOIkaUI52xGcFz/g4mcpK9JxGJqBvGQFLHf9SnWNfFuBuUI0m1HHZFZNHBwTp/HFD4zYyVCpNr5lIlzB1T7ziF3PBhplMkaNpJBZsM55AR/59+z1iHm3h5HRl1oKiBPvD+5S0ikC2tzEgzPnu1sA5hUWAF+8wHBaAejekZ91sER4jOJ2XLAqVsw5o+tdnlXuNlgKfUctRpnKk8QDpWXkfv8XKqgei/BrpU4H1bZF0RAHHc85f945X4x7u9tBSmKobGS+9pRhuZxqm8+4yv4J7lfEj8kaFa7iilKy1azzshp7mGjxyTD/nBk+n5CNdPMq0dpc08XmhATKpMPGxtz6HYpJV0CTSAukKpcfIZVc8VP/heSbJMsKnt/3NchTVJi10y8mTsckfWFwLOmcvcvVGdOvy/c+udnIxlFdU/mJGufLadOi9oXbu8hwAvC3wm3N4KurgV/d7F7c1JCyqp4mVO0JoYEIJ3Th8dWGseZ1y06JXb9jt+5F4AM2hjRTHdR/Wb75b1xdN2UoxVgjLNRKO0WlN2mUwuIHCOHO/ikC6VP4XHLvwDwD/Euv0UY7wXkL2UW5gD8tir5UiVEegg23n13ZTZro3EjSVbnFce/4vfxO8LmE4MgLCSOG+JZFjLL61HQ9Qmjap5MMAL8CjGuluc6gHZXwBGnjGpouvTXtPz+spR+EWMjYzdWly+/2FkUJ7roN5bHmdtei7/ONnJJIfOPRfajrveKgAIUz2+nYIQO69DhfnwS6wVqlWTYp4gTvHnyvp3tXg5wpswnyuL5rzvTWQtmLR6sz9kF0/JZvpB6HDaeuoC3NHUHtjW8CXngKlQbQNhDOX/XQSLMS2/cd6ALvfYtw5OdkiWy6Hn+iTGV3cHCTz42XZTzKFQM+qkrIOG0QUcu7pvyO6tyRBIqeaUl0SOWRjKyu6221JZfvlusfL26u6adINo0FjI/Gwl/lMBNbE4Y+SVxHlOzy1p5tmgQ3jJ9QIGLVW8qhuiwNlXDP6oucRfbK8qhMw5ernnoVw2DKv4cP7iL0U8jzdpK4psUgK1qvlr0ZY0DaXvNHz4oZCv/eEy5GUisopPPCDIkCpIg4JpSvy/ZpeEGqMXlNoMulAw6FaKZe4+SySpAKH++XDkF1lgGVni2SfJEwWl81R6/QlUm7ZFGqRHdJCLmOmKZO99zGEGH+2kbggV/lSWb7SVQiv3YJd76YtasOTv3zblCPnGy8GT8eY+DJRz2ExVe3uqg/XNKBJgVp2xxqlam0FAiFjJxI924u3bnlg2YIEqBbFIfFnYSxlNPKF/Pf68E815QRpsKQbpsaKVSRQ7hbIl7nz5l3jmGc7P9iBLI+6s9ujAJPs/H59Yz0Jf2pBeZli5ByMx4MqISTENrcwliEKunRLP343RdJWNC4fLxpyFAnZPbbifV2d0ZWz9Blb8qE7FASf8vxXVBNKdRc4WIYvjH9LXJdScvLnwQP0aeuWPN78yyj3gpt0NB9qIwpSYC21YO4P2HvcrDEurLT9dNMK19l77wGn6UUO0NnywHpHhOfKKx56oaFgj8UNnChEDXDBZBVr/7torNVCOhix9+fs4Bwe+K6g03gYCjCrxSa30LJccHTXNc8eGhzVimdsDtnBr95Beyz+/5j59iteG5kbUrC6ur5oZm6tCXm0fEVNcW34HggqvRfVWIVQ7nS3WUOaJsuNM+YqW9dQouWmFE98G9ulC24eUikXnVRTfQrw3oXWB8uRJM7uoyzv0AOMLof431xcOuohhMyfPTmIBoT4RYeNNKrOM1793CxVIxvRoDbJF5N993c9x4/1SmFRmrIKSBIKqX2jovhkR3MYkaicZUpXKscXHEkBLm/rf5daTuxp1TVqe55lJ8wzqHlgKvMLfoJ1MrXrplKJKSyaiHJ1QK+RavasOIaJpDnTAVoe5zHOGp4yU9xpWt4YTrInokS4DwN+xcb72shrcIF+Jf+Gw+fbIqsnPVy7T+UtmPav65f9213h5AI0+NC67ytGalkqmtzKruNkcUBxtCGbOS2x81+7hVkfvk9qGAJAAMAZWZgh88HTwHVnQwDFBzy/3Vp90olEsIGzQWUq+PY7Fc9hjthRNGsCawQAY+HqvR49GYSfq9BS9qvgWac2Z8XLyzamXWf26fB5+iHBGF7CLISy+jSlwzfb4WLh2TM/DHYgbZloM7o2MFt04fbt7oZ3XX/JQR8PFByu2UsqoH9vGXyC4eEBbcnhRNQrDdcaynwiPu6bhPGEGCrQu+V7HBSh0pN1IifB9XDmJVrtFSMkXxL47gMNt33v9yWkrBqe2PCbynupuEW++WXnEmDCbCNzUMfIKftaxZRpKPxyeJYJvs2MQaRnN0vHG7Mb0JsSRVNtda23aSaguUMRJlhu5gJ5jAkowX8qVHxeDyLf3sFTChgyUb6TPMCzUEpWOVoZu8AoTNC9akhN3KxSP+6BB8/SfAh/BE/CpP8vKkHXFhpXjy/NoWXYEG1kqR73AInk8UH88KAX16pEGnnfvJpY6rjvIWTJ6R7GUnuiPa/ZSDZvXsVesJhhqHlIi44RjrQ7Mc3eIyuEaVqtrT+s6lSEc2q0sw9azQyGCzgQuhmLTFEWlrrw6Yu8fxh/5Cx26D4o1PPMd1z85W9aJ328eWYDNke3Ay4EHZEHLwxyxU1EFqxOy0z7f7WhkHhCl/aTZJxXg8wJXJvY17YPbBH1hZIgwHbz+bexngwNriUFU0sQaUMnw9Dh410hpPczfmeRHO1Vm3ggJO+tXjgecn03YVInQz4WcrJRG3/kFx5/Z2nSKxdsqMHKmfl4TyI36v6O+QjFDxoq6tH9fkENWb3W9ztI+6+GE+rGSPuV3eds9pgtP3qIZHHdunnkDsio1/8mGnKez7j/7dgakEXGEExe1eZ0MOiLfvv/yHyKpll6WiMlh5Us4hZIIGjSMRrAAvITuTCvn2aGzjo4/yYFvOmbusED4+mJECtr8+BKJkWRc1JjyN6uQGvRVQtIxu6vDlq7NVmJqQ/gqpysG1QJG/ybxZZiziPZOjOo8pkwMcpcDziLPQh5nWy8YcwrwHJFR+toM+tLlUUA64z6rbzy8CeHDia4/Y00YcX6qMa7gE7fJsgFCRTE+iCPjSqWAzf/OsHT5s/uXDjMhjAJd5vdlsZBobWrLi4TH4KQY7VjNaV8JX0F8UislO2v0wIYBcXeL7kFUCeG1MwRY6xUww5rWAmxEMI8WgMjEsvn3Z4CXBlu7MvffjMO6WRoOkOwEPHU4kJVS2qivANu9HlwtOtd7n6RLo4VCKRFHaVYAeeoI+ozwr95IzRp45ka2YUt1RTVIZC6VoQnLS43PGjN9HGmvQA7biwEx7MiPJgA3WrawY54YaA5p+8+kDM41bTFShk10gKaAUTLZmp7vxr4EeHNvrG5lXuji59T4QQiWFbeO0SGn4uOeSOoTu9puD4s/l1kdBrvy3mH9nNaCRNKJF1alZaXK8q44INbTettkRlRpHd6rGnJ/l7M0zHq3F1LbSGNeteVmAZG0JTWfU00E8ULeXf5d1E0uTwqzhaEIHncOb/csFyBKWJMjOyJNczkyWSM2/3KlahnCZ/ZwUZzB5JuSstNm38Kqja9Fy+esfsDPP7jsKCUAOin4Dybs9fXFaWAJtL5tGSdNsQjFl3m8UmL+9NeTu6Evg97kAAAAIeBiiUICiaLOkd931HX+f+LQ6z2QfM+CMf0fJCK/NG/KXvSVK0/T7zZhpIYhupG+9G72tKp5On6TfC4oXXC5Aao7sU0PGwT3OCUe8bagET9r65mL90IU8vUDMw2P812JUWowW55jJnC3ah3RkcvVwKrP4zsj4TKZwE8EjFo2FhRKRaM5ddbyxe2Z3/4Vs7dQM4SdplqUMs1bkvi7dVgtvl3jE2ioPQt+OxGksBUkQgVt5Uew+3jAxdWZ8O6fvrHZrQeq0X03DzzB0+q52Lbx4HQ8k5mbbhEHYwY2qRDSnI6Oeg3/EN5Tyyjr6Xj5ULLSYvQuTrvOqODo2hLKOHTbFITJVxs6OOGwUI9W+m6plNQu5QvXD8jLubsQ3QYmJ1OPVxWEOhorp2Z6OBsDJ50MulcKZ6akd8iDQPfp7LuiAtdCWmHdqADuzDbgYyAeLERjJet6NNb9Q+Ce28L62FnGDh6y+R/ck00shgdA4sDJpsyJjjRLsPuAS4PP8c4OUZOoe2PM831gapJOHpjgECmq+vdTnu1MN5YqaqE5+z4xFLBljLomzcmpf57b2YHHFC9cPZ8P5H7mlxJG+cxn9hB6EXXw24Z4mz5pmc1VnflxSBXba6Ugfri0ZNDJuGAvThGSqAfndYHEylbGXRopF2fV11FwSy4PGvlli/SH7RymlJvzrCtCbUHyu7dcjDaWjxuKQHMrC/1OUen1+YMz8cn19qGxUcDp6OrarEe7MYbFWYvpOYVs7uYQNebeTwqBPRrbiy/07ygIVPMboS3Unzx6oQ/4VxGN7MPBgKhY4CO0XbbneGXL+23l1L+3AZ0QW3sbW04MNt/0S2DGIzT5M5S7g/uuFWYpGzLdeCPMvEVQUu94wGTB9jRI89UasSpSM0rV4Vi+JqSckV6SF1wCCC5u7p8hvNiMwjU79kxmfEZ0wKfXHdCob28lSVKQvaEHC2qKCk4w0oLwr8YcPkLMobQa2IpOGmaUJXxKhiGF+B4kfQkcL46+SJ+t+Gp6Kalyt79Lo84g9JhNO63t0KEdE8PONnMMTFEYsq+aKwRVJsb9BkfTXGHlYPIPFPAb71sG8ct/5YMTnxL6modT95+6nZnXqGoAAAA==", "avatar": "data:image/webp;base64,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", "warehouse": "data:image/webp;base64,UklGRhoDAABXRUJQVlA4IA4DAACQEQCdASotADgAPkUejkUioaESvATMKAREs4AOAzuVfQBd2vYz9pMt89P/J7P+/kb+R2Y8/wH5Y8wH0w8zj/CeSr4SUwf+yf670r/9/zVfOX/U9T3/Tfm73gPRP/Y5QrEsMjThxB1krNEfjnbP6z4o5J27dmsAbStq9762Qs7UdNYjyfLeiAZi/8jnZnwQVu/8+W5MAAD+//j7wBfqitWen/Le+hlnkmkzqdXioL2vl+SI1Kqd/MONxcCdTti3Dxh9oLMyvEjhlDhkeShh381Y4va+H6QdidDcBH76GfRsbL2enzcJsF//+bj1agPx9tPvjp4MyyjH//6P//zYX6r/f//eAsz3l6n5n/mPX0fP+7hXc88Ww94//lX9cyvIXfTruPrH+pf4RDozyX5iucNUnnBzoFy+0GZhDntAMPDKp+AymzK/ViBJ1Z0lTot9NsYMWP/+wV9DfG+Dtv8uNK5LRtvihgg8R5yrWgdJmTm2Y28t6D7rF9pFon5gP8VYLdAsnGA7AOGxsf3zmyMMSiBv7lQ5SPwjFMKoFiSzk6NVLMcsEIeKkLe8KGluZBmm95McyH4sm6cvpZHlpYJQUbtU9W37Xuv0JXlVDmiwyyXXGKOlGgNmERkuanJQyClvmp734FdlDf4uZcWnPbyo7srrfYcW9nrvUI4dJHJZ8FeqzKKcztkh5DcIc9TmRtm9wAL9lDhwW3moIkLmycZxhnfFdiaGy4Y2p9ZKcNqtrpKn97TKSSZfY60eF6AT6Gs3993kCzR+Xdt0bYtVPTZ9rO7m3hfsoKmP6A9z2akdrC31H+/X6adL0I0f24FtJSpN8LKkNNOCzEqc9XxlHlxtfmWuOAYi//9Qdfxn6LnOlWTKy1lUBve74n/Bdz3IKxUaiyoKO/nsPSoZHqFwJOvVa8RoGFeYHwMFAIPqrZw0/y8LKS6v3cf0DWtyYM7FP+94FB3gotYh14uV8n2iyB/JOrDy1PoeUnYn8G/O9/8Ou/mqAkM39QDcyqAQSPEAkNfjHKH/et5qJ5R9ddnNh2AAAA==", "bronze": "data:image/webp;base64,UklGRnQBAABXRUJQVlA4IGgBAABQCACdASofACIAPjESh0KiIQ1VAwAQAYJQBOmWWFoPMZSDpXTBtKlF1z3dsLWOF+h2dNWJWxR2FYeH61QRvfN+LmQiy48cNcBzfGAA/v/+JptD4vTjmZ9WHtpq1dv9GWn/XCVPRRQ+ZWnP6/75F6WL/wE16CqXaYwSamnPgvwufe66I4k78rUH8Q6TvWWcgldcx/dbn3y5vsaxhYZFmVCN2MZUxKzshbtLDXbVG92ijdwdJEd1j0O1n0naPsooeoLtJ/dfhdRzT7YQ6PPu7HkvBtvD1iVrSeq8If7o7d2Nnf/yAdI2sgZJ8xwRhZ+9+MQt0wY3YzlHZQ/oXkwj6CZSrLBYJXJ+ArbYSPH1HRg9+3YW9Riuf/1EdJwWKT1mHvDBvkksHFRarx6KZlob1pukZKbcJeGXaEyeuIRLyI/hDL6ILacjr2e2738WBZAbBnZLpCSwZJn4r4USpD83af8oEBT3sxUAAAA=", "nav-home": "data:image/webp;base64,UklGRlQDAABXRUJQVlA4IEgDAABwEgCdASpAADkAPjEWiUMiISEUDf0AIAMEtIBlzPUUDz8FP2V7VbtD6k/uZlgnon41/lVqHf6P+RuWifL/7J+UfiV8Zf/a/yq2RX+xec7/cfcB7mPmf/Ye4V/Kv6R/jfzU43hW38ANW5nN4b/ctvc776bXhpFrdv3TIiYKzlVoQsW+gCUGJYtzzADUVELEK9P8NLBWMdznVU/RmAAA/v/yhfQdghW/ZI+xxvMRnudUlH/1t2sdG0Tgg7Bfe6orVfnW23IV6J9xuwgBYdWV7Eza2wDzsp0M6w1FGAhjZ+Z+U5vfewSkkHGt+xX4Wg4zeoqCOdpaH3m/nv+y/UcVmLAglzzWbQJ6voZO+Gvbif85SVo/sESiO3wq/jDjkyTjnmHM68o4T+WgJernq3jkyWqM+0r/zadOwP3vBEVCpufsfw6b4Q3nJgSeu00k09/JEza2vhKs/TU2FjVA6QgwelEd8g/WAqVkA1MwXAcTNUsbBznlLgCtp/gqHYddDK/C6/snoNtI+eWbyPk+MADLTRLpukBUjWlsqkYVrBZuiODRs85dkdCFmF7z/iUjA3KKLP65EPNMe//pv28IoTebS6WRq4M/hMv2T/CiGngvfg6Icj/66sclyXj/pGedXW6xjfMMLMMqgap553d8oFOd444gcN3QW/3FtK8Pe3lmdRWd0Ellzxx1aGqH0OB6aIU2QJwq0DLKHd/6JnM6Zcrhd+KTSonFy8X9zv5qo++2LBJ+r2tN5Mdt/L7BosG7LyDTn3v3UnkLlvysFqNWZTGM4gqhugKaGrBC/k3tn21D+f7lvIkVAF48+nRX0S6MUs/l1V511+tomfFmf/7JC//90ToNGYFfzX3sA85Muiz7WdeUMhKxW8liVv4sASEfojwceq6H7wof+cNwjn/a80BCP8oq55irQz9SdV8sJTstOKXKXBRCPebBy/phaq6yg+/fup/nS6/oVVweq49uo6kdtDZzyknchPgXBjcXnjVKHdL6URaVYBKy+fxk3fVI2J5Wfs/0ZSkf8xWIAgwC4IOwLXXaSfV4xfQG1ALmP1VWZVjiz/F5f1zzOvkzji3P7/0v63zdfcVP4vRNfmPEGw/iT2+YXbSsSMYjAAA=", "nav-shopping": "data:image/webp;base64,UklGRpwDAABXRUJQVlA4IJADAAAwEwCdASpAADkAPjEYiUOiIYkDABABglpAMoIMA7Vf8V9M3aL+PfVXJ6va/yv83Lwb2r/7N+Qv7Y5ZT/FflpzAfRv0Ifzj/Za4B/Iv6T/w/7V632ix5z/4vqe/5/83/hu9iHoxlhTmeRwDNKfXqM642YJ44KfOvbnOEPbcIwFGRfa0AE56LUlBKNzejH9W4/VYCRSA+FLH63XT9mqtE12ZtUAA/v/gn2zdB6bMwBivvIxBmZh6Q1yHlW0Rnzvu8OUvQ4b2f75OE1Eo0oq77HclVu4tczJ9S4ECiN7ad7IVs376FFdnXvI+x5kOPlYJU32NeUq0YSnWCT2PN30v+1jN905zX3rL0z8Q5rdtsvv2RVAwlxXEJst/qbCX3O9WHt3rM1st6ji0eb3Wcxttd62Jd5nQZcSrxm87m7pSATlqWXLojn9yL6HqzEcAxf2skNTWU0Yt9qdqhQTAjAcfpfmn/qCnlj/FJ81KM62bE/2YuT6tfVpBETzx0F46Yss9RKawIeYBvxlP0H/f6lmh/RQyRQ5L9N88SfLJONFJi6YRhGGbXS8WeXiM8MNT7OS7k+ICgPnbHkyJTAMdgrSV/8D9v+QBDXN2G9Oth0142rL8ab5RNyPvL79lyJAq7xuIJWX4p8IaD/MZ8/cSjNkxnjvNB7my1u3Z7ps3sMgny98V9eFrwzxgKoiJzdSjCrH+wibiB5DwTAZoLJibiyHbJL+A2lmcX1ypb/pQyhOgMzYuODtz9NTVNgCJWBjASEZP1Sf4S7/jF8R0cYH4AcFHKV2qf/eF4NlGWaNdZ8pEHoK5g+i2iNd8ZLa6ySDFQ5v4tlwu1CfyaBhuEZ75bKC6ifBjDfXyz5mXWnKOwKo0F508zaavnm1FoJAMEqGSqKS8yFvQvVVRunUVgf01HJaZqBXrU8OINC2GHJTdC2WN4ZDVwNfqYKYNiPzdbVw3Q0ftSBzOgjqPaMnkw/EOXw9zDP/oUx+DwwICyUxY29ytEzPQwjXlwUI8hJkrMlzynMCskfWQ9i/PSnR22qkC5MiOVrL5f4l/w/BtMpNtqnu6yOX2fhkklaWryAiUcERREaVsVi6NgcFZEYx0RQafdsV/4H58inmj/Six//icPWc6r700/a98l1Nr4BfSMUOybsLvQR46N6a6SRBNKV5ZlNGZiC6a/6UQG35cb+g40JbKnmyoGvyp4Uvi3jJisR84LtT2gAA=", "nav-discover": "data:image/webp;base64,UklGRsYFAABXRUJQVlA4ILoFAABQHACdASpAADgAPjEYiUOiIaESDAUkIAMEoAx16k0QD+u2YBlgG8o/sB6IGaO/0DtI/sf4ifsl243X31d/cHQL/X36X+O/5M87O8S/in9C/HD9xv8JogXqz8q/t/5eeLd6AdyD/tPy35vugB+Y/9p6P/+T93ftW+YP91/jf7n+vn2B/yX+gf4L+x/ut/hv//4n/239iv9gFORKAtugItI//94omiP8wTcgXMJMxRsxMjF9t4+6gC2Y08bI6kemDbc3GcpZ5rQl+yrDZ9XqAoR9Vw8QmcfHcx4Rf50nomRqUTjcMhiwpw/uHogAAP7/n/k9pEQ5/ovjHf7HeZAqSOrc58YheE5pAaGBmvs0CKzJOxJuIlTaScOX//k9hjQLADxqhVrn9UXExf004jC6S/0rpxufQfcXpOfBs87DIQ3rZP+hEJ/WgF8pRLzfZZ/bPx3OdMK51tn2Rfqc2C5LCWvUgYObiX1OShRV6fo+7okPPUPRrSyZS4F+AspDa7Cv9QkVstQqx9/0+teeEPi6qulesiv+I0zn0fZWSkCMfFG7uWDl6qdi3XN/euLJc7U2Iqz1sSUEF5vxwdbBgOUna4fsH/3DdOw7rdOAHgdLbwO47Y1xw7d/TA/my1axxKYi//Uac3Hx1xO4mxAeZTlf/C/dMa+/P/7FopBuIANmT8vAeGLRXHYAK+LsDtFtpj/RxodaY86gFcSn4+JIv/7TAHBtdf69+PMQs7e3afTcgafqtKCBUMdm1YI8D4kjgof+VuOASxoEr7SMTLSNrYmg76sHFL9ihABgLyq1/5tKFq0VMaCR2eI3Reb9Dz09STjHKr00f/R589PLXPGss32eNFbWmKQzHduVU18WH8aWe9he0nD2almheKoG3rL7b4XBtvoTCM2U+yqv7MsLP/9kc/y3VTjDAFqTIKvHJiqCni2KhfSgtcgX8jjqO0t8fIMjnf1fC5mdnFU6/494V8PgoLxzugHi8uHc9TOhxOKjDkHar4cva275RfTj0r7c37RPqZKP2b+OrV8qMO/LxusP+97z/+ajP/b/8ZtVv9SfRADxw0eLuz6/WJN391FQKdkxUKZgmb79OQVVabcA+6iCQLwwXTbkv/V/7X/5ouQdoPQtdE/Ul0Sl786+rd6D9kayYIizKsOv3P/63SXalvppsfutK4kIEetaPgHN/+uvIm5XX4KzBuDHcnn/+eQYVDTJYi7qAma5zLFXag8tBd1r2En0vBNB425ZgG4zF212Qdv9eF0VwYnq0yhoJ4nCKUk8pKyAJ+4h/IuO3j8WGQ5V3GskUCBCrPg4kfNDdeo8OQ0dYtfvD4yYynnPJvk6zEaw0ZJrHj5jnkdUWLbmDGbPlgFmJxQGYnJ3iL8ee6Kq479WWnaYsZaAeqFjMbD93QJvEkv3mQBaPo5MoQaHgKdemoHjnMXrCpR3qupf7WeAOAgC5IkIw1gWfC8ScYWrrp9Z5JKKuj+L1H7eV6S3MJ34RJRmGYIlOdNJX6OHmKIG4r0+msvWoVgVwAj8ilO///YLlSGL6/6qxFg4tXQSkdGiOp/9iRZ8DrmQ+gORrVv2FGX4w5M79gWVY9+UqhGpIe8HC5xu4tj/XGAT1f7JtoU8mUzhbyeYzSYZ//gAfOLeM8NWviN5g8UIXxf0tftSjikupTUbVh2q89e/g6MXAxANCIAGNr9Em/oeLijn/OHqeGh0SBJiCeDRvaEw00Xq0FGJQM1gJ2WNi8usJO9AIKrhj30F+qnbYYzfWCRFt6g4IKEcxp9fCZNlhGY0qz7VAlQIxV0WJRVU6LJmJGLECKEs9Qj/1qbobDRJJFDgPc8bnzbrOspwlcTdAuf81j2z6r2FDQ7s+LhLLw//6F9/7PEsiQ8P8nlcTPspoovWrq18vQ+L/4XCHOW+jJzBU4geJGrwJtvtBMeMzZ6GEOYujNpc+ZheFJBhCZFnpQNoAA==", "nav-mine": "data:image/webp;base64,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"};
 for(const img of document.querySelectorAll("[data-asset]")) img.src=assets[img.dataset.asset];
 const node=id=>document.getElementById(id);
-// Fixed sample snapshots for the December 10 demo. Historical reports end by December 9.
-const decemberNinth = {range:"12 月 9 日", caption:"12.09", money:"2,380.00", orders:10, refund:"120.00"};
-const tradePeriods = {
- realtime:{label:"实时", range:"12 月 10 日 00:00–16:00", money:"1,480.00", orders:6, refund:"80.00"},
- "recent-day":{label:"近1日", ...decemberNinth},
- "recent-week":{label:"近7日", range:"12 月 3 日–12 月 9 日", caption:"12.03–12.09", money:"14,280.00", orders:58, refund:"470.00"},
- "recent-month":{label:"近30日", range:"11 月 10 日–12 月 9 日", caption:"11.10–12.09", money:"58,940.00", orders:231, refund:"1,950.00"}
-};
-const calendarPeriods = {
- "calendar-day": {label:"自然日", options:[
-  decemberNinth,
-  {range:"12 月 8 日", caption:"12.08", money:"1,740.00", orders:7, refund:"65.00"},
-  {range:"12 月 7 日", caption:"12.07", money:"2,240.00", orders:9, refund:"60.00"}
- ]},
- "calendar-week": {label:"自然周", options:[
-  {range:"11 月 30 日–12 月 6 日", caption:"11.30–12.06", money:"14,200.00", orders:57, refund:"440.00"},
-  {range:"11 月 23 日–11 月 29 日", caption:"11.23–11.29", money:"13,480.00", orders:52, refund:"445.00"}
- ]},
- "calendar-month": {label:"自然月", options:[
-  {name:"12 月", range:"12 月 1 日–12 月 9 日", caption:"12.01–12.09", money:"18,640.00", orders:76, refund:"620.00"},
-  {name:"11 月", range:"11 月 1 日–11 月 30 日", caption:"11.01–11.30", money:"51,380.00", orders:196, refund:"1,670.00"}
- ]}
-};
+// Real-time view with illustrative totals, no historical-period controls.
+const tradeSnapshot = {money:"1,480.00",orders:6,refund:"80.00"};
 const experienceScore = "92.00";
 const inventoryRows = {
  "bid-watch": ["已鉴别待出价", "运动智能手环 · 黑色", "eligible-bid"],
@@ -1276,18 +1318,14 @@ const acknowledgedNotices=new Set();
 
 const saleCount=18;
 const routes={
- "trade-periods":["选择时间","","",[],""],
- "calendar-day":["选择自然日","","",[],""],
- "calendar-week":["选择自然周","","",[],""],
- "calendar-month":["选择自然月","","",[],""],
  messages:["商家通知","","",[],"通知和未读数量均为原型示例。"],
  support:["客服","得物 App 客服","从客服页查看已有咨询进度或获取帮助。",[["帮助中心","查验与履约问题"],["处理进度","查看既有咨询"]]],
  settings:["设置","商家信息","管理发货回寄地址及交易账户。",[["交易地址","发货和回寄地址"],["账户","收款与结算账户"]]],
  profile:["商家信息","商家信息与商家等级","查看账号基本信息、等级和经营权益。",[["卖家示例","朱*"],["商家等级","青铜商家"]]],
  "fee-policy":["商家费率政策","","查看当前技术服务费率的折扣状态和有效期。",[["技术服务费率折扣","无折扣"],["有效期","11.21–12.20"]]],
- "trade-amount":["成交金额","数据中心 · 交易概览","查看所选周期的成交金额。",[], "示意数据。成交金额的正式统计口径待确认。"],
- "orders-metric":["成交订单数","数据中心 · 交易订单","查看所选周期的成交订单数。",[], "示意数据。订单的纳入状态及计数口径待确认。"],
- refund:["退款金额","数据中心 · 退款金额","查看所选周期的退款金额。",[], "退款时间和统计口径待确认，原型数据为示意。"],
+ "trade-amount":["成交金额","数据中心 · 交易概览","查看今日实时累计的成交金额。",[], "示意数据。成交金额的正式统计口径待确认。"],
+ "orders-metric":["成交订单数","数据中心 · 交易订单","查看今日实时累计的成交订单数。",[], "示意数据。订单的纳入状态及计数口径待确认。"],
+ refund:["退款金额","数据中心 · 退款金额","查看今日实时累计的退款金额。",[], "退款时间和统计口径待确认，原型数据为示意。"],
  settlement:["结算账单","对账单","按月份和结算状态查看账单。",[["12 月账单","待结算、已结算记录"],["11 月账单","历史对账单"]]],
  "experience-score":["体验综合分","体验综合分 · 评分详情","首页展示最新可用考核周期的综合分。",[["展示分数",experienceScore+" 分"],["考核周期","自然月"]],"分数为演示值。"],
  "awaiting-bid":["待出价","在售管理 · 待出价","查看当前可以出价的商品及规格。",[],"商品与跳转为演示。"],
@@ -1322,9 +1360,6 @@ const routes={
 };
 let choice = "fulfill";
 let state = createState(choice);
-let tradeSelection = {mode:"realtime", report:tradePeriods.realtime};
-const periodMore = node("trade-period-more");
-const periodButtons = [...node("trade-period-picker").querySelectorAll("[data-period]")];
 const dialog = document.querySelector(".drawer"), overlay = document.querySelector(".sheet-overlay");
 const screenScroll = document.querySelector(".phone-scroll"), bottomNav = document.querySelector(".bottom-nav");
 const closeButton = dialog.querySelector(".close");
@@ -1434,7 +1469,7 @@ function renderBuyerCenter(){
   '<section class="buyer-card buyer-selling" aria-label="出售">',
   '<button type="button" class="buyer-card-title buyer-sale-title" id="switch-to-seller" data-route="seller-center">出售<small>'+sellerSwitch.querySelector("svg").outerHTML+'切换至得物卖家</small>'+arrow+'</button>',
   '<div class="buyer-grid">',
-  '<button type="button" class="buyer-stat" data-route="inventory"><b>'+saleCount+'</b><span>出售中</span></button>',
+  '<button type="button" class="buyer-stat" data-route="inventory"><b id="buyer-selling">'+sellingCount()+'</b><span>出售中</span></button>',
   '<button type="button" class="buyer-stat" data-route="shipment"><b id="buyer-shipping"></b><span>待发货</span></button>',
   '<button type="button" class="buyer-stat" data-route="sell"><b>一键转卖</b><span>12件好物，最高可卖 ¥8366</span></button>',
   '</div></section>',
@@ -1451,6 +1486,7 @@ function setBuyerView(active,focus=true) {
   if(!buyerCenter.childElementCount)renderBuyerCenter();
   sellerPosition=screenScroll.scrollTop;
   node("buyer-shipping").textContent=ordersFor("shipment").length;
+  node("buyer-selling").textContent=sellingCount();
  }
  screenScroll.hidden=active;
  buyerCenter.hidden=!active;
@@ -1538,68 +1574,11 @@ for(const [key, icon, name] of tools){
  item.append(mark,label);toolGrid.append(item);
 }
 function renderTradeData() {
- const {mode, report: data} = tradeSelection;
- const label = node("trade-period-label");
- label.hidden = !data.caption;
- label.textContent = data.caption ?? "";
- label.title = data.caption ? data.label + " · " + data.range : "";
- node("trade-figure").textContent = data.money;
- node("orders-figure").textContent = data.orders;
- node("refund-figure").textContent = data.refund;
- for (const button of periodButtons) {
-  button.setAttribute("aria-pressed", String(button.dataset.period === mode));
- }
- const moreSelected = !periodButtons.some(button => button.dataset.period === mode);
- periodMore.dataset.selected = String(moreSelected);
- periodMore.setAttribute("aria-label", moreSelected ? "更多统计周期，当前" + data.label : "更多统计周期");
+ node("trade-figure").textContent=tradeSnapshot.money;
+ node("orders-figure").textContent=tradeSnapshot.orders;
+ node("refund-figure").textContent=tradeSnapshot.refund;
 }
 
-function selectTradePeriod(mode, optionIndex) {
- const calendar = calendarPeriods[mode];
- const report = calendar ? calendar.options[Number(optionIndex)] : tradePeriods[mode];
- if (!report) return;
- tradeSelection = {mode, report:{...report, label:calendar?.label ?? report.label}};
- renderTradeData();
- closeDrawer();
-}
-
-function renderTradePeriodRows(key, list) {
- const calendar = calendarPeriods[key];
- const options = calendar ? calendar.options.map((option, index) => ({
-  label:option.name ?? option.range, range:option.name ? option.range : "", mode:key,
-  index, active:tradeSelection.mode === key && tradeSelection.report.range === option.range
- })) : [
-  ...["recent-week","recent-month"].map(mode => ({
-   label:tradePeriods[mode].label, range:tradePeriods[mode].range, mode, active:tradeSelection.mode === mode
-  })),
-  ...Object.entries(calendarPeriods).map(([route, period]) => ({label:period.label, route}))
- ];
- list.replaceChildren(...options.map(option => {
-  const line = document.createElement("li");
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "trade-period-option";
-  button.textContent = option.label;
-  if (option.route) {
-   button.dataset.route = option.route;
-   const arrow = document.createElement("span");
-   arrow.textContent = "›";
-   arrow.setAttribute("aria-hidden", "true");
-   button.append(arrow);
-  } else {
-   button.dataset.period = option.mode;
-   if (option.index !== undefined) button.dataset.periodChoice = option.index;
-   button.setAttribute("aria-pressed", String(option.active));
-  }
-  if (option.range) {
-   const range = document.createElement("small");
-   range.textContent = option.range;
-   button.append(range);
-  }
-  line.append(button);
-  return line;
- }));
-}
 function activeInventory() {
  const inventory = scenarios[choice].inventory;
  return {...inventory, "awaiting-bid": inventory["awaiting-bid"].filter(id => state.opportunities.has(inventoryRows[id][2]))};
@@ -1737,11 +1716,274 @@ function renderOpportunities() {
  if(!node("compare-panel").hidden) renderComparison();
 }
 
+// 各页签与首页计数共用一份模拟明细。已处理的单据保留在管理页，不再带操作入口。
+function processRecords(domain) {
+ const sample = scenarios[choice];
+ const records = [];
+ const pictures = {
+  "休闲板鞋":"shoe", "运动智能手环":"watch",
+  "户外羽绒服":"jacket", "黑钻户外羽绒服":"puffer"
+ };
+
+ function addTasks(type) {
+  const pending = ordersFor(type);
+  const handled = sample.orders.filter(id => sampleOrders[id].type === type && !state.orders.has(id));
+  for (const id of [...pending, ...handled]) {
+   const order = sampleOrders[id];
+   const active = state.orders.has(id);
+   const refund = type === "after-sale";
+   const status = refund ? "退款中" : active ? "待发货" : type === "inbound" ? "已寄仓" : "已发货";
+   const product = order.product.replace(/ (39 码|均码|Wal1TgVL8U)$/, "");
+   let spec = order.spec.replace(" 数量×", " × ").replace("39 ×", "39 码 ×");
+   if (id === "refund-shoe") spec = "39 码 · 尺码不合适";
+   const detail = active ? order.hint || (refund ? "待审核退款申请" : order.detail)
+    : refund ? "已提交审核，退款仍在处理中。" : type === "inbound" ? "已寄往仓库，等待签收。" : "卖家已确认发货。";
+   records.push({
+    id, status, product, spec, number:order.number, detail, image:pictures[product] || "",
+    ...(active ? {route:id, action:taskTypes[type].action, deadline:order.deadline} : {})
+   });
+  }
+ }
+
+ // 以下是只读样例，按商品与规格组合生成，编号仅用于区分演示列表里的记录。
+ const catalog = [
+  ["休闲板鞋","42 码","41.5 码","40 码"],
+  ["黑钻户外羽绒服","M 码","S 码","L 码"],
+  ["运动智能手环","白色","深蓝色","浅灰色"],
+  ["户外羽绒服","M 码","XXL 码","XS 码"],
+  ["轻量双肩包","灰色 · 20L","黑色 · 16L","米白 · 20L"],
+  ["纯棉短袖上衣","白色 · XL 码","黑色 · M 码","白色 · L 码"],
+  ["运动中筒袜","白色 · 均码","黑色 · 均码","灰色 · 均码"],
+  ["连帽冲锋衣","蓝色 · S 码","黑色 · L 码","蓝色 · M 码"]
+ ];
+ function addSamples(status, count, start, prefix, detail) {
+  for (let n = start; n < start + count; n++) {
+   const [product, ...variants] = catalog[n % catalog.length];
+   const spec = variants[Math.floor(n / catalog.length) % variants.length];
+   const code = String(n + 1).padStart(3,"0");
+   records.push({id:domain+"-"+code, status, product, spec, number:prefix+code, detail, image:pictures[product] || ""});
+  }
+ }
+
+ if (domain === "orders") {
+  addTasks("shipment");
+  addTasks("after-sale");
+  addSamples("已完成",24,0,"订单号 2026120800","这笔订单已完成交易。");
+  addSamples("已关闭",1,24,"订单号 2026120800","这笔订单已关闭，无需发货。");
+ } else if (domain === "warehouse") {
+  addTasks("inbound");
+  addSamples("查验中",2,12,"入仓单 RK20261211","仓库已签收，正在查验商品。");
+  addSamples("已上架",12,0,"入仓单 RK20261210","该入仓单的商品已上架。");
+ } else if (domain === "goods") {
+  const pending = new Set(activeInventory()["awaiting-bid"]);
+  for (const id of sample.inventory["awaiting-bid"]) {
+   const [, label, route] = inventoryRows[id];
+   const card = opportunityCards[route];
+   const [product, spec] = label.split(" · ");
+   const active = pending.has(id);
+   records.push({
+    id, status:active ? "待出价" : "出售中", product, spec, number:"商品编号 SP"+(100 + Object.keys(inventoryRows).indexOf(id)), image:card.image,
+    detail:active ? card.signal : card.feedback,
+    ...(active ? {route, action:"去出价", ...(card.highlight ? {deadline:card.note} : {})} : {})
+   });
+  }
+  addSamples("出售中",saleCount,0,"商品编号 SP","该规格正在出售，等待买家下单。");
+  addSamples("仓库中",3,saleCount,"商品编号 SP","该规格的商品目前在仓库中。");
+ }
+ return records;
+}
+
+const processViews = {
+ orders:{name:"订单",statuses:["待发货","退款中","已完成","已关闭"],hint:"查看发货、退款和交易结果"},
+ warehouse:{name:"仓发",statuses:["待发货","查验中","已上架"],hint:"跟进入仓单的发货和上架进度"},
+ goods:{name:"商品",statuses:["出售中","待出价","仓库中"],hint:"查看在售和在库商品"}
+};
+const viewKeys=Object.keys(processViews);
+const processCard=node("process-card"), manager=node("manager"), managerFeed=node("manage-feed");
+let currentView="orders", entryMode="fixed", managementView=null, managementFilter="全部", managerOrigin=null;
+function viewCount(rows,status){return rows.filter(row=>row.status===status).length}
+function sellingCount(){return viewCount(processRecords("goods"),"出售中")}
+function processMarkup(view,preview=false){
+ const {name,statuses}=processViews[view], rows=processRecords(view);
+ const tag=preview?"span":"button";
+ const interactive=attrs=>preview?"":'type="button" '+attrs;
+ const tabs=viewKeys.map(key=>{
+  const selected=key===view;
+  const attrs=interactive(`role="tab" id="pv-${key}" data-view-tab="${key}" aria-selected="${selected}" tabindex="${selected?0:-1}" aria-controls="process-metrics"`);
+  return `<${tag} ${attrs} class="process-tab${selected?" selected":""}">${processViews[key].name}</${tag}>`;
+ }).join("");
+ const link=key=>`<${tag} class="process-link" ${interactive(`data-manager="${key}"`)}>${processViews[key].name}管理</${tag}>`;
+ const metrics=statuses.map(status=>{
+  const n=viewCount(rows,status);
+  const action=n>0 && rows.some(row=>row.status===status && row.route);
+  const attrs=interactive(`data-manager="${view}" data-filter="${status}" aria-label="${name}，${status} ${n}，查看明细"`);
+  return `<${tag} ${attrs} class="data-point${action?" actionable":""}"><strong>${n}</strong><span>${status}</span></${tag}>`;
+ }).join("");
+ return `<span class="process-top">
+   <span class="process-tabs" ${preview?"":'role="tablist" aria-label="切换经营过程数据"'}>${tabs}</span>
+   ${entryMode==="fixed"?'<span class="process-live">实时</span>':link(view)}
+  </span>
+  <span class="process-metrics" style="--cols:${statuses.length}" ${preview?"":`role="tabpanel" aria-labelledby="pv-${view}" id="process-metrics"`}>${metrics}</span>
+  ${entryMode==="fixed"?`<span class="process-links" ${preview?"":'role="group" aria-label="进入管理页"'}>${viewKeys.map(link).join("")}</span>`:""}`;
+}
+function renderProcess(){
+ processCard.innerHTML=processMarkup(currentView);
+ node("current-process").textContent=processViews[currentView].name+" · "+(entryMode==="fixed"?"三个入口常驻":"仅当前入口");
+ if(!manager.hidden)renderManager(false);
+}
+function renderProcessChoices(){
+ node("compare-title").textContent="经营数据 · 联动预览";
+ node("compare-hint").textContent="选择管理入口的样式，点下方卡片预览对应数据。";
+ for(const button of node("entry-picker").children)button.setAttribute("aria-pressed",String(button.dataset.entryMode===entryMode));
+ node("comparison-options").innerHTML=viewKeys.map(key=>{
+  const view=processViews[key], active=currentView===key;
+  return `<button type="button" data-variant="${key}" aria-pressed="${active}" aria-label="预览${view.name}数据">
+   <span class="variant-heading"><b>${view.name}管理</b><span class="variant-flow">${view.hint}</span><span class="variant-action">${active?"✓ 当前展示":"切换 ›"}</span></span>
+   <span class="process-sample" aria-hidden="true">${processMarkup(key,true)}</span>
+  </button>`;
+ }).join("");
+ node("process-guide").innerHTML=`<div><b>切换数据</b><span>点「订单 / 仓发 / 商品」，或在数字区左右滑动。</span></div>
+  <div><b>进入管理</b><span>${entryMode==="fixed"?"三个管理入口始终可点，直接进入对应的全部列表。":"右上角只保留当前管理入口。切换页签后，入口同步变化。"}</span></div>
+  <div><b>查看明细</b><span>点数字或状态名直达筛选后的列表。订单的「待发货」看买家订单，仓发的「待发货」看入仓单。</span></div>
+  <p>交易数据展示今日实时累计，经营过程展示当前各状态的数量。数据均为模拟，红色表示仍有事项可处理。</p>`;
+}
+function selectView(next,{focus=false,preview=false,picker=false}={}){
+ if(!viewKeys.includes(next))return;
+ if(preview){
+  leaveManager(false);
+  leaveTodoCenter(false);
+  setBuyerView(false,false);
+  closeDrawer(false);
+  screenScroll.scrollTop=0;
+ }
+ const direction=Math.sign(viewKeys.indexOf(next)-viewKeys.indexOf(currentView));
+ currentView=next;
+ renderProcess();
+ if(focus)node("pv-"+next).focus({preventScroll:true});
+ if(!comparePanel.hidden && compareSubject==="process"){
+  renderProcessChoices();
+  if(preview&&!picker){
+   if(compactScreen.matches){
+    setComparison(false,false);
+    node("pv-"+next).focus({preventScroll:true});
+    processCard.scrollIntoView({block:"center",behavior:"instant"});
+   }else node("comparison-options").querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  }
+ }
+ const metrics=node("process-metrics");
+ node("variant-status").textContent=processViews[next].name+"数据，"+[...metrics.children].map(el=>el.lastElementChild.textContent+" "+el.firstElementChild.textContent).join("，");
+ if(direction&&!matchMedia("(prefers-reduced-motion: reduce)").matches)metrics.animate([{opacity:.4,transform:`translateX(${direction*9}px)`},{opacity:1,transform:"translateX(0)"}],{duration:170,easing:"ease-out"});
+}
+function shiftView(delta){
+ const next=viewKeys[viewKeys.indexOf(currentView)+delta];
+ if(next)selectView(next);
+}
+processCard.addEventListener("keydown",e=>{
+ if(!e.target.closest("[data-view-tab]"))return;
+ const i=viewKeys.indexOf(currentView);
+ const index={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+ if(index!==undefined){e.preventDefault();selectView(viewKeys[index],{focus:true})}
+});
+// A horizontal drag must never activate the filter under the release point.
+let gesture=null, swallowClick=false, lastWheel=0;
+processCard.addEventListener("pointerdown",e=>{
+ swallowClick=false;
+ if(!e.isPrimary||e.button!==0||!e.target.closest(".process-metrics")){gesture=null;return}
+ gesture={x:e.clientX,y:e.clientY,pointer:e.pointerId};
+ e.target.setPointerCapture?.(e.pointerId);
+});
+processCard.addEventListener("pointercancel",()=>{gesture=null});
+processCard.addEventListener("pointerup",e=>{
+ if(!gesture||gesture.pointer!==e.pointerId)return;
+ const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+ gesture=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>9)swallowClick=true;
+ if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.45)shiftView(dx<0?1:-1);
+});
+processCard.addEventListener("wheel",e=>{
+ if(!e.target.closest(".process-metrics")||Math.abs(e.deltaX)<4||Math.abs(e.deltaX)<1.6*Math.abs(e.deltaY))return;
+ e.preventDefault();
+ const t=performance.now();
+ if(!lastWheel||t-lastWheel>240)shiftView(e.deltaX>0?1:-1);
+ lastWheel=t;
+},{passive:false});
+processCard.addEventListener("click",e=>{
+ if(swallowClick&&e.detail){swallowClick=false;e.preventDefault();return}
+ const tab=e.target.closest("[data-view-tab]"), target=e.target.closest("[data-manager]");
+ if(tab){
+  if(tab.dataset.viewTab!==currentView)selectView(tab.dataset.viewTab,{focus:true});
+ }else if(target)showManager(target);
+});
+node("entry-picker").addEventListener("click",e=>{
+ const option=e.target.closest("[data-entry-mode]");
+ if(!option||option.dataset.entryMode===entryMode)return;
+ entryMode=option.dataset.entryMode;
+ selectView(currentView,{preview:true,picker:true});
+});
+
+function showManager(origin){
+ managerOrigin={key:origin.dataset.manager,filter:origin.dataset.filter};
+ managementView=managerOrigin.key;
+ managementFilter=managerOrigin.filter||"全部";
+ screenScroll.inert=true;
+ bottomNav.hidden=true;
+ manager.hidden=false;
+ renderManager();
+ node("manage-back").focus({preventScroll:true});
+}
+function leaveManager(restore=true){
+ if(manager.hidden)return;
+ closeDrawer(false);
+ manager.hidden=true;
+ managerFeed.replaceChildren();
+ bottomNav.hidden=false;
+ screenScroll.inert=false;
+ managementView=null;
+ if(restore){
+  const target=[...processCard.querySelectorAll("[data-manager]")].find(el=>el.dataset.manager===managerOrigin.key && el.dataset.filter===managerOrigin.filter);
+  (target||node("pv-"+currentView)).focus({preventScroll:true});
+ }
+}
+function renderManager(reset=true){
+ const view=processViews[managementView], rows=processRecords(managementView);
+ const tabs=["全部",...view.statuses];
+ const filtered=managementFilter==="全部"?rows:rows.filter(row=>row.status===managementFilter);
+ node("manage-title").textContent=view.name+"管理";
+ node("manage-filters").innerHTML=tabs.map(status=>`<button class="management-filter" type="button" data-status="${status}" aria-pressed="${status===managementFilter}">${status}${status==="全部"?"":`<small>${viewCount(rows,status)}</small>`}</button>`).join("");
+ const count=filtered.length,unit=managementView==="goods"?"个规格":"单";
+ managerFeed.innerHTML=`<div class="manage-summary"><span>${managementFilter} · ${count} ${unit}</span><span>模拟数据</span></div>`+
+ (filtered.map(row=>{
+  const image=row.image?`<img alt="" src="${opportunityProducts[row.image]}">`:`<svg aria-hidden="true" viewBox="0 0 24 24">${groupIcons.restock}</svg>`;
+  return `<button class="manage-record" type="button" data-record="${row.id}" ${row.route?`data-route="${row.route}"`:""} aria-haspopup="dialog">
+   <span class="manage-header"><span>${row.number}</span><b>${row.status}</b></span>
+   <span class="manage-main"><span class="manage-thumb">${image}</span><span class="manage-copy"><b>${row.product}</b><small>${row.spec}</small></span></span>
+   <span class="manage-footer"><span class="${row.deadline?"manage-deadline":""}">${row.deadline||row.detail}</span><span class="manage-action">${row.action||"查看详情"}</span></span>
+  </button>`;
+ }).join("") || `<p class="manage-empty">暂无${managementFilter}的${({orders:"订单",warehouse:"入仓单",goods:"商品"})[managementView]}</p>`);
+ if(reset)managerFeed.scrollTop=0;
+}
+node("manage-back").addEventListener("click",()=>leaveManager());
+node("manage-filters").addEventListener("click",e=>{
+ const status=e.target.closest("[data-status]")?.dataset.status;
+ if(!status)return;
+ managementFilter=status;
+ renderManager();
+ node("manage-filters").querySelector("[aria-pressed=true]").focus({preventScroll:true});
+});
+managerFeed.addEventListener("click",e=>{
+ const target=e.target.closest("[data-record]");
+ if(target&&!target.dataset.route)openRoute("record:"+target.dataset.record);
+});
+
 function renderComparison() {
  const tasks=compareSubject==="tasks";
  node("compare-title").textContent=tasks?"经营待办 · 方案对比":"经营机会 · 方案对比";
  node("compare-rule").hidden=!tasks;
- node("emphasis-picker").hidden=tasks;
+ const process=compareSubject==="process";
+ node("entry-picker").hidden=!process;
+ node("process-guide").hidden=!process;
+ node("emphasis-picker").hidden=tasks||process;
+ if(process)return renderProcessChoices();
  if(tasks)return renderTaskComparison();
  for (const control of node("emphasis-picker").children) {
   control.setAttribute("aria-pressed",String(control.dataset.emphasis===emphasis));
@@ -1766,6 +2008,7 @@ function renderComparison() {
 
 function setComparison(open,restore=false,subject=compareSubject,focus=true) {
  if(open){
+  leaveManager(false);
   leaveTodoCenter(false);
   setBuyerView(false,false);
   if(!overlay.hidden)closeDrawer(false);
@@ -1777,20 +2020,23 @@ function setComparison(open,restore=false,subject=compareSubject,focus=true) {
  panel.dataset.subject=subject;
  node("presentation").dataset.compare=subject;
  node("presentation").classList.toggle("comparing",open);
- for(const id of ["compare-trigger","compare-launch"])node(id).setAttribute("aria-expanded",String(open&&!tasks));
+ for(const id of ["compare-trigger","compare-launch"])node(id).setAttribute("aria-expanded",String(open&&subject==="opportunities"));
+ node("process-launch").setAttribute("aria-expanded",String(open&&subject==="process"));
  for(const id of ["task-trigger","task-launch"])node(id).setAttribute("aria-expanded",String(open&&tasks));
  sizePresentation();
  if(open) {
   renderComparison();
   panel.scrollTop=0;
-  if(focus) panel.querySelector(tasks ? '[data-variant][aria-pressed="true"]' : '[data-emphasis][aria-pressed="true"]').focus({preventScroll:true});
+  if(focus) panel.querySelector(subject==="process" ? "[data-entry-mode][aria-pressed=true]" : tasks ? '[data-variant][aria-pressed="true"]' : '[data-emphasis][aria-pressed="true"]').focus({preventScroll:true});
  } else if(restore){
-  const target=!todoCenter.hidden?todoCenter:!buyerCenter.hidden?buyerCenter:node(tasks?"task-trigger":"compare-trigger");
+  const target=!manager.hidden?manager:!todoCenter.hidden?todoCenter:!buyerCenter.hidden?buyerCenter:node(subject==="process"?"process-launch":tasks?"task-trigger":"compare-trigger");
   target.focus({preventScroll:true});
  }
 }
 
 function applyVariant(mode, fromPicker=false) {
+ if(compareSubject==="process")return selectView(mode,{preview:true});
+ leaveManager(false);
  leaveTodoCenter(false);
  setBuyerView(false,false);
  if(!overlay.hidden)closeDrawer(false);
@@ -2010,14 +2256,7 @@ node("tasks").addEventListener("click",event=>{
 
 function renderHome() {
  if(!buyerCenter.hidden) node("buyer-shipping").textContent=ordersFor("shipment").length;
- const inventory = activeInventory();
- for (const point of document.querySelectorAll(".fulfillment-metrics [data-route]")) {
-  const route = point.dataset.route;
-  const count = Object.hasOwn(inventory, route) ? inventory[route].length : ordersFor(route).length;
-  point.querySelector("strong").textContent = count;
-  point.dataset.count = count;
-  point.dataset.attention = count > 0 && (route === "shipment" || route === "after-sale");
- }
+ renderProcess();
  renderTasks();
  renderOpportunities();
  document.querySelectorAll("[data-scenario]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scenario === choice)));
@@ -2033,6 +2272,13 @@ function rankedOpportunities() {
 }
 
 function routeContent(key) {
+ if(key.startsWith("record:")&&managementView){
+  const row=processRecords(managementView).find(item=>item.id===key.slice(7));
+  if(!row)return;
+  const view=processViews[managementView];
+  return [view.name+"详情",view.name+"管理 · "+row.status,row.detail,
+   [["商品",row.product],["规格",row.spec],["编号",row.number],["状态",row.status]],"模拟数据"];
+ }
  const bucket = bucketInfo(key);
  if(bucket) {
   const {type,meta,ids} = bucket;
@@ -2089,8 +2335,9 @@ function routeRows(key, defaultRows) {
  const openShipments = ordersFor("shipment").length;
  const completedShipments = scenarios[choice].orders.filter(id => sampleOrders[id].type === "shipment").length - openShipments;
  const sentCount = (6 + completedShipments) + " 单";
- const trade = tradeSelection.report;
- const windowRows = [["统计周期",trade.label],["日期范围",trade.range]];
+ const trade = tradeSnapshot;
+ const windowRows = [["数据范围","今日 00:00 至当前 · 实时累计"]];
+ if(key==="inventory")return [["在售商品",sellingCount()+" 件（示例）"],["库存状态","可售、已入仓及异常状态"]];
  const metricsAndStates = {
   "trade-amount":[...windowRows,["成交金额","¥"+trade.money]],
   "orders-metric":[...windowRows,["成交订单数",trade.orders+" 单"]],
@@ -2116,8 +2363,6 @@ function renderRoute(key, entry, feedback) {
   paintNoticeBadge();
  }
  const rows = routeRows(key, defaultRows);
- const isPeriodPicker = key === "trade-periods" || Object.hasOwn(calendarPeriods, key);
- dialog.classList.toggle("trade-period-drawer", isPeriodPicker);
  node("drawer-back").hidden = routeHistory.length === 0;
  node("notice-tools").hidden = key !== "messages";
  node("drawer-title").textContent = title;
@@ -2126,7 +2371,7 @@ function renderRoute(key, entry, feedback) {
  node("drawer-feedback").hidden = !feedback;
  node("drawer-feedback").textContent = feedback;
  const description = node("drawer-description");
- description.hidden = Boolean(feedback) || isPeriodPicker;
+ description.hidden = Boolean(feedback);
  const emptyInventory = {"awaiting-bid":"暂无待出价商品。", unsellable:"暂无无法动销商品。"};
  description.textContent = rows.length ? explanation : (taskTypes[key]?.empty ?? emptyInventory[key] ?? explanation);
  node("drawer-note").textContent = note;
@@ -2134,9 +2379,6 @@ function renderRoute(key, entry, feedback) {
  paintAcknowledgement(notice);
 
  const list = dialog.querySelector(".drawer-list");
- if (isPeriodPicker) {
-  renderTradePeriodRows(key, list);
- } else {
   list.replaceChildren(...rows.map(([label, value, next]) => {
     const line = document.createElement("li");
     const field = document.createElement("span");
@@ -2151,7 +2393,6 @@ function renderRoute(key, entry, feedback) {
     line.append(field, content);
     return line;
   }));
- }
 
  const order = sampleOrders[key];
  const canComplete = state.orders.has(key);
@@ -2181,6 +2422,7 @@ function openRoute(key, fromDrawer = false) {
   overlay.hidden = false;
   screenScroll.inert = true;
   todoCenter.inert = true;
+  manager.inert = true;
   buyerCenter.inert = true;
   bottomNav.inert = true;
  }
@@ -2192,14 +2434,15 @@ function openRoute(key, fromDrawer = false) {
 function closeDrawer(restore = true) {
  if (overlay.hidden) return;
  overlay.hidden = true;
- screenScroll.inert = !todoCenter.hidden;
+ screenScroll.inert = !todoCenter.hidden||!manager.hidden;
+ manager.inert = false;
  todoCenter.inert = false;
  buyerCenter.inert = false;
  bottomNav.inert = false;
  currentRoute = null;
  routeHistory.length = 0;
  if (restore) {
-  const focusTarget = returnFocus?.isConnected ? returnFocus : (!todoCenter.hidden ? todoFeed : buyerCenter.hidden ? screenScroll : buyerCenter);
+  const focusTarget = returnFocus?.isConnected ? returnFocus : (!manager.hidden ? managerFeed : !todoCenter.hidden ? todoFeed : buyerCenter.hidden ? screenScroll : buyerCenter);
   focusTarget.focus({preventScroll:true});
  }
 }
@@ -2223,6 +2466,8 @@ function commitDemoAction(key) {
 }
 
 function switchScenario(key) {
+ leaveManager(false);
+ currentView="orders";
  leaveTodoCenter(false);
  setBuyerView(false,false);
  closeDrawer(false);
@@ -2247,6 +2492,7 @@ function sizePresentation() {
 }
 new ResizeObserver(sizePresentation).observe(stage);
 compactScreen.addEventListener("change", sizePresentation);
+node("process-launch").addEventListener("click",()=>setComparison(comparePanel.hidden||compareSubject!=="process",false,"process"));
 node("compare-launch").addEventListener("click",()=>setComparison(comparePanel.hidden||compareSubject!=="opportunities",false,"opportunities"));
 node("task-launch").addEventListener("click",()=>setComparison(comparePanel.hidden||compareSubject!=="tasks",false,"tasks"));
 node("close-compare").addEventListener("click", () => setComparison(false, true));
@@ -2288,6 +2534,7 @@ node("comparison-options").addEventListener("click", event => {
  if(variant) applyVariant(variant.dataset.variant);
 });
 document.addEventListener("keydown",event=>{
+ if(event.key==="Escape" && !manager.hidden && overlay.hidden){event.preventDefault();leaveManager();return}
  if(event.key==="Escape" && !todoCenter.hidden && overlay.hidden){event.preventDefault();leaveTodoCenter();return}
  if(event.key==="Escape" && !buyerCenter.hidden && overlay.hidden) {
   event.preventDefault();
@@ -2310,11 +2557,9 @@ sizePresentation();
 document.addEventListener("click", event => {
  const scenario = event.target.closest("[data-scenario]");
  const route = event.target.closest("[data-route]");
- const period = event.target.closest("[data-period]");
  const demoAction = event.target.closest("[data-demo-action]");
  if (scenario) switchScenario(scenario.dataset.scenario);
  if (route) openRoute(route.dataset.route, dialog.contains(route));
- if (period) selectTradePeriod(period.dataset.period, period.dataset.periodChoice);
  if (demoAction) commitDemoAction(demoAction.dataset.demoAction);
  if (event.target.closest("[data-scroll-top]")) (buyerCenter.hidden ? screenScroll : buyerCenter).scrollTo({top:0,behavior:"smooth"});
 });
@@ -2359,7 +2604,7 @@ node("seller-score-value").textContent = experienceScore + " 分";
 renderTradeData();
 paintNoticeBadge();
 renderHome();
-if(!compactScreen.matches) setComparison(true,false,"opportunities",false);
+if(!compactScreen.matches) setComparison(true,false,"process",false);
 </script>
 </body>
 </html>
