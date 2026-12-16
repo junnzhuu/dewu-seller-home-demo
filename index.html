@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="use-iframe" content="true">
 <meta name="html-box-height-mode" content="auto">
-<meta name="description" content="得物个卖中心首页交互原型。可切换经营数据分区版与融合版。点订单管理、仓发管理或商品管理切换数据。点右侧按钮进入全部列表，点数字查看对应状态。">
+<meta name="description" content="得物个卖中心首页交互原型。可切换经营数据分区版与融合版。点商品管理、订单管理或仓发管理切换数据。点右侧按钮进入全部列表，点数字查看对应状态。">
 <title>得物个卖首页 · 经营数据双方案</title>
 <style>
 :root{color-scheme:light;--ink:#102725;--muted:#627572;--deep:#06645d;--line:#e4ecea;--mint:#e6f7f3;--paper:#f4f7f7;--white:#fff;--hot:#006d63;--money:#27705d}
@@ -230,10 +230,7 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
 .task-panel .section-head{margin:0 0 1px}
 .task-total{font-variant-numeric:tabular-nums}
 .task-list{display:grid}
-.task-action,.sell-action{display:inline-flex;align-items:center;justify-content:center;min-width:62px;min-height:24px;padding:3px 6px;border:1px solid transparent;border-radius:2px;font-size:var(--body-size);line-height:16px;font-weight:500;white-space:nowrap}
-.task-action{border-color:var(--outline);background:#fff;color:var(--action-ink)}
-.task-row:hover .task-action{border-color:var(--action-ink)}
-.task-row:active .task-action{background:#e6f7f6}
+.sell-action{display:inline-flex;align-items:center;justify-content:center;min-width:62px;min-height:24px;padding:3px 6px;border:1px solid transparent;border-radius:2px;font-size:var(--body-size);line-height:16px;font-weight:500;white-space:nowrap}
 .sell-action{display:flex;width:100%;min-height:32px;margin-top:8px;font-weight:600}
 .sell-action:hover{background:#00afb1}
 .sell-action:active{background:#009fa2}
@@ -309,7 +306,6 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
  .fee-prefix{display:inline}
 }
 @container(max-width:363px){
- .task-action{min-width:58px;padding-inline:4px}
 }
 @container(max-width:350px){
  .trade-data{padding-inline:10px}
@@ -322,7 +318,6 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
  .data-point,.settlement-link{font-size:10px}
  .trade-metrics{grid-template-columns:1.24fr .95fr 1.12fr .76fr}
  .panel.task-panel,.panel.opportunities{padding-inline:10px}
- .task-action{min-width:58px;font-size:11px}
 }
 @container(max-width:324px){
  .account .account-top{grid-template-columns:35px max-content minmax(0,1fr) auto;column-gap:4px}
@@ -598,7 +593,7 @@ body{background:#f3f5f7}
  .buyer-grid .buyer-stat,.buyer-grid .buyer-shortcut{font-size:10px}
 }
 /* Seller tasks and the filtered views of the same set of orders */
-#tasks,.todo-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tasks{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tasks .section-head{min-height:22px;margin-bottom:4px}
 #tasks .section-head h2{min-width:0}
 #tasks .task-total{border:0;background:none;padding:3px 0;min-height:26px;color:#676974;font-size:11px;font-weight:400;display:flex;align-items:center;gap:6px}
@@ -607,17 +602,13 @@ body{background:#f3f5f7}
 #tasks.is-clear .section-head{margin-bottom:0}
 #tasks:not(.is-clear){padding-bottom:9px}
 .task-list,.task-sample{display:grid;grid-template-columns:minmax(0,1fr);--task-line:12px;--task-sub:11px;--task-row:46px;--task-pic:33px;--task-gap:8px;--task-pad:7px;color:#14151a;--outline:#38ced0;--action-ink:#009fa3;--body-size:12px;--rule:#eeeef3}
-.task-list .task-row,.task-sample .task-row,.task-group{display:flex;gap:var(--task-gap);align-items:center;border:none;background:#fff;min-height:var(--task-row);padding:4px 0;line-height:1.3;width:100%;min-width:0;text-align:left}
-.task-row+.task-row,.task-group+.task-group{border-top:1px solid var(--rule)}
+.task-group{display:flex;gap:var(--task-gap);align-items:center;border:none;background:#fff;min-height:var(--task-row);padding:4px 0;line-height:1.3;width:100%;min-width:0;text-align:left}
+.task-group+.task-group{border-top:1px solid var(--rule)}
 .task-emblem{flex:none;width:var(--task-pic);height:var(--task-pic);border-radius:4px;background:#ecf9f9;color:#009ea2;display:grid;place-items:center}
 .task-emblem svg{width:59%;height:59%;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.task-row .task-emblem{color:#aa601a;background:#fff5e9}
 .task-copy{display:grid;flex:1;gap:2px;min-width:0;font-size:var(--task-line)}
 .task-copy>strong{display:flex;gap:7px;align-items:baseline;font-weight:600;white-space:nowrap;line-height:1.4;flex-wrap:wrap;row-gap:0}
 .task-copy>small{color:#747584;font-size:var(--task-sub);line-height:1.4;overflow-wrap:anywhere}
-.task-time{font-size:var(--task-sub);font-weight:500;color:#d53949;white-space:nowrap;font-variant-numeric:tabular-nums}
-.task-time.later{color:#996016}
-.task-row .task-action{flex:none;min-width:56px;font-size:var(--task-sub);padding:3px 7px}
 .todo-link{margin-left:auto;display:inline-flex;gap:6px;align-items:center;color:#656573;white-space:nowrap;font-size:var(--task-sub)}
 .todo-link strong{color:#d53949;margin-right:3px;font-weight:700;font-variant-numeric:tabular-nums}
 .task-remain{margin:5px 0 4px;line-height:1.35;color:#7f7f8e;font-size:var(--task-sub);text-align:left}
@@ -627,12 +618,10 @@ body{background:#f3f5f7}
 .task-tile b{font-weight:500}
 .task-tile .task-emblem{width:16px;height:16px;background:transparent}
 .task-tile .task-emblem svg{width:100%;height:100%}
-#task-list button:hover{background:#effafa}
+#task-list button:not(.task-card):hover{background:#effafa}
 .task-sample{pointer-events:none;border-top:1px solid #edf0f1;padding-top:4px;--task-row:clamp(44px,5.8vh,59px);--task-pic:36px}
 .task-sample .task-tile{min-height:36px}
-.task-sample .task-action{border-color:#44c6c6;color:#00898c}
 .task-sample .task-emblem{border-radius:4px}
-.task-sample .task-row .task-emblem{background:#fff5e9}
 #compare-panel[data-subject="tasks"] .variant-heading{margin-bottom:5px}
 #compare-panel[data-subject="tasks"] .variant-flow{color:#687282;font-size:11px}
 #compare-panel[data-subject="tasks"] .variant-heading b{white-space:nowrap}
@@ -641,12 +630,11 @@ body{background:#f3f5f7}
 @container(max-width:375px){
  .task-list,.task-sample{--task-row:45px;--task-pic:29px;--task-gap:6px;--task-line:11.5px;--task-sub:10.5px;--task-pad:6px}
  .task-copy>strong{gap:0 4px}
- .task-row .task-action{min-width:48px;padding-inline:5px}
  .task-tile{gap:4px}
  .todo-link{gap:4px}
 }
 @container(max-width:335px){
- .task-row .task-emblem,.task-tile .task-emblem{display:none}
+ .task-tile .task-emblem{display:none}
  .task-list,.task-sample{--task-pic:25px;--task-sub:10px;--task-pad:5px;--task-gap:4px}
  .task-group .task-emblem{display:none}
 }
@@ -682,7 +670,7 @@ body{background:#f3f5f7}
 .todo-tabs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#f1f3f5;border-radius:10px;padding:3px}
 .todo-tabs button{min-height:33px;border:none;color:#5a5f66;background:transparent;white-space:nowrap;font-size:12px;font-weight:600;border-radius:8px;padding:3px 0}
 .todo-tabs button[aria-pressed=true]{background:#171a20;color:#fff}
-.todo-tabs button[data-todo-tab="opp"][aria-pressed=true],.todo-card.is-opportunity .todo-card-head b{background:#007b7d}
+.todo-tabs button[data-todo-tab="opp"][aria-pressed=true]{background:#007b7d}
 .todo-tabs button b{margin-left:4px}
 .todo-tabs .has-urgent::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#ee5960;vertical-align:3px;margin-right:4px}
 .todo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:30px;padding:0 14px 9px;font-size:11px;background:#fff;color:#737781;border-bottom:1px solid #ebedf1}
@@ -698,32 +686,73 @@ body{background:#f3f5f7}
 .todo-toolbar .opp-filters button{padding:6px 0;flex:auto;color:#525965;background:#f2f4f5;border-radius:5px;white-space:nowrap}
 .todo-toolbar .opp-filters button[aria-pressed=true]{background:#e7f8f8;color:#007b7d;box-shadow:inset 0 0 0 1px #a0dedd}
 .todo-feed{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:9px 10px 26px;scrollbar-width:none;outline:0}
-.todo-card{background:#fff;border-radius:9px;border:1px solid #edeff2;padding:12px;margin:0 0 9px;font-size:12px;line-height:1.45}
-.todo-card-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.todo-card-head b{font-size:11px;background:#202229;color:white;padding:2px 6px;border-radius:3px;white-space:nowrap}
-.todo-card-head span:not(.task-time){color:#777986;font-size:11px}
-.todo-card-head .task-time{margin-left:auto;font-size:11px}
-.todo-goods{display:flex;gap:10px;align-items:center}
-.todo-goods .task-emblem{width:52px;height:52px;border-radius:6px}
-.todo-goods img{width:52px;height:52px;object-fit:contain;flex:none}
-.todo-goods>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
-.todo-goods strong{font-size:13px;font-weight:600}
-.todo-goods small{font-size:11px;color:#737682}
-.todo-card p{color:#626774;background:#f7f8fa;border-radius:4px;padding:7px 8px;margin:9px 0 0;font-size:11px}
-.todo-card footer{display:flex;align-items:center;gap:7px;margin-top:9px;justify-content:flex-end}
-.todo-card footer small{font-size:10px;color:#8a8b97;margin-right:auto}
-.todo-card footer button{padding:5px 11px;min-height:29px;font-size:12px;background:#fff;color:#32363b;border:1px solid #dde1e5;border-radius:5px}
-.todo-card footer button:last-child{font-weight:600;background:#009b9e;color:#fff;border-color:#009b9e}
+/* One task renderer, compact on the home screen and expanded in the task list. */
+.task-card{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%;min-width:0;text-align:left;
+ border:1px solid #eaeef1;border-radius:8px;background:#fff;padding:10px 11px;
+ color:#15161c;font-weight:400;font-size:11px;line-height:1.4;letter-spacing:0;
+ font-variant-numeric:tabular-nums;--tc-muted:#797e8b;--tc-color:#00b9bd
+}
+.task-card+.task-card{margin-top:7px}
+.tc-top,.tc-foot,.tc-split{display:flex;align-items:center;gap:8px}
+.tc-top{align-items:flex-start}
+.tc-ico{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#f2f4f6;font-size:16px}
+.tc-main,.tc-right{display:grid;gap:2px}
+.tc-main{min-width:0}
+.tc-name{font-size:13px;font-weight:650;line-height:1.35}
+.tc-sub,.tc-amount,.tc-due,.tc-num{color:var(--tc-muted)}
+.tc-right{flex:none;margin-left:auto;text-align:right;white-space:nowrap}
+.tc-num{line-height:1.05;font-size:11px}
+.tc-num b{font-size:17px;font-weight:750;color:#101117}
+.tc-due{font-weight:500}
+.task-card .tc-urgent{color:#f34a52;font-weight:600}
+.tc-split{flex-wrap:wrap;gap:2px 6px;color:#5e6370}
+.tc-split i{font-style:normal;color:#bcc4cb}
+.tc-note{display:block;background:#f6f7f9;color:#555d68;border-radius:5px;padding:6px 8px;line-height:1.45}
+.is-opportunity .tc-note{color:#177273;background:#f0fafa}
+.tc-action{display:inline-grid;place-items:center;min-height:26px;min-width:56px;padding:4px 11px;background:var(--tc-color);font-size:12px;color:white;font-weight:600;border-radius:5px;margin-left:auto}
+.task-card:hover{border-color:#99d7d8}
+.task-card:active .tc-action{background:#009da1}
+.task-list .task-card+.task-remain{margin-top:8px}
+.todo-feed .task-card{font-size:12px;gap:12px;border:0;padding:14px;border-radius:14px;--tc-color:#28b9c0}
+.todo-feed .task-card+.task-card{margin-top:10px}
+.todo-feed .tc-name{font-size:15px;font-weight:700}
+.todo-feed .tc-top{gap:10px}
+.todo-feed .tc-ico{height:32px;width:32px}
+.todo-feed .tc-num b{font-size:20px}
+.todo-feed .tc-note{padding:8px 10px;border-radius:8px}
+.todo-feed .tc-action{min-height:36px;min-width:68px;border-radius:9px;font-size:13px;padding:7px 13px}
+.todo-feed .tc-main,.todo-feed .tc-right{gap:4px}
+.task-sample .task-card{gap:4px;padding:7px 9px;font-size:10.5px}
+.task-sample .tc-note{padding:4px 7px}
+.task-sample .tc-action{min-height:23px;font-size:11px}
+.task-sample .tc-name{font-size:12px}
+.task-sample .tc-num b{font-size:15px}
+@container(max-width:355px){
+ .task-card{padding:8px;gap:6px}
+ .tc-top{gap:6px}
+ .tc-ico{width:25px;height:25px;font-size:14px;border-radius:6px}
+ .tc-name{font-size:12.5px}
+ .tc-num b{font-size:16px}
+ .todo-feed .task-card{padding:11px;font-size:11px;gap:9px}
+ .todo-feed .tc-name{font-size:13px}
+ .todo-feed .tc-num b{font-size:18px}
+ .todo-feed .tc-top{gap:7px}
+ .todo-feed .tc-ico{width:28px;height:28px}
+ .tc-split{gap:2px 4px;font-size:10.5px}
+ .task-card.is-opportunity .tc-right{white-space:normal;max-width:43%}
+}
+
+.directory .ship-time{font-size:11px;color:#787e8a}
+.directory .ship-time.tc-urgent{color:#ee3c4d}
+@container(max-width:360px){.directory .ship-time{font-size:10px}.directory[data-section=orders] .dir-item-head{flex-wrap:wrap;gap:2px 7px;align-content:center}}
 .todo-feed .empty-tasks{text-align:center;padding-top:32%;font-size:13px;color:#777986}
 @container(max-width:342px){
  .todo-tabs{padding-inline:7px}
  .todo-tabs button{font-size:11px}
  .todo-tabs button b{margin-left:2px}
  .todo-tabs .has-urgent::before{display:none}
- .todo-card{padding:9px}
- .todo-card-head span{font-size:10px}
  .todo-toolbar{font-size:10px;padding-inline:9px}
- .todo-card footer button{padding:5px 7px;font-size:11px}
  .todo-toolbar .tier-go{padding:5px 6px}
 }
 /* The presentation controls stay outside the seller's home screen. */
@@ -839,7 +868,7 @@ body{background:#f3f5f7}
  display:block;position:relative;overflow:hidden;background:var(--connected);border-radius:var(--radius);
  box-shadow:inset 0 1px 0 #fff
 }
-[data-current="orders"] .process-window{border-bottom-left-radius:0}
+[data-current="goods"] .process-window{border-bottom-left-radius:0}
 .process-neck{
  display:block;position:absolute;top:100%;left:0;right:var(--entry-width);
  height:calc(var(--tab-height) - 3px);pointer-events:none
@@ -855,7 +884,7 @@ body{background:#f3f5f7}
 }
 .process-fill:before{right:100%;background:radial-gradient(circle at bottom left,transparent calc(var(--radius) - .5px),var(--connected) var(--radius))}
 .process-fill:after{left:100%;background:radial-gradient(circle at bottom right,transparent calc(var(--radius) - .5px),var(--connected) var(--radius))}
-[data-current="orders"] .process-fill:before{display:none}
+[data-current="goods"] .process-fill:before{display:none}
 .process-metrics{
  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));width:100%;
  padding:0 4px;touch-action:pan-y pinch-zoom
@@ -1156,7 +1185,7 @@ button:active{filter:brightness(.97)}
  </div>
  <section class="demo-guide type-guide task-guide" aria-labelledby="task-guide-title">
   <h2 id="task-guide-title">经营待办<small>2 类 · 11 种事项</small></h2>
-  <p>「重要待办」汇总售前准备、售后结算和成交机会中的重点事项。首页从前两类中最多单列 2 项，优先展示今日截止的事项。成交机会在首页「经营机会」和待办页中同步更新。</p>
+  <p>同一动作的多笔单据合成一张任务卡。首页从售前准备和售后结算中选出最多 2 项重要任务，优先展示最早到期的任务。右上角的数量还包括重要的成交机会。</p>
   <div class="catalog" id="task-guide-list">
    <details name="catalog">
     <summary><b>售前准备</b><span>商品能否上架，订单能否按时发出</span><small>9 种事项</small></summary>
@@ -1166,7 +1195,7 @@ button:active{filter:brightness(.97)}
     <p><strong>消息示例</strong>铃铛里的买家催发货和订单待发货合为一项。Tips 提醒收货仓变更时，只提示受影响且还未寄出的入仓单。</p>
    </details>
    <details name="catalog">
-    <summary><b>售后结算</b><span>缴纳应付款项，审核买家退款申请</span><small>2 种事项</small></summary>
+    <summary><b>售后结算</b><span>支付待缴费用项，审核买家退款申请</span><small>2 种事项</small></summary>
     <p><strong>缴款单</strong>有待缴金额且仍可操作时，查看单据、金额和缴款期限。</p>
     <p><strong>审核退款申请</strong>铃铛提醒退款申请待处理时，只有轮到卖家审核的申请才展示，审核完成后移除。</p>
    </details>
@@ -1240,12 +1269,12 @@ button:active{filter:brightness(.97)}
   <details class="extra-guide" name="catalog">
    <summary><span><b>体验路径</b>　查看原消息和对应的首页动作</span></summary>
    <ol>
-    <li>在「有待办和机会」场景，从铃铛打开仓址变更公告或退款通知，点击对应的经营待办。模拟处理后，首页移除待办，铃铛保留原消息。</li>
+    <li>在「有待办和机会」场景，从铃铛打开仓址变更公告或退款通知，点击对应的经营待办。模拟处理后，任务卡更新剩余单量，铃铛保留原消息。</li>
     <li>点「经营待办」对比三种布局。点右侧「重要待办」查看完整清单。混排时，点「其他待办」下的分类，只看尚未单列的事项。</li>
     <li>点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
     <li>点聚合入口查看这一类的商品，点单品直接操作。单品直达每批最多展示 4 个机会，点「下一批」或左右滑动翻页。混排中已单列的机会不重复计入「其他机会」。</li>
     <li>点「去调价」查看费率活动的适用条件。点「关联公告」可以回看活动通知。已读不会移除仍可操作的机会。</li>
-    <li>在「经营数据」切换分区版和融合版。上排为今日实时累计，下排为各状态当前数量，默认展示订单。点管理标签切换下排数据，点右侧按钮进入全部列表，点数字或状态查看对应清单。点结算账单看明细，点体验综合分看考核周期。</li>
+    <li>在「经营数据」切换分区版和融合版。上排为今日实时累计，下排为各状态当前数量，默认展示商品。点管理标签切换下排数据，点右侧按钮进入全部列表，点数字或状态查看对应清单。点结算账单看明细，点体验综合分看考核周期。</li>
    </ol>
   </details>
   <p>待办沿用聚合页的分类和数量，含 13 项原示例和 31 项补充示例。消息场景参考 2026.09.10–12.08 的公告与铃铛盘点，具体接入范围待确认。</p>
@@ -1285,7 +1314,7 @@ button:active{filter:brightness(.97)}
    <div class="inner">
     <section class="panel process-card" id="process-card" aria-label="经营过程实时数据">
      <div class="process-plate">
-      <div id="process-data" class="process-window" role="tabpanel" aria-labelledby="pv-orders">
+      <div id="process-data" class="process-window" role="tabpanel" aria-labelledby="pv-goods">
        <div class="process-metrics" id="process-metrics"></div>
       </div>
       <span class="process-neck" aria-hidden="true"><span class="process-fill"></span></span>
@@ -1392,65 +1421,65 @@ const inventoryRows = {
  "bid-shoe": ["可出价", "休闲板鞋 · 44 码", "open-shoe"],
  "blocked-shoe": ["出售受限", "休闲板鞋 · 41 码"]
 };
-// 分组、重要标记与 13 条样卡取自待处理聚合页，extra 为补齐分类数量的演示数据。
+// 任务按动作聚合。tier 用于重要待办分组，单据数量和处理进度由下方模拟明细提供。
 const taskTypes = {
- "shipment": {"bucket":"pre","label":"订单待发货","short":"订单待发货","target":"订单管理 · 待发货","action":"去发货","simulate":"模拟确认发货","feedback":"已确认发货。","empty":"暂无待发货订单。"},
- "inbound": {"bucket":"pre","label":"入仓单待发货","short":"入仓单待发货","target":"仓发管理 · 入仓单详情","action":"去发货","simulate":"模拟确认发货入仓","feedback":"已确认发货入仓。","empty":"暂无待发货的入仓单。"},
- "proof": {"bucket":"pre","label":"补传物流或发货凭证","short":"补传发货凭证","target":"仓发管理 · 物流凭证","action":"上传凭证","simulate":"模拟上传凭证","feedback":"已补传凭证，等待审核。","empty":"暂无需要补传的凭证。"},
- "parts": {"bucket":"pre","label":"补寄配件","short":"补寄配件","target":"售后单 · 配件补寄","action":"填写单号","simulate":"模拟提交补寄单号","feedback":"已提交补寄单号。","empty":"暂无需要补寄的配件。"},
- "pickup": {"bucket":"pre","label":"重新预约上门取件","short":"重新预约取件","target":"上门取件 · 重新预约","action":"重新预约","simulate":"模拟重新预约取件","feedback":"已重新预约上门取件。","empty":"暂无需要重约的取件单。"},
- "bid-bond": {"bucket":"pre","label":"出价保证金","short":"出价保证金待缴","target":"保证金账户 · 出价保证金","action":"去缴纳","simulate":"模拟缴纳出价保证金","feedback":"已缴纳出价保证金，出价继续生效。","empty":"暂无待缴的出价保证金。"},
- "inbound-bond": {"bucket":"pre","label":"入仓保证金","short":"入仓保证金待缴","target":"保证金账户 · 入仓保证金","action":"去缴纳","simulate":"模拟缴纳入仓保证金","feedback":"已缴纳入仓保证金，可创建入仓单。","empty":"暂无待缴的入仓保证金。"},
- "defect": {"bucket":"pre","label":"处理瑕疵","short":"瑕疵待确认","target":"仓发管理 · 瑕疵处理","action":"去确认","simulate":"模拟确认处理方式","feedback":"已确认瑕疵处理方式。","empty":"暂无待处理的瑕疵。"},
- "inspection": {"bucket":"pre","label":"处理查验异常","short":"查验异常待处理","target":"仓发管理 · 查验结果","action":"去处理","simulate":"模拟提交申诉","feedback":"已提交申诉，等待平台复核。","empty":"暂无需要处理的查验异常。"},
- "payment": {"bucket":"post","label":"缴款单","short":"缴款单待缴","target":"结算账单 · 缴款单详情","action":"去缴款","simulate":"模拟确认缴款","feedback":"已确认缴款。","empty":"暂无待缴款单。"},
- "after-sale": {"bucket":"post","label":"审核退款申请","short":"退款待审核","target":"售后中心 · 退款申请详情","action":"去审核","simulate":"模拟提交审核结果","feedback":"已提交退款审核结果。","empty":"暂无待审核的退款申请。"}
+ "shipment": {"bucket":"pre","label":"发货给买家","target":"订单管理 · 待发货","action":"去发货","simulate":"模拟确认发货","feedback":"已确认发货。","empty":"暂无待发货订单。","icon":"📦","tier":1,"later":"12月20日","note":"超时未发货将计入履约考核"},
+ "inbound": {"bucket":"pre","label":"发货入仓","target":"仓发管理 · 入仓单详情","action":"去发货","simulate":"模拟确认发货入仓","feedback":"已确认发货入仓。","empty":"暂无待发货的入仓单。","icon":"📥","tier":0,"later":"12月18日","note":"商品入仓后进入可售库存"},
+ "proof": {"bucket":"pre","label":"补传发货凭证","target":"仓发管理 · 物流凭证","action":"上传凭证","simulate":"模拟上传凭证","feedback":"已补传凭证，等待审核。","empty":"暂无需要补传的凭证。","icon":"🧾","tier":1,"note":"凭证缺失将导致入仓单关闭"},
+ "parts": {"bucket":"pre","label":"补寄配件","target":"售后单 · 配件补寄","action":"填写单号","simulate":"模拟提交补寄单号","feedback":"已提交补寄单号。","empty":"暂无需要补寄的配件。","icon":"🔌","tier":0,"sub":"缺充电盒","note":"补寄完成后可关闭售后工单"},
+ "pickup": {"bucket":"pre","label":"重新预约上门取件","target":"上门取件 · 重新预约","action":"重新预约","simulate":"模拟重新预约取件","feedback":"已重新预约上门取件。","empty":"暂无需要重约的取件单。","icon":"🏠","tier":0,"note":"再次预约失败将转为自寄"},
+ "bid-bond": {"bucket":"pre","label":"缴纳出价保证金","target":"保证金账户 · 出价保证金","action":"去缴纳","simulate":"模拟缴纳出价保证金","feedback":"已缴纳出价保证金，出价继续生效。","empty":"暂无待缴的出价保证金。","icon":"⚖️","tier":1,"sub":"3 件商品","note":"未缴将取消出价单，需重新出价"},
+ "inbound-bond": {"bucket":"pre","label":"缴纳入仓保证金","target":"保证金账户 · 入仓保证金","action":"去缴纳","simulate":"模拟缴纳入仓保证金","feedback":"已缴纳入仓保证金，可创建入仓单。","empty":"暂无待缴的入仓保证金。","icon":"🏬","tier":1,"sub":"3 件商品","note":"未缴将取消入仓单，需重新申请入仓"},
+ "defect": {"bucket":"pre","label":"处理瑕疵商品","target":"仓发管理 · 瑕疵处理","action":"去确认","simulate":"模拟确认处理方式","feedback":"已确认瑕疵处理方式。","empty":"暂无待处理的瑕疵。","icon":"🔍","tier":2,"later":"12月22日","note":"可批量选择降价出售或转至分销售卖"},
+ "inspection": {"bucket":"pre","label":"处理查验异常","target":"仓发管理 · 查验结果","action":"去处理","simulate":"模拟提交申诉","feedback":"已提交申诉，等待平台复核。","empty":"暂无需要处理的查验异常。","icon":"⌚","tier":0,"later":"12月21日","sub":"每单剩 1 次申诉机会","note":"可上传进货凭证发起申诉，逾期不可申诉"},
+ "payment": {"bucket":"post","label":"支付待缴费用","target":"结算账单 · 缴款单详情","action":"去缴款","simulate":"模拟确认缴款","feedback":"已确认缴款。","empty":"暂无待缴款单。","icon":"💳","tier":0,"later":"12月23日","sub":"平台服务费及仓储、物流费用","note":"逾期将从货款余额中扣除"},
+ "after-sale": {"bucket":"post","label":"审核退款申请","target":"售后中心 · 退款申请详情","action":"去审核","simulate":"模拟提交审核结果","feedback":"已提交退款审核结果。","empty":"暂无待审核的退款申请。","icon":"↩️","tier":0,"note":"超时未处理将默认同意退款"}
 };
 const sampleOrders = {
- "ship-shoe": {"type":"shipment","product":"得物限定运动休闲鞋 39 码","spec":"白色 / 39 数量×1","number":"订单号 2026121200938","deadline":"剩 2 小时 18 分","due":138,"tier":1,"status":"买家已支付，待发货","detail":"超时未发货将计入履约考核","summary":"得物限定运动休闲鞋 · 39 码 × 1","extra":false},
- "ship-hat": {"type":"shipment","product":"潮流刺绣棒球帽 均码","spec":"黑色 / 均码 数量×2","number":"订单号 2026121198220","deadline":"剩 20 小时 30 分","due":1230,"tier":0,"status":"待发货","detail":"核对款式、数量和收货地址，寄出后回填物流单号。","summary":"潮流刺绣棒球帽 · 黑色 × 2","extra":false},
- "inbound-sneaker": {"type":"inbound","product":"篮球鞋 Wal1TgVL8U","spec":"套装 2 数量×10","number":"货号 Wal1TgVL8U","deadline":"剩 2 天","due":2880,"tier":0,"status":"待卖家发货入仓","detail":"核对仓址和 10 件入仓商品，寄出后回填运单号。","summary":"篮球鞋 · 待发货入仓 10 件","extra":false},
- "proof-hoodie": {"type":"proof","product":"联名款连帽卫衣 L 码","spec":"灰色 / L 数量×1","number":"入仓单 RK20261210441","deadline":"剩 5 小时 20 分","due":320,"tier":1,"status":"物流单号校验失败，需补传","detail":"凭证缺失将导致入仓单关闭","summary":"联名款连帽卫衣 · L 码，单号校验失败","extra":false},
- "parts-earbuds": {"type":"parts","product":"无线降噪耳机（缺充电盒）","spec":"套装 1 数量×1","number":"售后单 SH20261209117","deadline":"剩 2 天","due":2880,"tier":0,"status":"买家申请补寄缺失配件","detail":"请核对缺失配件，寄出充电盒后填写补寄单号。","summary":"无线降噪耳机 · 需补寄充电盒","extra":false},
- "pickup-parcel": {"type":"pickup","product":"退货包裹 · 上门取件","spec":"上海市 浦东新区 · 张先生","number":"取件码 QJ20261211007","deadline":"剩 7 小时 30 分","due":450,"tier":1,"status":"首次取件失败，需重新预约","detail":"再次预约失败将转为自寄","summary":"退货包裹 · 首次取件失败","extra":false},
- "payment-fee": {"type":"payment","product":"平台服务费缴款单","spec":"账单周期 2026-11","number":"缴款单号 JK20261201-88 · ¥1,286.40","deadline":"剩 3 天","due":4320,"tier":0,"status":"待缴纳，逾期将从货款余额扣除","detail":"核对账期及应缴金额，逾期将从货款余额扣除。","summary":"平台服务费 · ¥1,286.40","extra":false},
- "bid-deposit": {"type":"bid-bond","product":"篮球鞋等 6 个出价","spec":"需缴纳 ¥1,200 · 涉及 3 个 SKU 系列","number":"出价批次 PB20261212-06","deadline":"剩 3 小时 40 分","due":220,"tier":1,"status":"出价单即将取消，需缴纳保证金","detail":"缴纳后出价单继续生效，无需重新出价","summary":"¥1,200 · 逾期将取消 6 个出价","extra":false},
- "inbound-deposit": {"type":"inbound-bond","product":"入仓服务保证金 · 标准档","spec":"¥5,000","number":"适用业务 · 仓发入仓","deadline":"剩 23 小时 10 分","due":1390,"tier":2,"status":"入仓保证金待缴纳","detail":"缴纳入仓服务保证金后可创建入仓单。","summary":"¥5,000 · 缴纳后可创建入仓单","extra":false},
- "refund-shoe": {"type":"after-sale","product":"得物限定运动休闲鞋 39 码","spec":"申请原因：尺码不合适","number":"退款单 TK20261211553 · ¥899","deadline":"剩 10 小时 45 分","due":645,"tier":1,"status":"待卖家审核，超时默认同意","detail":"请核对退款原因和 ¥899 的申请金额。","summary":"运动休闲鞋 · ¥899，超时默认同意","extra":false},
- "defect-sneaker": {"type":"defect","product":"篮球鞋 Pt752RqZqg","spec":"套装 2 数量×9 · 货值 ¥1,386","number":"货号 Pt752RqZqg","deadline":"剩 21 小时 50 分","due":1310,"tier":2,"status":"入仓查验发现瑕疵，待处理","detail":"瑕疵：鞋盒挤压变形 · 可退回或降价出售","summary":"篮球鞋 · 9 件，鞋盒挤压变形","extra":false},
- "inspection-watch": {"type":"inspection","product":"机械腕表 42mm 精钢","spec":"套装 1 数量×1","number":"查验单 CY20261210042","deadline":"剩 3 天","due":4320,"tier":0,"status":"鉴别未通过，可发起申诉","detail":"申诉需上传进货凭证，剩 1 次机会","summary":"机械腕表 · 鉴别未通过","extra":false},
- "inspection-serum": {"type":"inspection","product":"精华套装 50ml×2","spec":"套装 3 数量×4","number":"查验单 CY20261209311","deadline":"剩 5 天","due":7200,"tier":0,"status":"疑似非正品，待确认","detail":"请核对查验记录。如有异议，可提交凭证发起申诉。","summary":"精华套装 · 待确认查验结果","extra":false},
- "ship-jacket": {"type":"shipment","product":"户外羽绒服","spec":"黑色 / L 码 × 1","number":"订单号 1028","deadline":"剩 6 小时 19 分","due":379,"tier":0,"status":"买家已催发货","detail":"请核对寄送地址，寄出后填写物流单号。","summary":"户外羽绒服 · L 码，买家已催发","extra":true,"hint":"买家已催发"},
- "inbound-shoe": {"type":"inbound","product":"休闲板鞋","spec":"黑色 / 40 码 × 1","number":"入仓单 RK031","deadline":"剩 7 小时 19 分","due":439,"tier":0,"status":"收货仓地址已变更","detail":"请按最新仓址寄送至廊坊仓 B 区 2 号收货口，寄出后回填运单号。","summary":"休闲板鞋 · 40 码，仓址已变更","extra":true,"hint":"收货仓地址已变更","rows":[["新收货地址","廊坊仓 B 区 2 号收货口"]]},
- "defect-puffer": {"type":"defect","product":"黑钻户外羽绒服","spec":"粉色 / M 码 × 1","number":"查验单 0967","deadline":"剩 8 小时 19 分","due":499,"tier":0,"status":"袖口有轻微污渍，待处理","detail":"请查看袖口污渍的查验记录，确认是否同意按瑕疵继续交易。","summary":"黑钻户外羽绒服 · M 码，袖口有污渍","extra":true},
- "service-watch": {"type":"after-sale","product":"运动智能手环","spec":"银色 · 退款 ¥269","number":"退款单 0876","deadline":"剩 12 小时 19 分","due":739,"tier":0,"status":"待卖家审核，超时默认同意","detail":"请查看手环的退款申请和凭证，在时限内提交审核结果。","summary":"运动智能手环 · 银色，退款 ¥269","extra":true},
- "ship-tshirt": {"type":"shipment","product":"纯棉短袖上衣","spec":"白色 / XL 码 × 1","number":"订单号 2026121211421","deadline":"剩 1 天","due":1440,"tier":0,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"纯棉短袖上衣 · 白色 / XL 码 × 1","extra":true},
- "ship-bag": {"type":"shipment","product":"轻量双肩包","spec":"灰色 / 20L × 1","number":"订单号 2026121211422","deadline":"剩 28 小时 20 分","due":1700,"tier":0,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"轻量双肩包 · 灰色 / 20L × 1","extra":true},
- "ship-coat": {"type":"shipment","product":"连帽冲锋衣","spec":"蓝色 / S 码 × 2","number":"订单号 2026121211423","deadline":"剩 33 小时","due":1980,"tier":0,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"连帽冲锋衣 · 蓝色 / S 码 × 2","extra":true},
- "inbound-bag": {"type":"inbound","product":"户外斜挎包","spec":"橄榄绿 × 4","number":"入仓单 RK20261212501","deadline":"剩 40 小时","due":2400,"tier":0,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"户外斜挎包 · 橄榄绿 × 4","extra":true},
- "inbound-socks": {"type":"inbound","product":"运动中筒袜","spec":"白色 / 均码 × 12","number":"入仓单 RK20261212502","deadline":"剩 3 天","due":4320,"tier":0,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"运动中筒袜 · 白色 / 均码 × 12","extra":true},
- "proof-coat": {"type":"proof","product":"长款保暖外套","spec":"米色 / M 码 × 1","number":"入仓单 RK20261212033","deadline":"剩 33 小时 30 分","due":2010,"tier":0,"status":"发货凭证不清晰，需补传","detail":"请重新上传能够辨认物流单号的发货凭证。","summary":"长款保暖外套 · 米色 / M 码 × 1","extra":true},
- "pickup-1": {"type":"pickup","product":"休闲鞋退货包裹","spec":"杭州市 · 西湖区","number":"取件码 QJ20261212121","deadline":"剩 13 小时","due":780,"tier":0,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"休闲鞋 · 需要重约取件","extra":true},
- "pickup-2": {"type":"pickup","product":"运动背包退货包裹","spec":"上海市 · 杨浦区","number":"取件码 QJ20261212122","deadline":"剩 17 小时 20 分","due":1040,"tier":0,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"运动背包 · 需要重约取件","extra":true},
- "pickup-3": {"type":"pickup","product":"跑步外套退货包裹","spec":"北京市 · 朝阳区","number":"取件码 QJ20261212123","deadline":"剩 23 小时","due":1380,"tier":0,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"跑步外套 · 需要重约取件","extra":true},
- "pickup-4": {"type":"pickup","product":"保温杯退货包裹","spec":"南京市 · 玄武区","number":"取件码 QJ20261212124","deadline":"剩 26 小时 50 分","due":1610,"tier":0,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"保温杯 · 需要重约取件","extra":true},
- "pickup-5": {"type":"pickup","product":"运动长裤退货包裹","spec":"成都市 · 武侯区","number":"取件码 QJ20261212125","deadline":"剩 31 小时 20 分","due":1880,"tier":0,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"运动长裤 · 需要重约取件","extra":true},
- "defect-1": {"type":"defect","product":"休闲帆布鞋","spec":"白色 / 36 码","number":"查验单 CY20261212201","deadline":"剩 14 小时 30 分","due":870,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒破损。请核对查验记录，选择退回或降价出售。","summary":"休闲帆布鞋 · 鞋盒破损","extra":true},
- "defect-2": {"type":"defect","product":"运动跑鞋","spec":"黑色 / 42 码","number":"查验单 CY20261212202","deadline":"剩 18 小时 40 分","due":1120,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"鞋面有划痕。请核对查验记录，选择退回或降价出售。","summary":"运动跑鞋 · 鞋面有划痕","extra":true},
- "defect-3": {"type":"defect","product":"圆领卫衣","spec":"米白色 / M 码","number":"查验单 CY20261212203","deadline":"剩 23 小时 30 分","due":1410,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"领口有污点。请核对查验记录，选择退回或降价出售。","summary":"圆领卫衣 · 领口有污点","extra":true},
- "defect-4": {"type":"defect","product":"皮质手提包","spec":"黑色 / 小号","number":"查验单 CY20261212204","deadline":"剩 28 小时 30 分","due":1710,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"五金有划痕。请核对查验记录，选择退回或降价出售。","summary":"皮质手提包 · 五金有划痕","extra":true},
- "defect-5": {"type":"defect","product":"棉质长裤","spec":"棕色 / L 码","number":"查验单 CY20261212205","deadline":"剩 29 小时 40 分","due":1780,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"裤脚有脱线。请核对查验记录，选择退回或降价出售。","summary":"棉质长裤 · 裤脚有脱线","extra":true},
- "defect-6": {"type":"defect","product":"太阳镜","spec":"银色镜框","number":"查验单 CY20261212206","deadline":"剩 37 小时 20 分","due":2240,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"镜盒有压痕。请核对查验记录，选择退回或降价出售。","summary":"太阳镜 · 镜盒有压痕","extra":true},
- "defect-7": {"type":"defect","product":"保温随行杯","spec":"蓝色 / 500ml","number":"查验单 CY20261212207","deadline":"剩 40 小时","due":2400,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"杯盖有划痕。请核对查验记录，选择退回或降价出售。","summary":"保温随行杯 · 杯盖有划痕","extra":true},
- "defect-8": {"type":"defect","product":"轻量徒步鞋","spec":"灰色 / 43 码","number":"查验单 CY20261212208","deadline":"剩 46 小时","due":2760,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒变形。请核对查验记录，选择退回或降价出售。","summary":"轻量徒步鞋 · 鞋盒变形","extra":true},
- "defect-9": {"type":"defect","product":"牛仔外套","spec":"浅蓝色 / M 码","number":"查验单 CY20261212209","deadline":"剩 3 天","due":4320,"tier":0,"status":"入仓查验发现瑕疵，待处理","detail":"袖口有脱线。请核对查验记录，选择退回或降价出售。","summary":"牛仔外套 · 袖口有脱线","extra":true},
- "inspection-1": {"type":"inspection","product":"腕表","spec":"黑色 / 40mm","number":"查验单 CY20261212301","deadline":"剩 25 小时 20 分","due":1520,"tier":0,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"腕表 · 查验结果待确认","extra":true},
- "inspection-2": {"type":"inspection","product":"皮革腰带","spec":"棕色 / 100cm","number":"查验单 CY20261212302","deadline":"剩 34 小时","due":2040,"tier":0,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"皮革腰带 · 查验结果待确认","extra":true},
- "inspection-3": {"type":"inspection","product":"运动板鞋","spec":"白色 / 38 码","number":"查验单 CY20261212303","deadline":"剩 73 小时","due":4380,"tier":0,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"运动板鞋 · 查验结果待确认","extra":true},
- "inspection-4": {"type":"inspection","product":"双肩背包","spec":"黑色 / 18L","number":"查验单 CY20261212304","deadline":"剩 4 天","due":5760,"tier":0,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"双肩背包 · 查验结果待确认","extra":true},
- "payment-1": {"type":"payment","product":"仓储服务费缴款单","spec":"2026-11 · ¥268.00","number":"缴款单号 JK20261212-41","deadline":"剩 30 小时 20 分","due":1820,"tier":0,"status":"服务费待缴纳","detail":"请核对账期及金额，再确认缴款。","summary":"仓储服务费缴款单 · ¥268.00","extra":true},
- "payment-2": {"type":"payment","product":"物流服务费缴款单","spec":"2026-11 · ¥96.00","number":"缴款单号 JK20261212-42","deadline":"剩 4 天","due":5760,"tier":0,"status":"服务费待缴纳","detail":"请核对账期及金额，再确认缴款。","summary":"物流服务费缴款单 · ¥96.00","extra":true},
- "refund-jacket": {"type":"after-sale","product":"轻量羽绒服","spec":"黑色 / L 码 · ¥469","number":"退款单 TK20261212456","deadline":"剩 34 小时 50 分","due":2090,"tier":0,"status":"待卖家审核，超时默认同意","detail":"买家已提交退款申请。请核对原因及凭证，再提交审核结果。","summary":"轻量羽绒服 · 退款 ¥469","extra":true}
+ "ship-shoe": {"type":"shipment","product":"得物限定运动休闲鞋 39 码","spec":"白色 / 39 数量×1","number":"订单号 2026121200938","deadline":"剩 2 小时 18 分","due":138,"status":"买家已支付，待发货","detail":"超时未发货将计入履约考核","summary":"得物限定运动休闲鞋 · 39 码 × 1","extra":false,"day":0},
+ "ship-hat": {"type":"shipment","product":"潮流刺绣棒球帽 均码","spec":"黑色 / 均码 数量×2","number":"订单号 2026121198220","deadline":"剩 20 小时 30 分","due":1230,"status":"待发货","detail":"核对款式、数量和收货地址，寄出后回填物流单号。","summary":"潮流刺绣棒球帽 · 黑色 × 2","extra":false,"day":1},
+ "inbound-sneaker": {"type":"inbound","product":"篮球鞋 Wal1TgVL8U","spec":"套装 2 数量×10","number":"货号 Wal1TgVL8U","deadline":"剩 50 小时 20 分","due":3020,"status":"待卖家发货入仓","detail":"核对仓址和 10 件入仓商品，寄出后回填运单号。","summary":"篮球鞋 · 待发货入仓 10 件","extra":false,"day":2},
+ "proof-hoodie": {"type":"proof","product":"联名款连帽卫衣 L 码","spec":"灰色 / L 数量×1","number":"入仓单 RK20261210441","deadline":"剩 5 小时 20 分","due":320,"status":"物流单号校验失败，需补传","detail":"凭证缺失将导致入仓单关闭","summary":"联名款连帽卫衣 · L 码，单号校验失败","extra":false,"day":0},
+ "parts-earbuds": {"type":"parts","product":"无线降噪耳机（缺充电盒）","spec":"套装 1 数量×1","number":"售后单 SH20261209117","deadline":"剩 2 天","due":2880,"status":"买家申请补寄缺失配件","detail":"请核对缺失配件，寄出充电盒后填写补寄单号。","summary":"无线降噪耳机 · 需补寄充电盒","extra":false,"day":2},
+ "pickup-parcel": {"type":"pickup","product":"退货包裹 · 上门取件","spec":"上海市 浦东新区 · 张先生","number":"取件码 QJ20261211007","deadline":"剩 7 小时 30 分","due":450,"status":"首次取件失败，需重新预约","detail":"再次预约失败将转为自寄","summary":"退货包裹 · 首次取件失败","extra":false,"day":0},
+ "payment-fee": {"type":"payment","product":"平台服务费缴款单","spec":"账单周期 2026-11","number":"缴款单号 JK20261201-88 · ¥1,286.40","deadline":"剩 76 小时","due":4560,"status":"待缴纳，逾期将从货款余额扣除","detail":"核对账期及应缴金额，逾期将从货款余额扣除。","summary":"平台服务费 · ¥1,286.40","extra":false,"day":2,"amount":1286.4},
+ "bid-deposit": {"type":"bid-bond","product":"6 单出价保证金","spec":"3 件商品 · 合计 ¥1,200","number":"出价批次 PB20261212-06","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"缴纳后保留这 6 单出价。未缴将取消出价单，需重新出价。","summary":"¥1,200 · 逾期将取消 6 个出价","extra":false,"day":0,"units":6,"amount":1200},
+ "inbound-deposit": {"type":"inbound-bond","product":"3 单入仓保证金","spec":"3 件商品 · 合计 ¥5,000","number":"适用业务 · 仓发入仓","deadline":"剩 20 分钟","due":20,"status":"入仓保证金待缴纳","detail":"缴纳后保留这 3 单入仓申请。未缴将取消入仓单，需重新申请入仓。","summary":"¥5,000 · 缴纳后可创建入仓单","extra":false,"day":0,"units":3,"amount":5000},
+ "refund-shoe": {"type":"after-sale","product":"得物限定运动休闲鞋 39 码","spec":"申请原因：尺码不合适","number":"退款单 TK20261211553 · ¥899","deadline":"剩 10 小时 45 分","due":645,"status":"待卖家审核，超时默认同意","detail":"请核对退款原因和 ¥899 的申请金额。","summary":"运动休闲鞋 · ¥899，超时默认同意","extra":false,"day":0,"amount":899},
+ "defect-sneaker": {"type":"defect","product":"篮球鞋 Pt752RqZqg","spec":"套装 2 数量×9 · 货值 ¥1,386","number":"货号 Pt752RqZqg","deadline":"剩 29 小时 10 分","due":1750,"status":"入仓查验发现瑕疵，待处理","detail":"瑕疵：鞋盒挤压变形 · 可退回或降价出售","summary":"篮球鞋 · 9 件，鞋盒挤压变形","extra":false,"day":1},
+ "inspection-watch": {"type":"inspection","product":"机械腕表 42mm 精钢","spec":"套装 1 数量×1","number":"查验单 CY20261210042","deadline":"剩 81 小时 30 分","due":4890,"status":"鉴别未通过，可发起申诉","detail":"申诉需上传进货凭证，剩 1 次机会","summary":"机械腕表 · 鉴别未通过","extra":false,"day":2},
+ "inspection-serum": {"type":"inspection","product":"精华套装 50ml×2","spec":"套装 3 数量×4","number":"查验单 CY20261209311","deadline":"剩 110 小时","due":6600,"status":"疑似非正品，待确认","detail":"请核对查验记录。如有异议，可提交凭证发起申诉。","summary":"精华套装 · 待确认查验结果","extra":false,"day":2},
+ "ship-jacket": {"type":"shipment","product":"户外羽绒服","spec":"黑色 / L 码 × 1","number":"订单号 1028","deadline":"剩 14 小时 30 分","due":870,"status":"买家已催发货","detail":"请核对寄送地址，寄出后填写物流单号。","summary":"户外羽绒服 · L 码，买家已催发","extra":true,"hint":"买家已催发","day":1},
+ "inbound-shoe": {"type":"inbound","product":"休闲板鞋","spec":"黑色 / 40 码 × 1","number":"入仓单 RK031","deadline":"剩 2 天","due":2880,"status":"收货仓地址已变更","detail":"请按最新仓址寄送至廊坊仓 B 区 2 号收货口，寄出后回填运单号。","summary":"休闲板鞋 · 40 码，仓址已变更","extra":true,"hint":"收货仓地址已变更","rows":[["新收货地址","廊坊仓 B 区 2 号收货口"]],"day":2},
+ "defect-puffer": {"type":"defect","product":"黑钻户外羽绒服","spec":"粉色 / M 码 × 1","number":"查验单 0967","deadline":"剩 21 小时 50 分","due":1310,"status":"袖口有轻微污渍，待处理","detail":"请查看袖口污渍的查验记录，确认是否同意按瑕疵继续交易。","summary":"黑钻户外羽绒服 · M 码，袖口有污渍","extra":true,"day":1},
+ "service-watch": {"type":"after-sale","product":"运动智能手环","spec":"银色 · 退款 ¥269","number":"退款单 0876","deadline":"剩 15 小时","due":900,"status":"待卖家审核，超时默认同意","detail":"请查看手环的退款申请和凭证，在时限内提交审核结果。","summary":"运动智能手环 · 银色，退款 ¥269","extra":true,"day":1,"amount":269},
+ "ship-tshirt": {"type":"shipment","product":"纯棉短袖上衣","spec":"白色 / XL 码 × 1","number":"订单号 2026121211421","deadline":"剩 1 天","due":1440,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"纯棉短袖上衣 · 白色 / XL 码 × 1","extra":true,"day":1},
+ "ship-bag": {"type":"shipment","product":"轻量双肩包","spec":"灰色 / 20L × 1","number":"订单号 2026121211422","deadline":"剩 40 小时","due":2400,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"轻量双肩包 · 灰色 / 20L × 1","extra":true,"day":2},
+ "ship-coat": {"type":"shipment","product":"连帽冲锋衣","spec":"蓝色 / S 码 × 2","number":"订单号 2026121211423","deadline":"剩 57 小时","due":3420,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"连帽冲锋衣 · 蓝色 / S 码 × 2","extra":true,"day":2},
+ "inbound-bag": {"type":"inbound","product":"户外斜挎包","spec":"橄榄绿 × 4","number":"入仓单 RK20261212501","deadline":"剩 48 小时 20 分","due":2900,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"户外斜挎包 · 橄榄绿 × 4","extra":true,"day":2},
+ "inbound-socks": {"type":"inbound","product":"运动中筒袜","spec":"白色 / 均码 × 12","number":"入仓单 RK20261212502","deadline":"剩 51 小时 40 分","due":3100,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"运动中筒袜 · 白色 / 均码 × 12","extra":true,"day":2},
+ "proof-coat": {"type":"proof","product":"长款保暖外套","spec":"米色 / M 码 × 1","number":"入仓单 RK20261212033","deadline":"剩 14 小时 30 分","due":870,"status":"发货凭证不清晰，需补传","detail":"请重新上传能够辨认物流单号的发货凭证。","summary":"长款保暖外套 · 米色 / M 码 × 1","extra":true,"day":1},
+ "pickup-1": {"type":"pickup","product":"休闲鞋退货包裹","spec":"杭州市 · 西湖区","number":"取件码 QJ20261212121","deadline":"剩 13 小时","due":780,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"休闲鞋 · 需要重约取件","extra":true,"day":1},
+ "pickup-2": {"type":"pickup","product":"运动背包退货包裹","spec":"上海市 · 杨浦区","number":"取件码 QJ20261212122","deadline":"剩 17 小时","due":1020,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"运动背包 · 需要重约取件","extra":true,"day":1},
+ "pickup-3": {"type":"pickup","product":"跑步外套退货包裹","spec":"北京市 · 朝阳区","number":"取件码 QJ20261212123","deadline":"剩 20 小时 30 分","due":1230,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"跑步外套 · 需要重约取件","extra":true,"day":1},
+ "pickup-4": {"type":"pickup","product":"保温杯退货包裹","spec":"南京市 · 玄武区","number":"取件码 QJ20261212124","deadline":"剩 23 小时 30 分","due":1410,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"保温杯 · 需要重约取件","extra":true,"day":1},
+ "pickup-5": {"type":"pickup","product":"运动长裤退货包裹","spec":"成都市 · 武侯区","number":"取件码 QJ20261212125","deadline":"剩 28 小时 30 分","due":1710,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"运动长裤 · 需要重约取件","extra":true,"day":1},
+ "defect-1": {"type":"defect","product":"休闲帆布鞋","spec":"白色 / 36 码","number":"查验单 CY20261212201","deadline":"剩 23 小时 30 分","due":1410,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒破损。请核对查验记录，选择退回或降价出售。","summary":"休闲帆布鞋 · 鞋盒破损","extra":true,"day":1},
+ "defect-2": {"type":"defect","product":"运动跑鞋","spec":"黑色 / 42 码","number":"查验单 CY20261212202","deadline":"剩 27 小时","due":1620,"status":"入仓查验发现瑕疵，待处理","detail":"鞋面有划痕。请核对查验记录，选择退回或降价出售。","summary":"运动跑鞋 · 鞋面有划痕","extra":true,"day":1},
+ "defect-3": {"type":"defect","product":"圆领卫衣","spec":"米白色 / M 码","number":"查验单 CY20261212203","deadline":"剩 33 小时 30 分","due":2010,"status":"入仓查验发现瑕疵，待处理","detail":"领口有污点。请核对查验记录，选择退回或降价出售。","summary":"圆领卫衣 · 领口有污点","extra":true,"day":2},
+ "defect-4": {"type":"defect","product":"皮质手提包","spec":"黑色 / 小号","number":"查验单 CY20261212204","deadline":"剩 36 小时 30 分","due":2190,"status":"入仓查验发现瑕疵，待处理","detail":"五金有划痕。请核对查验记录，选择退回或降价出售。","summary":"皮质手提包 · 五金有划痕","extra":true,"day":2},
+ "defect-5": {"type":"defect","product":"棉质长裤","spec":"棕色 / L 码","number":"查验单 CY20261212205","deadline":"剩 45 小时 10 分","due":2710,"status":"入仓查验发现瑕疵，待处理","detail":"裤脚有脱线。请核对查验记录，选择退回或降价出售。","summary":"棉质长裤 · 裤脚有脱线","extra":true,"day":2},
+ "defect-6": {"type":"defect","product":"太阳镜","spec":"银色镜框","number":"查验单 CY20261212206","deadline":"剩 52 小时","due":3120,"status":"入仓查验发现瑕疵，待处理","detail":"镜盒有压痕。请核对查验记录，选择退回或降价出售。","summary":"太阳镜 · 镜盒有压痕","extra":true,"day":2},
+ "defect-7": {"type":"defect","product":"保温随行杯","spec":"蓝色 / 500ml","number":"查验单 CY20261212207","deadline":"剩 57 小时 30 分","due":3450,"status":"入仓查验发现瑕疵，待处理","detail":"杯盖有划痕。请核对查验记录，选择退回或降价出售。","summary":"保温随行杯 · 杯盖有划痕","extra":true,"day":2},
+ "defect-8": {"type":"defect","product":"轻量徒步鞋","spec":"灰色 / 43 码","number":"查验单 CY20261212208","deadline":"剩 3 天","due":4320,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒变形。请核对查验记录，选择退回或降价出售。","summary":"轻量徒步鞋 · 鞋盒变形","extra":true,"day":2},
+ "defect-9": {"type":"defect","product":"牛仔外套","spec":"浅蓝色 / M 码","number":"查验单 CY20261212209","deadline":"剩 95 小时","due":5700,"status":"入仓查验发现瑕疵，待处理","detail":"袖口有脱线。请核对查验记录，选择退回或降价出售。","summary":"牛仔外套 · 袖口有脱线","extra":true,"day":2},
+ "inspection-1": {"type":"inspection","product":"腕表","spec":"黑色 / 40mm","number":"查验单 CY20261212301","deadline":"剩 3 天","due":4320,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"腕表 · 查验结果待确认","extra":true,"day":2},
+ "inspection-2": {"type":"inspection","product":"皮革腰带","spec":"棕色 / 100cm","number":"查验单 CY20261212302","deadline":"剩 75 小时 10 分","due":4510,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"皮革腰带 · 查验结果待确认","extra":true,"day":2},
+ "inspection-3": {"type":"inspection","product":"运动板鞋","spec":"白色 / 38 码","number":"查验单 CY20261212303","deadline":"剩 85 小时 20 分","due":5120,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"运动板鞋 · 查验结果待确认","extra":true,"day":2},
+ "inspection-4": {"type":"inspection","product":"双肩背包","spec":"黑色 / 18L","number":"查验单 CY20261212304","deadline":"剩 4 天","due":5760,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"双肩背包 · 查验结果待确认","extra":true,"day":2},
+ "payment-1": {"type":"payment","product":"仓储服务费缴款单","spec":"2026-11 · ¥268.00","number":"缴款单号 JK20261212-41","deadline":"剩 3 天","due":4320,"status":"服务费待缴纳","detail":"请核对账期及金额，再确认缴款。","summary":"仓储服务费缴款单 · ¥268.00","extra":true,"day":2,"amount":268},
+ "payment-2": {"type":"payment","product":"物流服务费缴款单","spec":"2026-11 · ¥96.00","number":"缴款单号 JK20261212-42","deadline":"剩 87 小时","due":5220,"status":"服务费待缴纳","detail":"请核对账期及金额，再确认缴款。","summary":"物流服务费缴款单 · ¥96.00","extra":true,"day":2,"amount":96},
+ "refund-jacket": {"type":"after-sale","product":"轻量羽绒服","spec":"黑色 / L 码 · ¥469","number":"退款单 TK20261212456","deadline":"剩 22 小时 40 分","due":1360,"status":"待卖家审核，超时默认同意","detail":"买家已提交退款申请。请核对原因及凭证，再提交审核结果。","summary":"轻量羽绒服 · 退款 ¥469","extra":true,"day":1,"amount":469}
 };
 const scenarios = {
  fulfill: {
@@ -2067,13 +2096,13 @@ function processRecords(domain) {
 }
 
 const processViews = {
+ goods:{name:"商品",allLabel:"全部商品",statuses:["出售中","待出价","仓库中"]},
  orders:{name:"订单",allLabel:"全部订单",statuses:["待发货","退款中","已完成","已关闭"]},
- warehouse:{name:"仓发",allLabel:"全部入仓单",statuses:["待发货","查验中","已上架"]},
- goods:{name:"商品",allLabel:"全部商品",statuses:["出售中","待出价","仓库中"]}
+ warehouse:{name:"仓发",allLabel:"全部入仓单",statuses:["待发货","查验中","已上架"]}
 };
 const viewKeys=Object.keys(processViews);
 const processCard=node("process-card"), manager=node("manager"), managerFeed=node("manage-feed");
-let currentView="orders", managementView=null, managementFilter="全部", managerOrigin=null;
+let currentView=viewKeys[0], managementView=null, managementFilter="全部", managerOrigin=null;
 function viewCount(rows,status){return rows.filter(row=>row.status===status).length}
 function sellingCount(){return viewCount(processRecords("goods"),"出售中")}
 // Keep the same buttons and counts in both layouts. The tabs only control the second row.
@@ -2385,7 +2414,7 @@ function directoryItem(row){
   foot=`<div class="dir-actions"><small>共 1 个规格，${row.stock} 个商品库存</small><button class="primary" type="button" data-route="${route}">${row.action||"管理库存"}</button></div>`;
  }else if(dirPage==="orders"){
   const pending=row.tab==="待发货";
-  head=`<span>${row.tab}</span><span>订单号：${row.number}</span>`;
+  head=`<span>${row.tab}</span>${pending?`<span class="ship-time${row.due<=360?" tc-urgent":""}">${row.deadline}</span>`:""}<span>订单号：${row.number}</span>`;
   info=`<strong>${row.kind} ${row.product}</strong><b>DW-${row.sku}</b><span>${row.spec}</span>
    ${pending?'<span class="dir-chips"><span>取消转入仓</span><span>履约无忧</span></span>':""}
    ${pending?`<span>预计收入 ¥${row.income}</span>`:""}<span class="dir-price">出售价格 <b><small>¥</small>${row.price}</b></span>`;
@@ -2456,8 +2485,9 @@ manager.addEventListener("change",event=>{
  manager.querySelector(`[data-picker="${picker.dataset.picker}"]`).focus({preventScroll:true});
 });
 
-function showManager(origin){
- managerOrigin={key:origin.dataset.manager,filter:origin.dataset.filter};
+function showManager(origin,fromTask=false){
+ managerOrigin={key:origin.dataset.manager,filter:origin.dataset.filter,fromTask,fromTodo:!todoCenter.hidden};
+ if(managerOrigin.fromTodo)todoCenter.hidden=true;
  managementView=managerOrigin.key;
  const isDirectory=!managerOrigin.filter;
  manager.classList.toggle("directory",isDirectory);
@@ -2476,9 +2506,19 @@ function leaveManager(restore=true){
  closeDrawer(false);
  manager.hidden=true;
  managerFeed.replaceChildren();
+ managementView=null;
+ if(managerOrigin.fromTodo){
+  todoCenter.hidden=false;
+  renderTodoCenter(false);
+  if(restore)(todoFeed.querySelector('[data-route="shipping-list"]')||node("todo-back")).focus({preventScroll:true});
+  return;
+ }
  bottomNav.hidden=false;
  screenScroll.inert=false;
- managementView=null;
+ if(restore&&managerOrigin.fromTask){
+  (node("task-list").querySelector('[data-route="shipping-list"]')||node("task-summary")).focus({preventScroll:true});
+  return;
+ }
  if(restore){
   const target=[...processCard.querySelectorAll("[data-manager]")].find(el=>el.dataset.manager===managerOrigin.key && el.dataset.filter===managerOrigin.filter);
   (target||processCard.querySelector("button")).focus({preventScroll:true});
@@ -2615,11 +2655,11 @@ function bucketInfo(key) {
  return {type, meta:opportunityTypes[type], ids:bucket?.items || []};
 }
 
-// Every order belongs to a single operational bucket. Importance is a view of those orders.
+// All three layouts use the same action-level list.
 const todoLayouts = [
  {id:"grouped", number:"一", label:"按类聚合", description:"查看两类待办"},
- {id:"individual", number:"二", label:"单个事项直达", description:"直达重要事项"},
- {id:"mixed", number:"三", label:"混排", description:"重要事项直达，其余按类查看"}
+ {id:"individual", number:"二", label:"单个任务直达", description:"直达重要任务"},
+ {id:"mixed", number:"三", label:"混排", description:"重要任务直达，其余按类查看"}
 ];
 const todoLabels = {key:"重要待办",pre:"售前准备",post:"售后结算",opp:"成交机会"};
 const todoTiers = {1:"今日截止",2:"本周任务",3:"增长机会"};
@@ -2630,45 +2670,94 @@ let todoTab = "key", todoRemainder = false, todoOppFilter = "all", todoOrigin = 
 const taskSymbols = {
  pre:'<path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.3l9 5"/>',
  post:'<path d="M4 21V3l3 2 2-2 3 2 3-2 2 2 3-2v18l-3-2-2 2-3-2-3 2-2-2zM9 8l3 4 3-4M9 12h6m-6 3h6m-3-3v5"/>',
- shipment:'<path d="M2 17V5h12v12H8m6-9h4l4 5v4h-2m-4 0h-2M2 9h7M2 12h4"/><circle cx="6" cy="17" r="2.3"/><circle cx="18" cy="17" r="2.3"/>',
- bond:'<path d="M12 2 3.5 5v6c0 5 3.5 8.4 8.5 11 5-2.6 8.5-6 8.5-11V5zM9 7.5l3 4 3-4M9 11.5h6m-6 2.8h6m-3-3V17"/>',
- proof:'<path d="M14 2H5v20h14V7l-5-5v5h5M9 14l3-3 3 3m-3-3v7"/>',
- pickup:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/>',
- refund:'<path d="M4 6h13a4 4 0 0 1 4 4v6a3 3 0 0 1-3 3H5a2 2 0 0 1-2-2v-6M7 3 4 6l3 3M10 10l2 3 2-3m-4 3h4m-2 0v3"/>',
- alert:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6v7m0 4v.15"/>'
 };
 function taskIcon(type) {
- const symbols={"bid-bond":"bond","inbound-bond":"bond","after-sale":"refund",defect:"alert",inspection:"alert",payment:"post"};
- const drawing=taskSymbols[symbols[type]||type]||taskSymbols.pre;
+ const drawing=taskSymbols[type];
  return `<span class="task-emblem"><svg aria-hidden="true" viewBox="0 0 24 24">${drawing}</svg></span>`;
 }
+// Each card groups a single action. The task count and the number of orders are distinct.
+const opportunityTasks={
+ pricing:{title:"调整商品售价",icon:"🏷️",tier:3},
+ restock:{title:"补充缺货库存",icon:"📦",tier:3},
+ respond:{title:"响应买家还价",icon:"🤝",tier:3},
+ quote:{title:"为商品出价",icon:"🏷️",tier:0}
+};
+function opportunityTask(type,ids) {
+ const meta=opportunityTasks[type], first=opportunityCards[ids[0]];
+ const count=ids.length, unit=type==="respond"?"笔":"个规格";
+ return {
+  ...meta,id:type,tab:"opp",count,unit,action:opportunityTypes[type].action,
+  sub:first.product+(count>1?" 等":""),deadline:groupReason(type,ids),
+  note:first.signal+"，"+first.note+"。",route:"bucket-grouped-"+type
+ };
+}
+function operatingTask(type,ids) {
+ const flow=taskTypes[type], first=sampleOrders[ids[0]];
+ const rows=ids.map(id=>sampleOrders[id]);
+ const count=rows.reduce((sum,row)=>sum+(row.units||1),0);
+ const unit=type==="payment"?"笔":"单";
+ const total=rows.reduce((sum,row)=>sum+(row.amount||0),0);
+ const money=total.toLocaleString("zh-CN",{minimumFractionDigits:Number.isInteger(total)?0:2,maximumFractionDigits:2});
+ const amount=total?(first.units?"总计需缴纳 ":type==="after-sale"?"退款合计 ":"合计 ")+"¥"+money:"";
+ const sub=flow.sub||`${count} 件商品`;
+ const buckets=[0,0,0];
+ for(const row of rows)buckets[row.day]+=row.units||1;
+ const spread=[];
+ if(count>1&&(buckets.filter(Boolean).length>1||buckets[2]===count)){
+  const names=["今天到期","明天到期",`${flow.later}前到期`];
+  buckets.forEach((n,i)=>{if(n)spread.push({today:i===0,text:`${n} ${unit}${names[i]}`})});
+ }
+ return {id:type,tab:flow.bucket,title:flow.label,icon:flow.icon,action:flow.action,
+  count,unit,sub,deadline:first.deadline,due:first.due,note:flow.note,spread,amount,
+  tier:flow.tier===1&&!buckets[0]?2:flow.tier,
+  route:type==="shipment"?"shipping-list":ids.length===1?ids[0]:"tasks:"+type};
+}
 function taskView({orders,opportunities}=state) {
- const ids=[...orders].sort((a,b)=>sampleOrders[a].due-sampleOrders[b].due);
- const importantOrders=ids.filter(id=>sampleOrders[id].tier>0).sort((a,b)=>sampleOrders[a].tier-sampleOrders[b].tier || sampleOrders[a].due-sampleOrders[b].due);
- const opp=rankedOpportunities(opportunities);
- // The count includes all highlighted opportunities. Only operational tasks can occupy the two home rows.
- const key=importantOrders.concat(opp.filter(id=>opportunityCards[id].highlight));
- const pre=[],post=[];
- for(const id of ids) (taskTypes[sampleOrders[id].type].bucket==="pre"?pre:post).push(id);
- return {ids,key,pre,post,opp,featured:importantOrders.slice(0,2)};
+ const groups=new Map();
+ for(const id of orders){
+  const type=sampleOrders[id].type;
+  if(!groups.has(type))groups.set(type,[]);
+  groups.get(type).push(id);
+ }
+ const tasks=Array.from(groups,([type,ids])=>operatingTask(type,ids.sort((a,b)=>sampleOrders[a].due-sampleOrders[b].due)));
+ tasks.sort((a,b)=>a.due-b.due);
+ const ranked=rankedOpportunities(opportunities);
+ const opp=[];
+ for(const type of Object.keys(opportunityTasks)){
+  const ids=ranked.filter(id=>opportunityCards[id].type===type);
+  if(ids.length)opp.push(opportunityTask(type,ids));
+ }
+ const important=tasks.filter(t=>t.tier).sort((a,b)=>a.tier-b.tier||a.due-b.due);
+ return {
+  tasks,pre:tasks.filter(t=>t.tab==="pre"),post:tasks.filter(t=>t.tab==="post"),opp,
+  key:important.concat(opp.filter(t=>t.tier)),featured:important.slice(0,2)
+ };
 }
 function categoryTasks(view,bucket,excludeFeatured) {
- return excludeFeatured ? view[bucket].filter(id=>!view.featured.includes(id)) : view[bucket];
+ return excludeFeatured ? view[bucket].filter(task=>!view.featured.includes(task)) : view[bucket];
 }
-function taskDeadline(order) {
- return `<span class="task-time${order.due>360?' later':''}">${order.deadline.replaceAll(' ','')}</span>`;
+function taskCard(task,preview=false) {
+ const tag=preview?"span":"button";
+ const link=preview?"":`type="button" data-route="${task.route}" aria-haspopup="${task.route==="shipping-list"?"false":"dialog"}"`;
+ const split=(task.spread||[]).map(part=>`<span${part.today?' class="tc-urgent"':''}>${part.text}</span>`).join('<i>·</i>');
+ return `<${tag} class="task-card${task.tab==="opp"?" is-opportunity":""}" ${link} data-task-id="${task.id}" data-task-tier="${task.tier}">
+  <span class="tc-top">
+   <span class="tc-ico" aria-hidden="true">${task.icon}</span>
+   <span class="tc-main"><strong class="tc-name">${task.title}</strong><span class="tc-sub">${task.sub}</span></span>
+   <span class="tc-right"><span class="tc-num"><b>${task.count}</b> ${task.unit}</span>
+    <span class="tc-due${task.due<=360?" tc-urgent":""}">${task.deadline}</span></span>
+  </span>
+  ${split?`<span class="tc-split">${split}</span>`:""}
+  <span class="tc-note">${task.note}</span>
+  <span class="tc-foot">${task.amount?`<span class="tc-amount">${task.amount}</span>`:""}<span class="tc-action">${task.action}</span></span>
+ </${tag}>`;
 }
+
 function taskMarkup(mode, view, preview=false) {
  const tag=preview?"span":"button";
  const attr=key=>preview?"":`type="button" ${key}`;
  const direct=mode==="grouped"?[]:view.featured;
- const singles=direct.map(id=>{
-  const order=sampleOrders[id], flow=taskTypes[order.type];
-  return `<${tag} class="task-row" ${attr('data-route="'+id+'" aria-haspopup="dialog"')}>
-   ${taskIcon(order.type)}<span class="task-copy"><strong>${flow.short}${taskDeadline(order)}</strong><small>${order.summary}</small></span>
-   <span class="task-action">${flow.action}</span>
-  </${tag}>`;
- }).join("");
+ const singles=direct.map(task=>taskCard(task,preview)).join("");
  if(mode==="individual") return singles||'<span class="opp-empty">暂无重要的售前或售后事项</span>';
  const compact=direct.length>0;
  const groups=["pre","post"].map(bucket=>{
@@ -2685,7 +2774,7 @@ function taskMarkup(mode, view, preview=false) {
 }
 function renderTasks() {
  const view=taskView();
- const total=view.ids.length;
+ const total=view.tasks.length;
  node("tasks").dataset.layout=taskLayout;
  node("tasks").classList.toggle("is-clear",!total);
  node("task-summary").innerHTML=`<span><span class="important-count">${view.key.length}</span> 项重要待办</span>`;
@@ -2706,61 +2795,38 @@ function renderTaskComparison() {
   </button>`;
  }).join("");
  const otherPre=categoryTasks(view,"pre",true).length,otherPost=categoryTasks(view,"post",true).length;
- const keyOpps=view.key.filter(id=>opportunityCards[id]).length;
- node("compare-rule").innerHTML=`<b>首页如何选取待办</b><br>${live?"当前":"示例中"}有 ${view.key.length} 项重要待办，包含 ${view.key.length-keyOpps} 项售前、售后事项和 ${keyOpps} 项成交机会。点右上角可查看完整清单。<br>首页只从售前准备和售后结算中单列最多 2 项，同一档内越早到期越靠前。混排单列 ${n} 项，其余售前 ${otherPre} 项、售后 ${otherPost} 项。`;
+ const keyOpps=view.key.filter(task=>task.tab==="opp").length;
+ node("compare-rule").innerHTML=`<b>首页如何选取待办</b><br>${live?"当前":"示例中"}有 ${view.key.length} 项重要待办，包含 ${view.key.length-keyOpps} 项售前、售后事项和 ${keyOpps} 项成交机会。点右上角可查看完整清单。<br>首页只从售前准备和售后结算中单列最多 2 项任务，同类单据合并展示，按最早到期时间排序。混排单列 ${n} 项，其余售前 ${otherPre} 项、售后 ${otherPost} 项。`;
 }
 
-// The secondary page and both direct actions share the same task IDs and completion state.
-function todoCard(id) {
- const card=opportunityCards[id];
- if(card){
-  const type=opportunityTypes[card.type];
-  return `<article class="todo-card is-opportunity" data-task-id="${id}" data-route="${id}">
-   <div class="todo-card-head"><b>${type.label}</b><span>成交机会</span></div>
-   <div class="todo-goods"><img src="${opportunityProducts[card.image]}" alt=""><div><strong>${card.signal}</strong><small>${card.product} · ${card.note}</small></div></div>
-   <p>${card.detail || card.next}</p>
-   <footer><button type="button" data-route="${id}">查看详情</button><button type="button" data-route="${id}">${type.action}</button></footer>
-  </article>`;
- }
- const order=sampleOrders[id], flow=taskTypes[order.type];
- return `<article class="todo-card" data-task-id="${id}" data-route="${id}">
-  <div class="todo-card-head"><b>${flow.label}</b><span>${todoLabels[flow.bucket]}</span>${taskDeadline(order)}</div>
-  <div class="todo-goods">${taskIcon(order.type)}<div><strong>${order.product}</strong><small>${order.spec}</small><small>${order.number}</small></div></div>
-  <p>${order.status}。${order.detail}</p>
-  <footer>${order.extra?'<small>补充示例</small>':''}<button type="button" data-route="${id}">查看详情</button><button type="button" data-route="${id}">${flow.action}</button></footer>
- </article>`;
-}
-function todoTier(id) {
- return sampleOrders[id]?.tier ?? 3;
-}
 function renderTodoCenter(reset=true) {
  const view=taskView();
  let shown=categoryTasks(view,todoTab,todoRemainder);
  const excluded=view[todoTab].length-shown.length;
  const tabs=node("todo-tabs");
- tabs.innerHTML=Object.keys(todoLabels).map(id=>`<button type="button" data-todo-tab="${id}" aria-pressed="${todoTab===id}" class="${id==="key" && view.key.some(key=>sampleOrders[key]?.due<=360)?"has-urgent":""}">${todoLabels[id]}<b>${view[id].length}</b></button>`).join("");
+ tabs.innerHTML=Object.keys(todoLabels).map(id=>`<button type="button" data-todo-tab="${id}" aria-pressed="${todoTab===id}" class="${id==="key" && view.key.some(task=>task.due<=360)?"has-urgent":""}">${todoLabels[id]}<b>${view[id].length}</b></button>`).join("");
  const toolbar=node("todo-toolbar");
  if(todoTab==="key"){
   const tierButtons=Object.keys(todoTiers).map(tier=>{
-   const total=shown.filter(id=>todoTier(id)===Number(tier)).length;
+   const total=shown.filter(task=>task.tier===Number(tier)).length;
    return total ? `<button type="button" class="tier-go" data-tier="${tier}">${todoTiers[tier]} ${total}</button>` : "";
   }).join("");
   toolbar.innerHTML=tierButtons ? `<div class="tier-links">${tierButtons}</div>` : "";
  }else if(todoTab==="opp"){
-  const types=Object.keys(opportunityTypes).filter(type=>view.opp.some(id=>opportunityCards[id].type===type));
+  const types=Object.keys(opportunityTypes).filter(type=>view.opp.some(task=>task.id===type));
   if(!types.includes(todoOppFilter))todoOppFilter="all";
   const filters=["all",...types].map(type=>{
    const label=type==="all"?"全部":opportunityTypes[type].label;
    return `<button type="button" data-opp-filter="${type}" aria-pressed="${todoOppFilter===type}">${label}</button>`;
   });
   toolbar.innerHTML=types.length ? `<div class="opp-filters">${filters.join("")}</div>` : "";
-  if(todoOppFilter!=="all")shown=view.opp.filter(id=>opportunityCards[id].type===todoOppFilter);
+  if(todoOppFilter!=="all")shown=view.opp.filter(task=>task.id===todoOppFilter);
  }else if(excluded) {
   toolbar.innerHTML=`<span>其他待办 ${shown.length} 项，已排除首页单列的 ${excluded} 项</span><button type="button" data-show-all>查看全部 ${view[todoTab].length} 项</button>`;
  }else {
   toolbar.innerHTML=`<span>按剩余时间从短到长排列</span><span>共 ${shown.length} 项</span>`;
  }
- todoFeed.innerHTML=shown.map(todoCard).join("") || `<p class="empty-tasks">暂无${todoLabels[todoTab]}</p>`;
+ todoFeed.innerHTML=shown.map(task=>taskCard(task)).join("") || `<p class="empty-tasks">暂无${todoLabels[todoTab]}</p>`;
  if(reset)todoFeed.scrollTop=0;
  updateTier();
 }
@@ -2770,7 +2836,7 @@ function updateTier() {
  const atEnd=todoFeed.scrollTop>0 && todoFeed.scrollTop+todoFeed.clientHeight>=todoFeed.scrollHeight-2;
  const active=atEnd?todoFeed.lastElementChild:[...todoFeed.children].find(el=>el.dataset.taskId && el.getBoundingClientRect().bottom>top+12);
  if(!active?.dataset.taskId)return;
- const tier=todoTier(active.dataset.taskId);
+ const tier=Number(active.dataset.taskTier);
  node("todo-toolbar").querySelectorAll("[data-tier]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.tier)===tier)));
 }
 function showTodoCenter(tab="key") {
@@ -2813,7 +2879,7 @@ node("todo-toolbar").addEventListener("click",event=>{
  }
  const tier=event.target.closest("[data-tier]");
  if(!tier)return;
- const card=[...todoFeed.children].find(el=>todoTier(el.dataset.taskId)===Number(tier.dataset.tier));
+ const card=[...todoFeed.children].find(el=>Number(el.dataset.taskTier)===Number(tier.dataset.tier));
  if(card)todoFeed.scrollTo({top:card.offsetTop-todoFeed.offsetTop-9,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
 });
 todoFeed.addEventListener("scroll",updateTier,{passive:true});
@@ -2843,6 +2909,11 @@ function rankedOpportunities(opportunities=state.opportunities) {
 }
 
 function routeContent(key) {
+ if(key.startsWith("tasks:")){
+  const type=key.slice(6), flow=taskTypes[type], ids=ordersFor(type);
+  return [flow.label,"共 "+ids.length+(type==="payment"?" 笔":" 单"),flow.note,
+   ids.map(id=>[sampleOrders[id].deadline,sampleOrders[id].product,id]),"选择一项查看明细并模拟处理。"];
+ }
  if(key.startsWith("directory:")&&managementView)return directoryRoute(key);
  if(key.startsWith("record:")&&managementView){
   const row=processRecords(managementView).find(item=>item.id===key.slice(7));
@@ -2985,6 +3056,10 @@ function renderRoute(key, entry, feedback) {
 }
 
 function openRoute(key, fromDrawer = false) {
+ if(key==="shipping-list"){
+  showManager({dataset:{manager:"orders"}},true);
+  return;
+ }
  if(key==="switch" || key==="seller-center") return setBuyerView(key==="switch");
  if (fromDrawer && key === routeHistory.at(-1)) return backInDrawer();
  const entry = routeContent(key);
@@ -3040,7 +3115,7 @@ function commitDemoAction(key) {
 function switchScenario(key) {
  if(compactScreen.matches)showOptions(false,true);
  leaveManager(false);
- currentView="orders";
+ currentView=viewKeys[0];
  leaveTodoCenter(false);
  setBuyerView(false,false);
  closeDrawer(false);
