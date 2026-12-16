@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="use-iframe" content="true">
 <meta name="html-box-height-mode" content="auto">
-<meta name="description" content="得物个卖中心首页交互原型。实时交易数据与订单、仓发、商品状态联动，点击管理入口查看全部或按状态查看明细。">
-<title>得物个卖首页 · 经营过程数据联动</title>
+<meta name="description" content="得物个卖中心首页交互原型。点订单管理、仓发管理或商品管理切换数据。点右侧按钮进入全部列表，点数字查看对应状态。">
+<title>得物个卖首页 · 浮雕版</title>
 <style>
 :root{color-scheme:light;--ink:#102725;--muted:#627572;--deep:#06645d;--line:#e4ecea;--mint:#e6f7f3;--paper:#f4f7f7;--white:#fff;--hot:#006d63;--money:#27705d}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}button:disabled{cursor:default}[hidden]{display:none!important}h1,h2,h3,p{margin:0}.shell{max-width:1000px;margin:auto;background:#eef4f2;border:1px solid #e0e9e6;border-radius:25px;padding:26px;display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,430px);gap:25px;align-items:start}
@@ -777,62 +777,121 @@ body{background:#f3f5f7}
  .comparing .compare-choices .compare-launch b{font-size:12px}
  .comparing .compare-choices .compare-launch .launch-current{font-size:10px}
 }
-/* Process tabs preview a domain. Links and counts open distinct pages. */
+/* Seller process controls and preview panel. */
 #process-launch{grid-column:1/-1;grid-template-columns:20px auto 1fr auto;align-items:center;grid-template-rows:auto;row-gap:0;min-height:39px}
 #process-launch .launch-current{grid-column:3;grid-row:1;justify-self:end}
 #process-launch::after{grid-column:4;grid-row:1}
 #process-launch svg{grid-row:1}
 .compare-panel[data-subject="process"] .compare-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:10px;position:sticky;top:0;z-index:2;background:#f3f5f7}
-.compare-panel[data-subject="process"] [data-variant]{scroll-margin-top:114px}
+
 .compare-panel[data-subject="process"] .variant-heading{padding-bottom:9px;border-bottom:1px solid #edf0f1;margin:0}
 .compare-panel[data-subject="process"] .variant-flow{font-weight:400}
-.process-sample,.process-card{display:block;background:#fff;color:#14151a;--ink:#14151a;--rule:#eeeef3;--secondary:#7f7f8e;--caption-size:11px;--measure:16px;--padded:13px}
-.process-sample{pointer-events:none;--padded:4px;--measure:16px}
-.panel.process-card{padding:0;--padded:clamp(10px,4.3cqi,18px)}
-.process-top{display:flex;align-items:center;padding:0 var(--padded);justify-content:space-between;gap:6px}
-.process-tabs{display:flex;margin-left:-10px;align-items:center;gap:4px}
-.process-tab,.process-link,.management-filter{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;white-space:nowrap;position:relative;cursor:pointer}
-.process-tab{font-size:13px;color:#757683;font-weight:500;min-height:35px;min-width:49px;line-height:18px;padding:1px 10px 0}
-.process-tab.selected,.management-filter[aria-pressed=true]{color:var(--ink);font-weight:650}
-.process-tab.selected:after,.management-filter[aria-pressed=true]:after{content:"";position:absolute;bottom:1px;left:50%;border-radius:3px;width:19px;height:2.5px;background:#00bfc0;transform:translateX(-50%)}
-.process-live{display:inline-flex;align-items:center;gap:5px;color:var(--secondary);font-weight:400;font-size:11px;line-height:16px}
-.process-live:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#00babb}
-.process-metrics{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));padding:3px 7px 7px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
-.process-metrics .data-point{min-height:46px;gap:3px}
-.process-metrics .data-point+.data-point::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--rule)}
-.process-metrics .data-point.actionable strong{color:#f04453}
-.process-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--padded);border-top:1px solid var(--rule)}
-.process-link{gap:6px;padding:0 2px;font-size:12px;font-weight:550;color:var(--ink);min-height:33px}
-.process-link:after{content:"";width:6px;height:6px;border:solid #a6a8b4;border-width:1.25px 1.25px 0 0;transform:rotate(45deg);margin-right:1px}
-.process-top .process-link{color:#008f91;min-height:34px;gap:4px}
-.process-top .process-link:after{border-color:currentColor}
-.process-link:hover,.process-tab:hover,.management-filter:hover{color:#00787c}
-.process-link:active,.process-tab:active,.process-metrics button:active{background:#f1fbfb}
+/* The metric surface and active tab cast one continuous shadow. */
+.process-sample,.process-card{
+ display:block;--ink:#31343d;--caption-size:11px;--secondary:#7a7e8b;
+ --connected:#fff;--selected:#007e82;--radius:7px;--cursor:0;
+ --entry-width:93px;--tab-height:44px;
+ color:var(--ink);user-select:none;-webkit-user-select:none
+}
+.panel.process-card{
+ padding:8px 8px 5px;touch-action:pan-y pinch-zoom;
+ background:linear-gradient(150deg,#f6f7fa 4%,#eceff3 100%);border-radius:9px;
+ box-shadow:inset 1px 1px 2px #dbe0e86b,inset -1px -1px 1px #ffffffcf
+}
+.process-sample{
+ pointer-events:none;--measure:16px;--radius:6px;--tab-height:36px;
+ background:linear-gradient(150deg,#f7f8fb,#eff1f5);border-radius:7px;
+ margin-top:8px;padding:6px 6px 3px
+}
+.process-plate{
+ display:block;position:relative;
+ filter:drop-shadow(-1px -1px 1px #ffffffec) drop-shadow(0 1px 1px #24334a15) drop-shadow(1px 3px 3px #23375113)
+}
+.process-window{
+ display:block;position:relative;overflow:hidden;background:var(--connected);border-radius:var(--radius);
+ box-shadow:inset 0 1px 0 #fff
+}
+[data-current="orders"] .process-window{border-bottom-left-radius:0}
+.process-neck{
+ display:block;position:absolute;top:100%;left:0;right:var(--entry-width);
+ height:calc(var(--tab-height) - 3px);pointer-events:none
+}
+.process-fill{
+ display:block;position:absolute;inset:-1px auto 0 0;width:calc(100% / 3);
+ transform:translateX(calc(100% * var(--cursor)));background:var(--connected);
+ border-radius:0 0 var(--radius) var(--radius);
+ background-image:linear-gradient(to bottom,#fff 0%,#fff 56%,#fbfcfd 100%)
+}
+.process-fill:before,.process-fill:after{
+ content:"";position:absolute;top:1px;width:var(--radius);height:var(--radius)
+}
+.process-fill:before{right:100%;background:radial-gradient(circle at bottom left,transparent calc(var(--radius) - .5px),var(--connected) var(--radius))}
+.process-fill:after{left:100%;background:radial-gradient(circle at bottom right,transparent calc(var(--radius) - .5px),var(--connected) var(--radius))}
+[data-current="orders"] .process-fill:before{display:none}
+.process-metrics{
+ display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));width:100%;
+ padding:0 4px;touch-action:pan-y pinch-zoom
+}
+.process-metrics .data-point{min-height:56px;gap:2px;padding:5px 0 4px;border-radius:0}
+.process-metrics .data-point+.data-point::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#eceef2}
+.process-metrics .data-point strong{font-weight:600}
+.process-metrics .data-point.actionable strong{color:#df5059}
+.process-actions{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--entry-width);align-items:stretch}
+.process-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.process-link,.management-filter{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;white-space:nowrap;position:relative;cursor:pointer}
+.process-link{font-size:12.5px;min-height:var(--tab-height);font-weight:500;line-height:18px;padding:0 1px 1px;color:#646975}
+.process-link.active{color:#20242d;font-weight:650}
+.process-link.active::after{content:"";position:absolute;bottom:8px;width:16px;height:2px;left:50%;transform:translateX(-50%);background:#00b7b7;border-radius:2px}
+.process-enter{display:flex;align-items:center;justify-content:flex-end;min-height:var(--tab-height);padding:0;border:none;margin:0;background:none;font-size:11.5px;line-height:16px;font-weight:550;color:var(--selected);white-space:nowrap}
+.process-enter>span{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:27px;min-width:84px;background:white;border:1px solid #d5dfe4;border-radius:5px;padding:2px 5px;box-shadow:0 1px 1px #36435a08}
+.process-enter>span::after{content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:1.3px 1.3px 0 0}
+.process-enter:active>span{background:#dcf7f6}
+.process-sample .process-link.active:after{bottom:6px}
 .process-card button:focus-visible{outline-offset:-2px}
+.process-card .data-point:hover{background:none}
+@media(hover:hover){
+ .process-link:hover,.management-filter:hover{color:var(--selected,#00787c)}
+ .process-card .data-point:hover{background:#009d990b}
+ .process-enter:hover>span{background:#f2fcfb;border-color:var(--brand)}
+}
+.process-card button:not(.process-enter):active{background:#0086860b}
+.process-card.is-dragging,.process-card.is-dragging button{cursor:grabbing}
+.process-card.is-dragging .data-point{background:none}
+.process-sample .process-link{font-size:12px}
+.process-sample .data-point{min-height:51px}
+.management-filter[aria-pressed=true]{color:var(--ink);font-weight:650}
+.management-filter[aria-pressed=true]:after{content:"";position:absolute;left:50%;border-radius:3px;width:19px;height:2.5px;background:#00bfc0;transform:translateX(-50%)}
+.compare-panel[data-subject="process"] [data-variant]{scroll-margin-top:76px}
+@container(max-width:355px){
+ .process-sample{--measure:14px;--caption-size:10.5px}
+ .panel.process-card{padding-inline:6px}
+ .process-link,.process-sample .process-link{font-size:11.5px}
+ .process-sample,.process-card{--entry-width:84px}
+ .process-enter{font-size:11px}
+ .process-enter>span{min-width:78px;gap:4px;padding-inline:4px}
+}
+@container(max-width:303px){
+ .process-sample .process-link{font-size:10.5px}
+ .process-sample{--entry-width:73px}
+ .process-sample .process-enter{font-size:10px}
+ .process-sample .process-enter>span{min-width:69px;padding-inline:2px;gap:3px}
+}
+@media(min-width:721px) and (max-height:800px){
+ .process-sample{--tab-height:32px;margin-top:5px;padding-block:4px 2px}
+ .process-sample .process-link.active:after{bottom:5px}
+ .process-sample .process-metrics .data-point{min-height:45px}
+ .compare-panel[data-subject="process"] .variant-heading{padding-bottom:6px}
+ .compare-panel[data-subject="process"] .process-guide{gap:5px;padding-top:10px}
+}
 .process-guide{display:grid;gap:8px;padding:14px 4px 0;color:#515d6a;font-size:12px;line-height:1.55}
 .process-guide>div{display:grid;grid-template-columns:max-content 1fr;column-gap:12px}
 .process-guide b{font-weight:600;color:var(--ink)}
 .process-guide p{padding-top:8px;border-top:1px solid #dfe4e9;color:#5b6972;font-size:11.5px}
-@media(min-width:721px) and (max-height:840px){
- .process-sample .process-tab{min-height:31px}
- .process-sample .process-metrics{padding-block:2px 5px}
- .process-sample .data-point{min-height:41px}
- .process-sample .process-link{min-height:29px}
- .compare-panel[data-subject="process"] .variant-heading{padding-bottom:6px}
- .process-guide{gap:5px;padding-top:10px}
-}
 @media(max-width:720px){
  #process-launch{min-height:34px;grid-template-columns:16px auto 1fr auto}
  .process-guide{padding-bottom:10px}
 }
 @media(max-width:360px){#process-launch{grid-template-columns:0 auto 1fr auto}}
-@container(max-width:355px){
- .process-card,.process-sample{--measure:14px;--caption-size:10.5px}
- .process-tab{min-width:42px;padding-inline:9px;font-size:12px}
- .process-link{font-size:11.5px;gap:4px}
- .process-metrics{padding-inline:2px}
- .process-tabs{gap:2px;margin-left:-7px}
-}
 /* Second-level management lists follow the same navigation as 经营待办. */
 .manage-filters{display:flex;align-items:stretch;justify-content:space-evenly;min-height:40px;flex:none;background:white;padding-inline:6px;box-shadow:0 1px 0 var(--rule);z-index:1}
 .management-filter{flex:auto;gap:3px;color:#6e707e;padding:0 4px 4px;font-size:12px}
@@ -864,11 +923,44 @@ body{background:#f3f5f7}
  .manage-filters{padding-inline:2px}
  .manage-record{padding:10px}
 }
+.mobile-tools,.mobile-dismiss{display:none}
+@media(max-width:720px){
+ /* Keep presentation controls outside the seller's screen. */
+ body{overflow:hidden}
+ .shell,.shell.comparing{display:flex;flex-direction:column;gap:0;width:100%;height:100vh;height:100dvh;max-width:540px;padding:0;align-items:stretch}
+ .device-stage{flex:1;min-height:0;width:100%}
+ .device-stage .phone,.device-stage .phone-screen{width:100%;height:100%;border:0;border-radius:0;max-width:none;aspect-ratio:auto;box-shadow:none;padding:0;--upper-safe:0px;--lower-safe:50px}
+ .phone:before,.phone:after,.phone-screen .device-home,.phone-screen .system-bar{display:none}
+ .phone-screen .bottom-nav{padding-bottom:3px}
+ .phone-scroll>.account{height:var(--seller-height);padding-top:6px}
+ .mobile-tools{display:flex;align-items:center;justify-content:space-between;gap:3px;background:#24343e;color:#ced9dd;padding:0 9px 0 14px;font-size:11px;line-height:1.4;flex:none}
+ .mobile-tools button,.mobile-dismiss{display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;background:none;min-height:44px;padding:0 8px;border:0;font-size:12px;font-weight:550}
+ .mobile-tools button:first-of-type{color:#95f0ed;margin-left:auto}
+ .mobile-tools svg{width:15px;height:15px}
+ .mobile-tools button:active{background:#ffffff14}
+ .shell .preview{display:none;max-width:none}
+ .shell.show-options .preview{display:block;position:fixed;inset:0;z-index:15;overflow:auto;background:#f3f5f7;padding:0 14px 28px;scroll-padding-top:60px}
+ .mobile-dismiss{color:#006d70;position:sticky;top:0;justify-content:flex-end;width:100%;background:#f3f5f7;z-index:1;font-size:14px}
+ .shell.show-options .scenario button,.shell.show-options .compare-launch,.shell.show-options #process-launch{min-height:44px}
+ #compare-panel #close-compare{min-width:40px;min-height:40px}
+ .shell:has(.sheet-overlay:not([hidden]),.todo-center:not([hidden]),.buyer-center:not([hidden])) .mobile-tools{display:none}
+ .shell:has(.sheet-overlay:not([hidden])) .mobile-tools{display:flex;visibility:hidden}
+ .shell:has(.todo-center:not([hidden]),.buyer-center:not([hidden])) .mobile-tools{display:none}
+ .phone-screen .management-filter{min-height:44px}
+}
+@media(max-width:355px){
+ .mobile-tools{padding-inline:10px 4px}
+ .mobile-tools button{padding-inline:6px}
+ .mobile-tools svg{display:none}
+}
+button{-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.97)}
 </style>
 </head>
 <body>
 <main class="shell" id="presentation">
-<aside class="preview" aria-label="原型预览与首页事项分类">
+<aside class="preview" id="demo-options" aria-label="原型预览与首页事项分类">
+ <button type="button" class="mobile-dismiss" id="mobile-dismiss">返回演示 ×</button>
  <div class="preview-intro">
   <h1>个卖中心首页</h1>
   <p>交互 Demo · 手机内商品、数据和操作结果均为模拟。</p>
@@ -884,7 +976,7 @@ body{background:#f3f5f7}
   <div class="compare-choices" aria-label="切换首页方案">
    <button type="button" class="compare-launch" aria-controls="compare-panel" aria-expanded="false" id="process-launch">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M7 16v-2m5 2v-5m5 5v-3"/></svg>
-    <b>经营数据 · 联动预览</b><span class="launch-current" id="current-process"></span>
+    <b>经营数据 · 三种状态</b><span class="launch-current" id="current-process"></span>
    </button>
    <button type="button" class="compare-launch" aria-controls="compare-panel" aria-expanded="false" id="task-launch">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="8" height="16" rx="2"/><rect x="13.5" y="4" width="8" height="16" rx="2"/><path d="M5 9h3m-3 3h3m8-3h3m-3 3h3m-3 3h3"/></svg>
@@ -991,7 +1083,7 @@ body{background:#f3f5f7}
     <li>点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
     <li>点聚合入口查看这一类的商品，点单品直接操作。单品直达每批最多展示 4 个机会，点「下一批」或左右滑动翻页。混排中已单列的机会不重复计入「其他机会」。</li>
     <li>点「去调价」查看费率活动的适用条件。点「关联公告」可以回看活动通知。已读不会移除仍可操作的机会。</li>
-    <li>点「订单 / 仓发 / 商品」切换数据，点数字查看该状态下的记录。点管理入口查看全部，返回后保留原页签。点结算账单看明细，点体验综合分看考核周期。</li>
+    <li>首页默认展示订单。点数据下方的三个标签切换业务，点右侧按钮进入全部列表，点数字或状态查看对应清单。点结算账单看明细，点体验综合分看考核周期。</li>
    </ol>
   </details>
   <p>待办沿用聚合页的分类和数量，含 13 项原示例和 31 项补充示例。消息场景参考 2026.09.10–12.08 的公告与铃铛盘点，具体接入范围待确认。</p>
@@ -1029,7 +1121,7 @@ body{background:#f3f5f7}
       </div>
      </section>
    <div class="inner">
-     <section class="panel process-card" id="process-card" aria-label="经营过程数据"></section>
+     <section class="panel process-card" id="process-card" aria-label="经营过程实时数据"></section>
     <section class="panel task-panel" id="tasks" aria-labelledby="task-title">
     <header class="section-head">
      <h2 id="task-title"><button type="button" id="task-trigger" aria-label="经营待办，查看三种方案" aria-expanded="false" aria-controls="compare-panel" title="查看三种经营待办方案">经营待办</button></h2>
@@ -1090,14 +1182,17 @@ body{background:#f3f5f7}
  </div>
 </article>
 </div>
+<div class="mobile-tools" id="mobile-tools" aria-label="原型演示控制">
+ <span>模拟数据 · 点击标签切换</span>
+ <button type="button" id="mobile-process" aria-controls="compare-panel" aria-expanded="false">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14M5 7h2m-2 3h2m6-3h2m-2 3h2"/></svg>数据预览</button>
+ <button type="button" id="show-settings" aria-controls="demo-options" aria-expanded="false">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>演示设置</button>
+</div>
 <aside class="compare-panel" id="compare-panel" aria-labelledby="compare-title" hidden>
  <header class="compare-heading">
   <div><h2 id="compare-title">经营机会 · 方案对比</h2><p id="compare-hint">点击任一方案替换手机里的模块。</p></div>
   <button id="close-compare" type="button" aria-label="收起方案对比" title="收起方案对比"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  <div class="emphasis-picker" id="entry-picker" role="group" aria-label="管理入口展示方式" hidden>
-   <button type="button" data-entry-mode="fixed" aria-pressed="true" aria-controls="comparison-options process-card">三个入口常驻<small>一步直达</small></button>
-   <button type="button" data-entry-mode="compact" aria-pressed="false" aria-controls="comparison-options process-card">仅当前入口<small>节省一行</small></button>
-  </div>
   <div class="emphasis-picker" id="emphasis-picker" role="group" aria-label="经营机会的信息主次" hidden>
    <button type="button" data-emphasis="signal" aria-pressed="true" aria-controls="comparison-options opportunity-module">机会为主<small>先看机会原因</small></button>
    <button type="button" data-emphasis="product" aria-pressed="false" aria-controls="comparison-options opportunity-module">商品为主<small>先看商品名称</small></button>
@@ -1794,60 +1889,65 @@ function processRecords(domain) {
 }
 
 const processViews = {
- orders:{name:"订单",statuses:["待发货","退款中","已完成","已关闭"],hint:"查看发货、退款和交易结果"},
- warehouse:{name:"仓发",statuses:["待发货","查验中","已上架"],hint:"跟进入仓单的发货和上架进度"},
- goods:{name:"商品",statuses:["出售中","待出价","仓库中"],hint:"查看在售和在库商品"}
+ orders:{name:"订单",allLabel:"全部订单",statuses:["待发货","退款中","已完成","已关闭"],hint:"查看发货、退款和交易结果"},
+ warehouse:{name:"仓发",allLabel:"全部入仓单",statuses:["待发货","查验中","已上架"],hint:"跟进入仓单的发货和上架进度"},
+ goods:{name:"商品",allLabel:"全部商品",statuses:["出售中","待出价","仓库中"],hint:"查看在售和在库商品"}
 };
 const viewKeys=Object.keys(processViews);
 const processCard=node("process-card"), manager=node("manager"), managerFeed=node("manage-feed");
-let currentView="orders", entryMode="fixed", managementView=null, managementFilter="全部", managerOrigin=null;
+let currentView="orders", managementView=null, managementFilter="全部", managerOrigin=null;
 function viewCount(rows,status){return rows.filter(row=>row.status===status).length}
 function sellingCount(){return viewCount(processRecords("goods"),"出售中")}
 function processMarkup(view,preview=false){
- const {name,statuses}=processViews[view], rows=processRecords(view);
  const tag=preview?"span":"button";
  const interactive=attrs=>preview?"":'type="button" '+attrs;
- const tabs=viewKeys.map(key=>{
-  const selected=key===view;
-  const attrs=interactive(`role="tab" id="pv-${key}" data-view-tab="${key}" aria-selected="${selected}" tabindex="${selected?0:-1}" aria-controls="process-metrics"`);
-  return `<${tag} ${attrs} class="process-tab${selected?" selected":""}">${processViews[key].name}</${tag}>`;
- }).join("");
- const link=key=>`<${tag} class="process-link" ${interactive(`data-manager="${key}"`)}>${processViews[key].name}管理</${tag}>`;
- const metrics=statuses.map(status=>{
-  const n=viewCount(rows,status);
-  const action=n>0 && rows.some(row=>row.status===status && row.route);
+ const {name,allLabel,statuses}=processViews[view],rows=processRecords(view);
+ const controls=statuses.map(status=>{
+  const n=viewCount(rows,status), action=rows.some(row=>row.status===status && row.route);
   const attrs=interactive(`data-manager="${view}" data-filter="${status}" aria-label="${name}，${status} ${n}，查看明细"`);
   return `<${tag} ${attrs} class="data-point${action?" actionable":""}"><strong>${n}</strong><span>${status}</span></${tag}>`;
  }).join("");
- return `<span class="process-top">
-   <span class="process-tabs" ${preview?"":'role="tablist" aria-label="切换经营过程数据"'}>${tabs}</span>
-   ${entryMode==="fixed"?'<span class="process-live">实时</span>':link(view)}
+ const tabs=viewKeys.map(key=>{
+  const active=key===view;
+  const label=processViews[key].name+"管理";
+  const attrs=interactive(`role="tab" id="pv-${key}" data-view-tab="${key}" aria-controls="process-data" aria-selected="${active}" tabindex="${active?0:-1}"`);
+  return `<${tag} class="process-link${active?" active":""}" ${attrs}>${label}</${tag}>`;
+ }).join("");
+ const enter=interactive(`data-manager="${view}" aria-controls="manager"`);
+ return `<span class="process-plate">
+   <span class="process-window" ${preview?"":`id="process-data" role="tabpanel" aria-labelledby="pv-${view}"`}>
+    <span class="process-metrics" style="--cols:${statuses.length}" ${preview?"":'id="process-metrics"'}>${controls}</span>
+   </span>
+   <span class="process-neck" aria-hidden="true" style="--cursor:${viewKeys.indexOf(view)}"><span class="process-fill"></span></span>
   </span>
-  <span class="process-metrics" style="--cols:${statuses.length}" ${preview?"":`role="tabpanel" aria-labelledby="pv-${view}" id="process-metrics"`}>${metrics}</span>
-  ${entryMode==="fixed"?`<span class="process-links" ${preview?"":'role="group" aria-label="进入管理页"'}>${viewKeys.map(link).join("")}</span>`:""}`;
+  <span class="process-actions">
+   <span class="process-links" ${preview?"":'role="tablist" aria-label="切换经营数据"'}>${tabs}</span>
+   <${tag} class="process-enter" ${enter}><span>${allLabel}</span></${tag}>
+  </span>`;
 }
 function renderProcess(){
  processCard.innerHTML=processMarkup(currentView);
- node("current-process").textContent=processViews[currentView].name+" · "+(entryMode==="fixed"?"三个入口常驻":"仅当前入口");
+ processCard.dataset.current=currentView;
+ node("current-process").textContent=processViews[currentView].name+"管理";
  if(!manager.hidden)renderManager(false);
 }
 function renderProcessChoices(){
- node("compare-title").textContent="经营数据 · 联动预览";
- node("compare-hint").textContent="选择管理入口的样式，点下方卡片预览对应数据。";
- for(const button of node("entry-picker").children)button.setAttribute("aria-pressed",String(button.dataset.entryMode===entryMode));
+ node("compare-title").textContent="经营数据 · 三种状态";
+ node("compare-hint").textContent="点手机里的管理标签切换数据，也可以点下方卡片预览。";
  node("comparison-options").innerHTML=viewKeys.map(key=>{
-  const view=processViews[key], active=currentView===key;
-  return `<button type="button" data-variant="${key}" aria-pressed="${active}" aria-label="预览${view.name}数据">
-   <span class="variant-heading"><b>${view.name}管理</b><span class="variant-flow">${view.hint}</span><span class="variant-action">${active?"✓ 当前展示":"切换 ›"}</span></span>
-   <span class="process-sample" aria-hidden="true">${processMarkup(key,true)}</span>
+  const item=processViews[key],active=key===currentView;
+  return `<button type="button" data-variant="${key}" aria-pressed="${active}" aria-label="预览${item.name}管理">
+   <span class="variant-heading"><b>${item.name}管理</b><span class="variant-flow">${item.hint}</span><span class="variant-action">${active?"✓ 当前展示":"预览 ›"}</span></span>
+   <span class="process-sample" data-current="${key}" aria-hidden="true">${processMarkup(key,true)}</span>
   </button>`;
  }).join("");
- node("process-guide").innerHTML=`<div><b>切换数据</b><span>点「订单 / 仓发 / 商品」，或在数字区左右滑动。</span></div>
-  <div><b>进入管理</b><span>${entryMode==="fixed"?"三个管理入口始终可点，直接进入对应的全部列表。":"右上角只保留当前管理入口。切换页签后，入口同步变化。"}</span></div>
-  <div><b>查看明细</b><span>点数字或状态名直达筛选后的列表。订单的「待发货」看买家订单，仓发的「待发货」看入仓单。</span></div>
-  <p>交易数据展示今日实时累计，经营过程展示当前各状态的数量。数据均为模拟，红色表示仍有事项可处理。</p>`;
+ node("process-guide").innerHTML=`<div><b>切换数据</b><span>点「订单管理」「仓发管理」或「商品管理」切换数据。也可以在数字区左右滑动。</span></div>
+  <div><b>查看全部</b><span>右侧按钮跟随选中的标签变化。点「${processViews[currentView].allLabel}」进入${processViews[currentView].name}管理页。</span></div>
+  <div><b>按状态查看</b><span>点数字或状态直接看明细。订单的「待发货」是买家订单，仓发的「待发货」是入仓单。</span></div>
+  <p>交易数据为今日实时累计，经营过程展示各状态当前数量。红色数字表示有事项可处理。均为模拟数据。</p>`;
 }
-function selectView(next,{focus=false,preview=false,picker=false}={}){
+const reduceProcessMotion=matchMedia("(prefers-reduced-motion: reduce)");
+function selectView(next,{focus=false,preview=false,dragX=0}={}){
  if(!viewKeys.includes(next))return;
  if(preview){
   leaveManager(false);
@@ -1856,69 +1956,102 @@ function selectView(next,{focus=false,preview=false,picker=false}={}){
   closeDrawer(false);
   screenScroll.scrollTop=0;
  }
- const direction=Math.sign(viewKeys.indexOf(next)-viewKeys.indexOf(currentView));
+ const step=viewKeys.indexOf(next)-viewKeys.indexOf(currentView);
  currentView=next;
  renderProcess();
- if(focus)node("pv-"+next).focus({preventScroll:true});
  if(!comparePanel.hidden && compareSubject==="process"){
   renderProcessChoices();
-  if(preview&&!picker){
+  if(preview){
    if(compactScreen.matches){
     setComparison(false,false);
-    node("pv-"+next).focus({preventScroll:true});
-    processCard.scrollIntoView({block:"center",behavior:"instant"});
+    processCard.querySelector(".process-link.active").focus({preventScroll:true});
    }else node("comparison-options").querySelector('[aria-pressed=true]').focus({preventScroll:true});
   }
  }
  const metrics=node("process-metrics");
- node("variant-status").textContent=processViews[next].name+"数据，"+[...metrics.children].map(el=>el.lastElementChild.textContent+" "+el.firstElementChild.textContent).join("，");
- if(direction&&!matchMedia("(prefers-reduced-motion: reduce)").matches)metrics.animate([{opacity:.4,transform:`translateX(${direction*9}px)`},{opacity:1,transform:"translateX(0)"}],{duration:170,easing:"ease-out"});
+ if(focus)processCard.querySelector(".process-link.active").focus({preventScroll:true});
+ node("variant-status").textContent=processViews[next].name+"管理，"+[...metrics.children].map(el=>el.lastElementChild.textContent+" "+el.firstElementChild.textContent).join("，");
+ if(!step||reduceProcessMotion.matches)return;
+ const opts={duration:210,easing:"cubic-bezier(.2,.72,.2,1)"};
+ const cursor=viewKeys.indexOf(next);
+ processCard.querySelector(".process-fill").animate([
+  {transform:`translateX(${(cursor-step)*100}%)`},
+  {transform:`translateX(${cursor*100}%)`}
+ ],opts);
+ const distance=Math.sign(step)*Math.max(16,36-Math.abs(dragX)/4);
+ metrics.animate([{opacity:.38,transform:`translateX(${distance}px)`},{opacity:1,transform:"none"}],opts);
 }
-function shiftView(delta){
+function shiftView(delta,dragX=0){
  const next=viewKeys[viewKeys.indexOf(currentView)+delta];
- if(next)selectView(next);
+ if(next)selectView(next,{dragX});
+ return !!next;
 }
 processCard.addEventListener("keydown",e=>{
  if(!e.target.closest("[data-view-tab]"))return;
  const i=viewKeys.indexOf(currentView);
- const index={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+ const n=viewKeys.length;
+ const index={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
  if(index!==undefined){e.preventDefault();selectView(viewKeys[index],{focus:true})}
 });
-// A horizontal drag must never activate the filter under the release point.
-let gesture=null, swallowClick=false, lastWheel=0;
+// Track horizontal drags separately from list navigation. Vertical scrolling stays native.
+let gesture=null,swallowClick=false,lastWheel=0;
+function resetDrag(){
+ const metrics=node("process-metrics");
+ processCard.classList.remove("is-dragging");
+ if(metrics&&metrics.style.transform){
+  if(!reduceProcessMotion.matches)metrics.animate([{transform:metrics.style.transform},{transform:"none"}],{duration:145,easing:"ease-out"});
+  metrics.style.transform="";
+ }
+ gesture=null;
+}
 processCard.addEventListener("pointerdown",e=>{
+ if(!e.isPrimary||e.button!==0)return;
  swallowClick=false;
- if(!e.isPrimary||e.button!==0||!e.target.closest(".process-metrics")){gesture=null;return}
- gesture={x:e.clientX,y:e.clientY,pointer:e.pointerId};
+ gesture={x:e.clientX,y:e.clientY,pointer:e.pointerId,swipe:!!e.target.closest(".process-window"),scale:processCard.offsetWidth/processCard.getBoundingClientRect().width,axis:""};
  e.target.setPointerCapture?.(e.pointerId);
 });
-processCard.addEventListener("pointercancel",()=>{gesture=null});
+processCard.addEventListener("pointermove",e=>{
+ if(!gesture||gesture.pointer!==e.pointerId)return;
+ const dx=(e.clientX-gesture.x)*gesture.scale,dy=(e.clientY-gesture.y)*gesture.scale;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>9){
+  swallowClick=true;
+  if(!gesture.axis)gesture.axis=Math.abs(dx)>1.35*Math.abs(dy)?"x":"y";
+ }
+ if(!gesture.swipe||gesture.axis!=="x")return;
+ processCard.classList.add("is-dragging");
+ if(!reduceProcessMotion.matches){
+  const blocked=!viewKeys[viewKeys.indexOf(currentView)-Math.sign(dx)];
+  const offset=Math.sign(dx)*Math.min(blocked?10:32,Math.abs(dx)*(blocked ? .13 : .34));
+  node("process-metrics").style.transform=`translateX(${offset}px)`;
+ }
+});
+processCard.addEventListener("pointercancel",()=>{swallowClick=true;resetDrag()});
 processCard.addEventListener("pointerup",e=>{
  if(!gesture||gesture.pointer!==e.pointerId)return;
- const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
- gesture=null;
+ const dx=(e.clientX-gesture.x)*gesture.scale,dy=(e.clientY-gesture.y)*gesture.scale;
  if(Math.max(Math.abs(dx),Math.abs(dy))>9)swallowClick=true;
- if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.45)shiftView(dx<0?1:-1);
+ const slide=gesture.swipe&&gesture.axis!=="y"&&Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)*1.35;
+ if(slide&&shiftView(dx<0?1:-1,dx)){
+  processCard.classList.remove("is-dragging");
+  gesture=null;
+ }else resetDrag();
 });
 processCard.addEventListener("wheel",e=>{
- if(!e.target.closest(".process-metrics")||Math.abs(e.deltaX)<4||Math.abs(e.deltaX)<1.6*Math.abs(e.deltaY))return;
+ if(!e.target.closest(".process-window")||Math.abs(e.deltaX)<2||Math.abs(e.deltaX)<1.6*Math.abs(e.deltaY))return;
  e.preventDefault();
  const t=performance.now();
- if(!lastWheel||t-lastWheel>240)shiftView(e.deltaX>0?1:-1);
+ if(!lastWheel||t-lastWheel>260)shiftView(e.deltaX>0?1:-1);
  lastWheel=t;
 },{passive:false});
 processCard.addEventListener("click",e=>{
  if(swallowClick&&e.detail){swallowClick=false;e.preventDefault();return}
- const tab=e.target.closest("[data-view-tab]"), target=e.target.closest("[data-manager]");
+ const tab=e.target.closest("[data-view-tab]");
  if(tab){
   if(tab.dataset.viewTab!==currentView)selectView(tab.dataset.viewTab,{focus:true});
- }else if(target)showManager(target);
-});
-node("entry-picker").addEventListener("click",e=>{
- const option=e.target.closest("[data-entry-mode]");
- if(!option||option.dataset.entryMode===entryMode)return;
- entryMode=option.dataset.entryMode;
- selectView(currentView,{preview:true,picker:true});
+  return;
+ }
+ const target=e.target.closest(".process-enter,[data-filter]");
+ if(target)showManager(target);
 });
 
 function showManager(origin){
@@ -1941,7 +2074,7 @@ function leaveManager(restore=true){
  managementView=null;
  if(restore){
   const target=[...processCard.querySelectorAll("[data-manager]")].find(el=>el.dataset.manager===managerOrigin.key && el.dataset.filter===managerOrigin.filter);
-  (target||node("pv-"+currentView)).focus({preventScroll:true});
+  (target||processCard.querySelector("button")).focus({preventScroll:true});
  }
 }
 function renderManager(reset=true){
@@ -1980,7 +2113,7 @@ function renderComparison() {
  node("compare-title").textContent=tasks?"经营待办 · 方案对比":"经营机会 · 方案对比";
  node("compare-rule").hidden=!tasks;
  const process=compareSubject==="process";
- node("entry-picker").hidden=!process;
+
  node("process-guide").hidden=!process;
  node("emphasis-picker").hidden=tasks||process;
  if(process)return renderProcessChoices();
@@ -2007,6 +2140,7 @@ function renderComparison() {
 }
 
 function setComparison(open,restore=false,subject=compareSubject,focus=true) {
+ if(open && compactScreen.matches)showOptions(false);
  if(open){
   leaveManager(false);
   leaveTodoCenter(false);
@@ -2021,15 +2155,15 @@ function setComparison(open,restore=false,subject=compareSubject,focus=true) {
  node("presentation").dataset.compare=subject;
  node("presentation").classList.toggle("comparing",open);
  for(const id of ["compare-trigger","compare-launch"])node(id).setAttribute("aria-expanded",String(open&&subject==="opportunities"));
- node("process-launch").setAttribute("aria-expanded",String(open&&subject==="process"));
+ for(const id of ["process-launch","mobile-process"])node(id).setAttribute("aria-expanded",String(open&&subject==="process"));
  for(const id of ["task-trigger","task-launch"])node(id).setAttribute("aria-expanded",String(open&&tasks));
  sizePresentation();
  if(open) {
   renderComparison();
   panel.scrollTop=0;
-  if(focus) panel.querySelector(subject==="process" ? "[data-entry-mode][aria-pressed=true]" : tasks ? '[data-variant][aria-pressed="true"]' : '[data-emphasis][aria-pressed="true"]').focus({preventScroll:true});
+  if(focus) panel.querySelector((subject==="process" || tasks) ? '[data-variant][aria-pressed="true"]' : '[data-emphasis][aria-pressed="true"]').focus({preventScroll:true});
  } else if(restore){
-  const target=!manager.hidden?manager:!todoCenter.hidden?todoCenter:!buyerCenter.hidden?buyerCenter:node(subject==="process"?"process-launch":tasks?"task-trigger":"compare-trigger");
+  const target=!manager.hidden?manager:!todoCenter.hidden?todoCenter:!buyerCenter.hidden?buyerCenter:node(subject==="process"?(compactScreen.matches?"mobile-process":"process-launch"):tasks?"task-trigger":"compare-trigger");
   target.focus({preventScroll:true});
  }
 }
@@ -2466,6 +2600,7 @@ function commitDemoAction(key) {
 }
 
 function switchScenario(key) {
+ if(compactScreen.matches)showOptions(false,true);
  leaveManager(false);
  currentView="orders";
  leaveTodoCenter(false);
@@ -2484,14 +2619,35 @@ function switchScenario(key) {
 const stage = document.querySelector(".device-stage");
 const comparePanel = node("compare-panel");
 const compactScreen = matchMedia("(max-width:720px)");
+const toolsBar=node("mobile-tools"), settings=node("show-settings");
+const optionsPanel=node("demo-options");
+function showOptions(open,restore=false){
+ node("presentation").classList.toggle("show-options",open);
+ settings.setAttribute("aria-expanded",String(open));
+ sizePresentation();
+ if(open){
+  optionsPanel.scrollTop=0;
+  node("mobile-dismiss").focus({preventScroll:true});
+ }else if(restore)settings.focus({preventScroll:true});
+}
+settings.addEventListener("click",()=>showOptions(true));
+node("mobile-dismiss").addEventListener("click",()=>showOptions(false,true));
+node("mobile-process").addEventListener("click",()=>setComparison(true,false,"process"));
+optionsPanel.addEventListener("keydown",e=>{
+ if(e.key==="Escape" && compactScreen.matches && comparePanel.hidden){
+  e.preventDefault();showOptions(false,true);
+ }
+});
 function sizePresentation() {
  stage.style.setProperty("--scale", stage.getBoundingClientRect().width / 418);
  const modal = compactScreen.matches && !comparePanel.hidden;
- stage.inert = modal;
- document.querySelector(".preview").inert = modal;
+ const options = compactScreen.matches && node("presentation").classList.contains("show-options");
+ stage.inert=modal||options;
+ optionsPanel.inert=modal;
+ toolsBar.inert=modal||options;
 }
 new ResizeObserver(sizePresentation).observe(stage);
-compactScreen.addEventListener("change", sizePresentation);
+compactScreen.addEventListener("change",()=>showOptions(false));
 node("process-launch").addEventListener("click",()=>setComparison(comparePanel.hidden||compareSubject!=="process",false,"process"));
 node("compare-launch").addEventListener("click",()=>setComparison(comparePanel.hidden||compareSubject!=="opportunities",false,"opportunities"));
 node("task-launch").addEventListener("click",()=>setComparison(comparePanel.hidden||compareSubject!=="tasks",false,"tasks"));
