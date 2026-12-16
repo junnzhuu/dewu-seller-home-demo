@@ -598,7 +598,7 @@ body{background:#f3f5f7}
  .buyer-grid .buyer-stat,.buyer-grid .buyer-shortcut{font-size:10px}
 }
 /* Seller tasks and the filtered views of the same set of orders */
-#tasks{cursor:pointer}
+#tasks,.todo-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tasks .section-head{min-height:22px;margin-bottom:4px}
 #tasks .section-head h2{min-width:0}
 #tasks .task-total{border:0;background:none;padding:3px 0;min-height:26px;color:#676974;font-size:11px;font-weight:400;display:flex;align-items:center;gap:6px}
@@ -679,9 +679,10 @@ body{background:#f3f5f7}
 .todo-bar button{display:grid;place-items:center;border:none;background:none;height:42px;width:40px}
 .todo-bar svg{width:22px;height:22px;stroke:#16171d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .todo-tabs{background:#fff;padding:6px 12px 10px}
-.todo-tabs>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#f1f3f5;border-radius:10px;padding:3px}
+.todo-tabs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#f1f3f5;border-radius:10px;padding:3px}
 .todo-tabs button{min-height:33px;border:none;color:#5a5f66;background:transparent;white-space:nowrap;font-size:12px;font-weight:600;border-radius:8px;padding:3px 0}
 .todo-tabs button[aria-pressed=true]{background:#171a20;color:#fff}
+.todo-tabs button[data-todo-tab="opp"][aria-pressed=true],.todo-card.is-opportunity .todo-card-head b{background:#007b7d}
 .todo-tabs button b{margin-left:4px}
 .todo-tabs .has-urgent::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#ee5960;vertical-align:3px;margin-right:4px}
 .todo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:30px;padding:0 14px 9px;font-size:11px;background:#fff;color:#737781;border-bottom:1px solid #ebedf1}
@@ -690,15 +691,21 @@ body{background:#f3f5f7}
 .tier-go[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a0dedd;background:#f0fafa}
 .tier-go::before{content:"";display:inline-block;width:6px;height:6px;background:#e9565e;border-radius:50%;vertical-align:2px;margin-right:5px}
 .tier-go[data-tier="2"]::before{background:#d99423}
+.tier-go[data-tier="3"]::before{background:#009b9e}
 .todo-toolbar .tier-links{display:flex;gap:7px}
+.todo-toolbar:empty{display:none}
+.todo-toolbar .opp-filters{display:flex;justify-content:space-between;gap:4px;width:100%}
+.todo-toolbar .opp-filters button{padding:6px 0;flex:auto;color:#525965;background:#f2f4f5;border-radius:5px;white-space:nowrap}
+.todo-toolbar .opp-filters button[aria-pressed=true]{background:#e7f8f8;color:#007b7d;box-shadow:inset 0 0 0 1px #a0dedd}
 .todo-feed{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:9px 10px 26px;scrollbar-width:none;outline:0}
-.todo-card{background:#fff;border-radius:9px;border:1px solid #edeff2;padding:12px;margin:0 0 9px;cursor:pointer;font-size:12px;line-height:1.45}
+.todo-card{background:#fff;border-radius:9px;border:1px solid #edeff2;padding:12px;margin:0 0 9px;font-size:12px;line-height:1.45}
 .todo-card-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
 .todo-card-head b{font-size:11px;background:#202229;color:white;padding:2px 6px;border-radius:3px;white-space:nowrap}
 .todo-card-head span:not(.task-time){color:#777986;font-size:11px}
 .todo-card-head .task-time{margin-left:auto;font-size:11px}
 .todo-goods{display:flex;gap:10px;align-items:center}
 .todo-goods .task-emblem{width:52px;height:52px;border-radius:6px}
+.todo-goods img{width:52px;height:52px;object-fit:contain;flex:none}
 .todo-goods>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
 .todo-goods strong{font-size:13px;font-weight:600}
 .todo-goods small{font-size:11px;color:#737682}
@@ -711,6 +718,8 @@ body{background:#f3f5f7}
 @container(max-width:342px){
  .todo-tabs{padding-inline:7px}
  .todo-tabs button{font-size:11px}
+ .todo-tabs button b{margin-left:2px}
+ .todo-tabs .has-urgent::before{display:none}
  .todo-card{padding:9px}
  .todo-card-head span{font-size:10px}
  .todo-toolbar{font-size:10px;padding-inline:9px}
@@ -1038,7 +1047,7 @@ button:active{filter:brightness(.97)}
  </div>
  <section class="demo-guide type-guide task-guide" aria-labelledby="task-guide-title">
   <h2 id="task-guide-title">经营待办<small>2 类 · 11 种事项</small></h2>
-  <p>「重要待办」从下面两类中选出。首页最多单列 2 项，优先展示今日截止的事项，同一档内按剩余时间排序。成交机会单独放在「经营机会」。</p>
+  <p>「重要待办」汇总售前准备、售后结算和成交机会中的重点事项。首页从前两类中最多单列 2 项，优先展示今日截止的事项。成交机会在首页「经营机会」和待办页中同步更新。</p>
   <div class="catalog" id="task-guide-list">
    <details name="catalog">
     <summary><b>售前准备</b><span>商品能否上架，订单能否按时发出</span><small>9 种事项</small></summary>
@@ -1123,7 +1132,7 @@ button:active{filter:brightness(.97)}
    <summary><span><b>体验路径</b>　查看原消息和对应的首页动作</span></summary>
    <ol>
     <li>在「有待办和机会」场景，从铃铛打开仓址变更公告或退款通知，点击对应的经营待办。模拟处理后，首页移除待办，铃铛保留原消息。</li>
-    <li>点「经营待办」对比三种布局。点「全部」进入子页，在混排方案中点「其他待办」下的分类，只看尚未单列的事项。</li>
+    <li>点「经营待办」对比三种布局。点右侧「重要待办」查看完整清单。混排时，点「其他待办」下的分类，只看尚未单列的事项。</li>
     <li>点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
     <li>点聚合入口查看这一类的商品，点单品直接操作。单品直达每批最多展示 4 个机会，点「下一批」或左右滑动翻页。混排中已单列的机会不重复计入「其他机会」。</li>
     <li>点「去调价」查看费率活动的适用条件。点「关联公告」可以回看活动通知。已读不会移除仍可操作的机会。</li>
@@ -2248,12 +2257,12 @@ const todoLayouts = [
  {id:"individual", number:"二", label:"单个事项直达", description:"直达重要事项"},
  {id:"mixed", number:"三", label:"混排", description:"重要事项直达，其余按类查看"}
 ];
-const todoLabels = {key:"重要待办",pre:"售前准备",post:"售后结算"};
-const todoTiers = {1:"今日截止",2:"本周任务"};
+const todoLabels = {key:"重要待办",pre:"售前准备",post:"售后结算",opp:"成交机会"};
+const todoTiers = {1:"今日截止",2:"本周任务",3:"增长机会"};
 let taskLayout = "mixed";
 let compareSubject = "opportunities";
 const todoCenter = node("todo-center"), todoFeed = node("todo-feed");
-let todoTab = "key", todoRemainder = false, todoOrigin = null;
+let todoTab = "key", todoRemainder = false, todoOppFilter = "all", todoOrigin = null;
 const taskSymbols = {
  pre:'<path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.3l9 5"/>',
  post:'<path d="M4 21V3l3 2 2-2 3 2 3-2 2 2 3-2v18l-3-2-2 2-3-2-3 2-2-2zM9 8l3 4 3-4M9 12h6m-6 3h6m-3-3v5"/>',
@@ -2269,12 +2278,15 @@ function taskIcon(type) {
  const drawing=taskSymbols[symbols[type]||type]||taskSymbols.pre;
  return `<span class="task-emblem"><svg aria-hidden="true" viewBox="0 0 24 24">${drawing}</svg></span>`;
 }
-function taskView(orders=state.orders) {
+function taskView({orders,opportunities}=state) {
  const ids=[...orders].sort((a,b)=>sampleOrders[a].due-sampleOrders[b].due);
- const key=ids.filter(id=>sampleOrders[id].tier>0).sort((a,b)=>sampleOrders[a].tier-sampleOrders[b].tier || sampleOrders[a].due-sampleOrders[b].due);
+ const importantOrders=ids.filter(id=>sampleOrders[id].tier>0).sort((a,b)=>sampleOrders[a].tier-sampleOrders[b].tier || sampleOrders[a].due-sampleOrders[b].due);
+ const opp=rankedOpportunities(opportunities);
+ // The count includes all highlighted opportunities. Only operational tasks can occupy the two home rows.
+ const key=importantOrders.concat(opp.filter(id=>opportunityCards[id].highlight));
  const pre=[],post=[];
  for(const id of ids) (taskTypes[sampleOrders[id].type].bucket==="pre"?pre:post).push(id);
- return {ids,key,pre,post,featured:key.slice(0,2)};
+ return {ids,key,pre,post,opp,featured:importantOrders.slice(0,2)};
 }
 function categoryTasks(view,bucket,excludeFeatured) {
  return excludeFeatured ? view[bucket].filter(id=>!view.featured.includes(id)) : view[bucket];
@@ -2293,7 +2305,7 @@ function taskMarkup(mode, view, preview=false) {
    <span class="task-action">${flow.action}</span>
   </${tag}>`;
  }).join("");
- if(mode==="individual") return singles||'<span class="opp-empty">暂无重要待办，可查看全部待办</span>';
+ if(mode==="individual") return singles||'<span class="opp-empty">暂无重要的售前或售后事项</span>';
  const compact=direct.length>0;
  const groups=["pre","post"].map(bucket=>{
   const remaining=categoryTasks(view,bucket,compact);
@@ -2312,17 +2324,16 @@ function renderTasks() {
  const total=view.ids.length;
  node("tasks").dataset.layout=taskLayout;
  node("tasks").classList.toggle("is-clear",!total);
- node("task-summary").disabled=!total;
- node("task-summary").textContent=total ? `全部 ${total} 项` : "暂无待办";
+ node("task-summary").textContent=`${view.key.length} 项重要待办`;
  node("task-list").innerHTML=total?taskMarkup(taskLayout,view):"";
  node("current-task-mode").textContent=todoLayouts.find(item=>item.id===taskLayout).label;
  if(!todoCenter.hidden) renderTodoCenter(false);
 }
 function renderTaskComparison() {
  const live=state.orders.size>0;
- const view=taskView(live?state.orders:scenarios.fulfill.orders);
+ const view=taskView(live?state:scenarios.fulfill);
  const n=view.featured.length;
- node("compare-hint").textContent=live?"点击方案即可替换手机里的经营待办。":"当前场景没有待办，以下为示例。";
+ node("compare-hint").textContent=live?"点击方案即可替换手机里的经营待办。":"当前没有售前或售后待办，以下为示例。";
  node("comparison-options").innerHTML=todoLayouts.map(option=>{
   const active=taskLayout===option.id;
   return `<button type="button" data-variant="${option.id}" aria-pressed="${active}" aria-label="方案${option.number}，${option.label}，${option.description}">
@@ -2331,11 +2342,22 @@ function renderTaskComparison() {
   </button>`;
  }).join("");
  const otherPre=categoryTasks(view,"pre",true).length,otherPost=categoryTasks(view,"post",true).length;
- node("compare-rule").innerHTML=`<b>首页如何选取待办</b><br>从售前准备和售后结算中选取系统标为重要的事项，先看今日截止，再看本周任务，同一档内越早到期越靠前。最多单列 2 项，处理后由下一项递补。<br>${live?"当前":"示例中"}共 ${view.ids.length} 项，${view.key.length} 项重要。混排单列 ${n} 项，其余售前 ${otherPre} 项、售后 ${otherPost} 项。`;
+ const keyOpps=view.key.filter(id=>opportunityCards[id]).length;
+ node("compare-rule").innerHTML=`<b>首页如何选取待办</b><br>${live?"当前":"示例中"}有 ${view.key.length} 项重要待办，包含 ${view.key.length-keyOpps} 项售前、售后事项和 ${keyOpps} 项成交机会。点右上角可查看完整清单。<br>首页只从售前准备和售后结算中单列最多 2 项，同一档内越早到期越靠前。混排单列 ${n} 项，其余售前 ${otherPre} 项、售后 ${otherPost} 项。`;
 }
 
 // The secondary page and both direct actions share the same task IDs and completion state.
 function todoCard(id) {
+ const card=opportunityCards[id];
+ if(card){
+  const type=opportunityTypes[card.type];
+  return `<article class="todo-card is-opportunity" data-task-id="${id}" data-route="${id}">
+   <div class="todo-card-head"><b>${type.label}</b><span>成交机会</span></div>
+   <div class="todo-goods"><img src="${opportunityProducts[card.image]}" alt=""><div><strong>${card.signal}</strong><small>${card.product} · ${card.note}</small></div></div>
+   <p>${card.detail || card.next}</p>
+   <footer><button type="button" data-route="${id}">查看详情</button><button type="button" data-route="${id}">${type.action}</button></footer>
+  </article>`;
+ }
  const order=sampleOrders[id], flow=taskTypes[order.type];
  return `<article class="todo-card" data-task-id="${id}" data-route="${id}">
   <div class="todo-card-head"><b>${flow.label}</b><span>${todoLabels[flow.bucket]}</span>${taskDeadline(order)}</div>
@@ -2344,25 +2366,37 @@ function todoCard(id) {
   <footer>${order.extra?'<small>补充示例</small>':''}<button type="button" data-route="${id}">查看详情</button><button type="button" data-route="${id}">${flow.action}</button></footer>
  </article>`;
 }
+function todoTier(id) {
+ return sampleOrders[id]?.tier ?? 3;
+}
 function renderTodoCenter(reset=true) {
  const view=taskView();
- const shown=categoryTasks(view,todoTab,todoRemainder);
+ let shown=categoryTasks(view,todoTab,todoRemainder);
  const excluded=view[todoTab].length-shown.length;
  const tabs=node("todo-tabs");
- tabs.innerHTML=Object.keys(todoLabels).map(id=>`<button type="button" data-todo-tab="${id}" aria-pressed="${todoTab===id}" class="${id==="key" && view.key.some(key=>sampleOrders[key].due<=360)?"has-urgent":""}">${todoLabels[id]}<b>${view[id].length}</b></button>`).join("");
+ tabs.innerHTML=Object.keys(todoLabels).map(id=>`<button type="button" data-todo-tab="${id}" aria-pressed="${todoTab===id}" class="${id==="key" && view.key.some(key=>sampleOrders[key]?.due<=360)?"has-urgent":""}">${todoLabels[id]}<b>${view[id].length}</b></button>`).join("");
  const toolbar=node("todo-toolbar");
  if(todoTab==="key"){
   const tierButtons=Object.keys(todoTiers).map(tier=>{
-   const total=shown.filter(id=>sampleOrders[id].tier===Number(tier)).length;
+   const total=shown.filter(id=>todoTier(id)===Number(tier)).length;
    return total ? `<button type="button" class="tier-go" data-tier="${tier}">${todoTiers[tier]} ${total}</button>` : "";
   }).join("");
-  toolbar.innerHTML=`<div class="tier-links">${tierButtons}</div><span>共 ${shown.length} 项重要待办</span>`;
+  toolbar.innerHTML=tierButtons ? `<div class="tier-links">${tierButtons}</div>` : "";
+ }else if(todoTab==="opp"){
+  const types=Object.keys(opportunityTypes).filter(type=>view.opp.some(id=>opportunityCards[id].type===type));
+  if(!types.includes(todoOppFilter))todoOppFilter="all";
+  const filters=["all",...types].map(type=>{
+   const label=type==="all"?"全部":opportunityTypes[type].label;
+   return `<button type="button" data-opp-filter="${type}" aria-pressed="${todoOppFilter===type}">${label}</button>`;
+  });
+  toolbar.innerHTML=types.length ? `<div class="opp-filters">${filters.join("")}</div>` : "";
+  if(todoOppFilter!=="all")shown=view.opp.filter(id=>opportunityCards[id].type===todoOppFilter);
  }else if(excluded) {
   toolbar.innerHTML=`<span>其他待办 ${shown.length} 项，已排除首页单列的 ${excluded} 项</span><button type="button" data-show-all>查看全部 ${view[todoTab].length} 项</button>`;
  }else {
   toolbar.innerHTML=`<span>按剩余时间从短到长排列</span><span>共 ${shown.length} 项</span>`;
  }
- todoFeed.innerHTML=shown.map(todoCard).join("") || `<p class="empty-tasks">暂无${todoLabels[todoTab]}事项</p>`;
+ todoFeed.innerHTML=shown.map(todoCard).join("") || `<p class="empty-tasks">暂无${todoLabels[todoTab]}</p>`;
  if(reset)todoFeed.scrollTop=0;
  updateTier();
 }
@@ -2372,14 +2406,14 @@ function updateTier() {
  const atEnd=todoFeed.scrollTop>0 && todoFeed.scrollTop+todoFeed.clientHeight>=todoFeed.scrollHeight-2;
  const active=atEnd?todoFeed.lastElementChild:[...todoFeed.children].find(el=>el.dataset.taskId && el.getBoundingClientRect().bottom>top+12);
  if(!active?.dataset.taskId)return;
- const tier=sampleOrders[active.dataset.taskId].tier;
+ const tier=todoTier(active.dataset.taskId);
  node("todo-toolbar").querySelectorAll("[data-tier]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.tier)===tier)));
 }
-function showTodoCenter(tab) {
- const view=taskView();
+function showTodoCenter(tab="key") {
  todoOrigin=document.activeElement;
- todoTab=tab || (view.key.length?"key":view.pre.length?"pre":"post");
- todoRemainder=Boolean(tab && taskLayout==="mixed");
+ todoTab=tab;
+ todoOppFilter="all";
+ todoRemainder=(tab==="pre" || tab==="post") && taskLayout==="mixed";
  screenScroll.inert=true;
  bottomNav.hidden=true;
  todoCenter.hidden=false;
@@ -2400,21 +2434,30 @@ node("todo-tabs").addEventListener("click",event=>{
  if(!tab)return;
  todoTab=tab.dataset.todoTab;
  todoRemainder=false;
+ todoOppFilter="all";
  renderTodoCenter();
  node("todo-tabs").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
 });
 node("todo-toolbar").addEventListener("click",event=>{
  if(event.target.closest("[data-show-all]")){todoRemainder=false;renderTodoCenter();return}
+ const filter=event.target.closest("[data-opp-filter]");
+ if(filter){
+  todoOppFilter=filter.dataset.oppFilter;
+  renderTodoCenter();
+  node("todo-toolbar").querySelector("[aria-pressed=true]").focus({preventScroll:true});
+  return;
+ }
  const tier=event.target.closest("[data-tier]");
  if(!tier)return;
- const card=[...todoFeed.children].find(el=>sampleOrders[el.dataset.taskId]?.tier===Number(tier.dataset.tier));
+ const card=[...todoFeed.children].find(el=>todoTier(el.dataset.taskId)===Number(tier.dataset.tier));
  if(card)todoFeed.scrollTo({top:card.offsetTop-todoFeed.offsetTop-9,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
 });
 todoFeed.addEventListener("scroll",updateTier,{passive:true});
 node("tasks").addEventListener("click",event=>{
  if(event.target.closest("[data-route]"))return;
  const bucket=event.target.closest("[data-task-bucket]");
- if(bucket || event.target.closest("#task-summary"))showTodoCenter(bucket?.dataset.taskBucket);
+ if(event.target.closest("#task-summary"))showTodoCenter("key");
+ else if(bucket)showTodoCenter(bucket.dataset.taskBucket);
  else setComparison(true,false,"tasks");
 });
 
@@ -2431,8 +2474,8 @@ function ordersFor(type) {
   .sort((left, right) => sampleOrders[left].due - sampleOrders[right].due);
 }
 
-function rankedOpportunities() {
- return [...state.opportunities].sort((left, right) => opportunityCards[left].rank - opportunityCards[right].rank);
+function rankedOpportunities(opportunities=state.opportunities) {
+ return [...opportunities].sort((left, right) => opportunityCards[left].rank - opportunityCards[right].rank);
 }
 
 function routeContent(key) {
