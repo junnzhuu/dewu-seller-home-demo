@@ -686,61 +686,51 @@ body{background:#f3f5f7}
 .todo-toolbar .opp-filters button{padding:6px 0;flex:auto;color:#525965;background:#f2f4f5;border-radius:5px;white-space:nowrap}
 .todo-toolbar .opp-filters button[aria-pressed=true]{background:#e7f8f8;color:#007b7d;box-shadow:inset 0 0 0 1px #a0dedd}
 .todo-feed{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:9px 10px 26px;scrollbar-width:none;outline:0}
-/* One task renderer, compact on the home screen and expanded in the task list. */
+/* The entire two-line summary is tappable. Task details carry the full rules. */
 .task-card{
- display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%;min-width:0;text-align:left;
- border:1px solid #eaeef1;border-radius:8px;background:#fff;padding:10px 11px;
- color:#15161c;font-weight:400;font-size:11px;line-height:1.4;letter-spacing:0;
- font-variant-numeric:tabular-nums;--tc-muted:#797e8b;--tc-color:#00b9bd
+ display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;
+ background:white;border:0;padding:9px 0;color:#15161c;text-align:left;
+ font-size:11px;line-height:1.4;font-weight:400;letter-spacing:0;
+ font-variant-numeric:tabular-nums;--tc-muted:#777d8c;container:task / inline-size
 }
-.task-card+.task-card{margin-top:7px}
-.tc-top,.tc-foot,.tc-split{display:flex;align-items:center;gap:8px}
-.tc-top{align-items:flex-start}
-.tc-ico{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#f2f4f6;font-size:16px}
-.tc-main,.tc-right{display:grid;gap:2px}
-.tc-main{min-width:0}
+.task-card+.task-card{border-top:1px solid #eeeef3}
+.tc-top,.tc-title,.tc-split{display:flex;align-items:center;gap:8px}
+.tc-ico{flex:none;display:grid;place-items:center;width:31px;height:31px;border-radius:7px;background:#f2f4f6;font-size:16px}
+.tc-main{flex:1;min-width:0;display:grid;gap:3px}
+.tc-title{flex-wrap:wrap;gap:2px 7px}
 .tc-name{font-size:13px;font-weight:650;line-height:1.35}
-.tc-sub,.tc-amount,.tc-due,.tc-num{color:var(--tc-muted)}
-.tc-right{flex:none;margin-left:auto;text-align:right;white-space:nowrap}
-.tc-num{line-height:1.05;font-size:11px}
-.tc-num b{font-size:17px;font-weight:750;color:#101117}
-.tc-due{font-weight:500}
-.task-card .tc-urgent{color:#f34a52;font-weight:600}
-.tc-split{flex-wrap:wrap;gap:2px 6px;color:#5e6370}
-.tc-split i{font-style:normal;color:#bcc4cb}
-.tc-note{display:block;background:#f6f7f9;color:#555d68;border-radius:5px;padding:6px 8px;line-height:1.45}
+.tc-num{font-size:11px;white-space:nowrap;color:#646978}
+.tc-num b{font-size:13px;font-weight:650;color:#171820}
+.tc-due{font-weight:500;color:var(--tc-muted);white-space:nowrap}
+.task-card .tc-urgent{color:#ef394b;font-weight:550}
+.tc-meta{color:var(--tc-muted);line-height:1.45}
+.tc-meta i,.tc-split i{font-style:normal;color:#9b9eaa;margin:0 4px}
+.tc-amount{color:#444957;font-weight:500;white-space:nowrap}
+.tc-action{display:inline-grid;place-items:center;flex:none;min-height:27px;min-width:56px;padding:4px 9px;background:#00b9bd;font-size:12px;color:white;font-weight:600;border-radius:4px}
+.task-card:active .tc-action,.task-card:hover .tc-action{background:#009da1}
+.task-sample .task-card{padding-block:7px}
+.todo-feed .task-card{padding:11px 12px;gap:7px;font-size:12px;border-radius:10px}
+.todo-feed .task-card+.task-card{margin-top:8px;border:0}
+.todo-feed .tc-name,.todo-feed .tc-num b{font-size:14px}
+.todo-feed .tc-action{min-height:30px;min-width:60px;border-radius:6px}
+.tc-split{flex-wrap:wrap;gap:2px;color:#5e6370}
+.tc-note{display:block;background:#f6f7f9;color:#555d68;border-radius:5px;padding:5px 8px;line-height:1.4}
 .is-opportunity .tc-note{color:#177273;background:#f0fafa}
-.tc-action{display:inline-grid;place-items:center;min-height:26px;min-width:56px;padding:4px 11px;background:var(--tc-color);font-size:12px;color:white;font-weight:600;border-radius:5px;margin-left:auto}
-.task-card:hover{border-color:#99d7d8}
-.task-card:active .tc-action{background:#009da1}
-.task-list .task-card+.task-remain{margin-top:8px}
-.todo-feed .task-card{font-size:12px;gap:12px;border:0;padding:14px;border-radius:14px;--tc-color:#28b9c0}
-.todo-feed .task-card+.task-card{margin-top:10px}
-.todo-feed .tc-name{font-size:15px;font-weight:700}
-.todo-feed .tc-top{gap:10px}
-.todo-feed .tc-ico{height:32px;width:32px}
-.todo-feed .tc-num b{font-size:20px}
-.todo-feed .tc-note{padding:8px 10px;border-radius:8px}
-.todo-feed .tc-action{min-height:36px;min-width:68px;border-radius:9px;font-size:13px;padding:7px 13px}
-.todo-feed .tc-main,.todo-feed .tc-right{gap:4px}
-.task-sample .task-card{gap:4px;padding:7px 9px;font-size:10.5px}
-.task-sample .tc-note{padding:4px 7px}
-.task-sample .tc-action{min-height:23px;font-size:11px}
-.task-sample .tc-name{font-size:12px}
-.task-sample .tc-num b{font-size:15px}
-@container(max-width:355px){
- .task-card{padding:8px;gap:6px}
+.is-opportunity .tc-title{row-gap:3px}
+.is-opportunity .tc-due{white-space:normal}
+@container task (max-width:320px){
  .tc-top{gap:6px}
- .tc-ico{width:25px;height:25px;font-size:14px;border-radius:6px}
- .tc-name{font-size:12.5px}
- .tc-num b{font-size:16px}
- .todo-feed .task-card{padding:11px;font-size:11px;gap:9px}
- .todo-feed .tc-name{font-size:13px}
- .todo-feed .tc-num b{font-size:18px}
- .todo-feed .tc-top{gap:7px}
- .todo-feed .tc-ico{width:28px;height:28px}
- .tc-split{gap:2px 4px;font-size:10.5px}
- .task-card.is-opportunity .tc-right{white-space:normal;max-width:43%}
+ .tc-ico{width:27px;height:27px;font-size:15px}
+ .tc-title{column-gap:5px}
+ .tc-meta i,.tc-split i{margin:0 3px}
+ .tc-action{min-width:51px;padding-inline:7px}
+ .todo-feed .tc-name,.todo-feed .tc-num b{font-size:13px}
+ .todo-feed .tc-due,.todo-feed .tc-meta,.todo-feed .tc-split{font-size:11px}
+}
+@container task (max-width:298px){
+ .tc-ico{display:none}
+ .tc-top{gap:5px}
+ .tc-title{column-gap:5px}
 }
 
 .directory .ship-time{font-size:11px;color:#787e8a}
@@ -2736,20 +2726,35 @@ function taskView({orders,opportunities}=state) {
 function categoryTasks(view,bucket,excludeFeatured) {
  return excludeFeatured ? view[bucket].filter(task=>!view.featured.includes(task)) : view[bucket];
 }
-function taskCard(task,preview=false) {
+// Keep the full rule and deadline breakdown in the task center.
+const taskHints={
+ "bid-bond":"逾期需重新出价",
+ "inbound-bond":"逾期需重新申请",
+ shipment:"超时计入履约考核",
+ proof:"逾期将关闭入仓单",
+ defect:"可降价出售或转分销"
+};
+function taskCard(task,mode="home") {
+ const preview=mode==="preview",detail=mode==="detail";
  const tag=preview?"span":"button";
  const link=preview?"":`type="button" data-route="${task.route}" aria-haspopup="${task.route==="shipping-list"?"false":"dialog"}"`;
  const split=(task.spread||[]).map(part=>`<span${part.today?' class="tc-urgent"':''}>${part.text}</span>`).join('<i>·</i>');
+ const amount=detail?task.amount:task.amount?.replace("总计需缴纳 ","");
+ const sub=detail?task.sub:task.spread?.[0]?.text||task.sub;
+ const hint=detail?"":taskHints[task.id];
+ const meta=[amount&&`<span class="tc-amount">${amount}</span>`,sub,hint].filter(Boolean).join('<i>·</i>');
  return `<${tag} class="task-card${task.tab==="opp"?" is-opportunity":""}" ${link} data-task-id="${task.id}" data-task-tier="${task.tier}">
   <span class="tc-top">
    <span class="tc-ico" aria-hidden="true">${task.icon}</span>
-   <span class="tc-main"><strong class="tc-name">${task.title}</strong><span class="tc-sub">${task.sub}</span></span>
-   <span class="tc-right"><span class="tc-num"><b>${task.count}</b> ${task.unit}</span>
-    <span class="tc-due${task.due<=360?" tc-urgent":""}">${task.deadline}</span></span>
+   <span class="tc-main">
+    <span class="tc-title"><strong class="tc-name">${task.title}</strong><span class="tc-num"><b>${task.count}</b> ${task.unit}</span>
+     <span class="tc-due${task.due<=360?" tc-urgent":""}">${task.deadline}</span></span>
+    <span class="tc-meta">${meta}</span>
+   </span>
+   <span class="tc-action">${task.action}</span>
   </span>
-  ${split?`<span class="tc-split">${split}</span>`:""}
-  <span class="tc-note">${task.note}</span>
-  <span class="tc-foot">${task.amount?`<span class="tc-amount">${task.amount}</span>`:""}<span class="tc-action">${task.action}</span></span>
+  ${detail&&split?`<span class="tc-split">${split}</span>`:""}
+  ${detail?`<span class="tc-note">${task.note}</span>`:""}
  </${tag}>`;
 }
 
@@ -2757,7 +2762,7 @@ function taskMarkup(mode, view, preview=false) {
  const tag=preview?"span":"button";
  const attr=key=>preview?"":`type="button" ${key}`;
  const direct=mode==="grouped"?[]:view.featured;
- const singles=direct.map(task=>taskCard(task,preview)).join("");
+ const singles=direct.map(task=>taskCard(task,preview?"preview":"home")).join("");
  if(mode==="individual") return singles||'<span class="opp-empty">暂无重要的售前或售后事项</span>';
  const compact=direct.length>0;
  const groups=["pre","post"].map(bucket=>{
@@ -2799,7 +2804,9 @@ function renderTaskComparison() {
  node("compare-rule").innerHTML=`<b>首页如何选取待办</b><br>${live?"当前":"示例中"}有 ${view.key.length} 项重要待办，包含 ${view.key.length-keyOpps} 项售前、售后事项和 ${keyOpps} 项成交机会。点右上角可查看完整清单。<br>首页只从售前准备和售后结算中单列最多 2 项任务，同类单据合并展示，按最早到期时间排序。混排单列 ${n} 项，其余售前 ${otherPre} 项、售后 ${otherPost} 项。`;
 }
 
+let chosenTier=null;
 function renderTodoCenter(reset=true) {
+ chosenTier=null;
  const view=taskView();
  let shown=categoryTasks(view,todoTab,todoRemainder);
  const excluded=view[todoTab].length-shown.length;
@@ -2826,7 +2833,7 @@ function renderTodoCenter(reset=true) {
  }else {
   toolbar.innerHTML=`<span>按剩余时间从短到长排列</span><span>共 ${shown.length} 项</span>`;
  }
- todoFeed.innerHTML=shown.map(task=>taskCard(task)).join("") || `<p class="empty-tasks">暂无${todoLabels[todoTab]}</p>`;
+ todoFeed.innerHTML=shown.map(task=>taskCard(task,"detail")).join("") || `<p class="empty-tasks">暂无${todoLabels[todoTab]}</p>`;
  if(reset)todoFeed.scrollTop=0;
  updateTier();
 }
@@ -2836,7 +2843,7 @@ function updateTier() {
  const atEnd=todoFeed.scrollTop>0 && todoFeed.scrollTop+todoFeed.clientHeight>=todoFeed.scrollHeight-2;
  const active=atEnd?todoFeed.lastElementChild:[...todoFeed.children].find(el=>el.dataset.taskId && el.getBoundingClientRect().bottom>top+12);
  if(!active?.dataset.taskId)return;
- const tier=Number(active.dataset.taskTier);
+ const tier=chosenTier ?? Number(active.dataset.taskTier);
  node("todo-toolbar").querySelectorAll("[data-tier]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.tier)===tier)));
 }
 function showTodoCenter(tab="key") {
@@ -2879,9 +2886,18 @@ node("todo-toolbar").addEventListener("click",event=>{
  }
  const tier=event.target.closest("[data-tier]");
  if(!tier)return;
- const card=[...todoFeed.children].find(el=>Number(el.dataset.taskTier)===Number(tier.dataset.tier));
- if(card)todoFeed.scrollTo({top:card.offsetTop-todoFeed.offsetTop-9,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+ const card=todoFeed.querySelector(`[data-task-tier="${tier.dataset.tier}"]`);
+ if(!card)return;
+ // Multiple anchors can share the same final scroll position in a short list.
+ chosenTier=Number(tier.dataset.tier);
+ updateTier();
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ todoFeed.scrollTo({top:card.offsetTop-todoFeed.offsetTop-9,behavior:reduced?"instant":"smooth"});
+ if(!reduced)card.animate([{backgroundColor:"#e1f8f8"},{backgroundColor:"#fff"}],{duration:850});
 });
+for(const event of ["wheel","touchstart","pointerdown","keydown"]){
+ todoFeed.addEventListener(event,()=>{chosenTier=null},{passive:true});
+}
 todoFeed.addEventListener("scroll",updateTier,{passive:true});
 node("tasks").addEventListener("click",event=>{
  if(event.target.closest("[data-route]"))return;
