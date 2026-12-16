@@ -904,7 +904,7 @@ body{background:#f3f5f7}
 .process-plate>.trade-data{
  --ink:#fff;--secondary:#fff;
  position:relative;margin:0;padding:0 4px;color:#fff;overflow:hidden;
- background:linear-gradient(108deg,#007963,#008563 53%,#007b70);
+ background:var(--brand);
  border-radius:var(--radius)
 }
 .process-plate .trade-metrics{margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -914,7 +914,7 @@ body{background:#f3f5f7}
 @media(hover:hover){
  .process-plate .trade-metrics>button:hover{background:#0001}
 }
-.process-plate .trade-metrics>button:active{background:#003b3133}
+.process-plate .trade-metrics>button:active{background:#005a6333}
 .process-plate>.trade-data+.process-window{border-top-left-radius:0;border-top-right-radius:0;box-shadow:none}
 [data-layout="unified"] .process-metrics .data-point{min-height:48px}
 [data-layout="unified"] .process-metrics .data-point+.data-point::before{display:none}
