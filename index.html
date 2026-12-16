@@ -364,7 +364,6 @@ body{background:#f3f5f7}
 .offer-text strong{font-size:var(--line);line-height:1.38;font-weight:500}
 .offer-text small{font-size:var(--detail);color:var(--secondary);line-height:1.42}
 .offer-text em{display:inline-block;font-size:var(--tag-size);line-height:1.45;font-weight:500;color:#008789;border-radius:2px;padding:0 4px;margin-right:5px;font-style:normal;background:#d9f7f7;vertical-align:1px}
-[data-type="respond"] .offer-text em{background:#ffedf0;color:#d53949}
 .offer-cta{font-size:12px;line-height:1.33;padding:3px 7px;border:1px solid var(--outline);border-radius:2px;color:var(--action-ink);background:white;white-space:nowrap;font-weight:500;flex:none}
 .sell-action,.featured .offer-cta{background:var(--brand);color:white;border-color:var(--brand)}
 .bucket-row .offer-text strong{font-weight:600}
@@ -1500,22 +1499,21 @@ const opportunityProducts={
 const opportunityCards = {
  "buyer-offer": {
   type:"respond", rank:1, product:"休闲板鞋 · 42 码", image:"shoe",
-  signal:"买家已还价 ¥389", note:"今天 21:00 前响应", next:"这笔还价仍有效。响应后尝试匹配，买家仍需完成支付。",
-  due:"今天 21:00", highlight:"即将截止",
+  signal:"买家已还价 ¥389", featured:true, next:"核对买家报价，响应后尝试匹配，买家仍需完成支付。",
   simulate:"模拟提交响应", feedback:"响应已提交，等待匹配。",
-  rows:[["买家报价","¥389"],["还价有效期","今天 21:00"]]
+  rows:[["买家报价","¥389"]]
  },
  "invite-bid": {
   type:"quote", rank:1.5, product:"户外羽绒服 · XL 码", image:"jacket",
-  signal:"指定出价限制已解除", note:"今天 22:00 前可出价", highlight:"定向邀约",
-  next:"平台邀请你为这件商品出价。该规格已解除指定出价限制，核对库存和参考行情后即可报价。",
+  signal:"指定出价限制已解除", featured:true, badge:"定向邀约",
+  next:"该商品已解除指定出价限制，平台邀请你核对库存和参考行情后出价。",
   simulate:"模拟出价 ¥469", feedback:"出价已提交，等待买家匹配。",
-  rows:[["出价资格","已解除限制，可参与邀约"],["邀约截止","今天 22:00"],["近 7 日成交参考","¥469"]]
+  rows:[["出价资格","已解除限制，可出价"],["近 7 日成交参考","¥469"]]
  },
  "buyer-watch": {
   type:"restock", rank:2, product:"户外羽绒服 · L 码", image:"jacket",
   signal:"有买家订阅到货提醒", note:"补货后可通知买家", next:"补货后恢复可售，订阅买家可收到到货提醒。",
-  highlight:"买家等货",
+  featured:true, badge:"买家等货",
   simulate:"模拟补货 1 件", feedback:"已补货 1 件，该规格恢复可售，订阅买家可收到到货提醒。",
   rows:[["库存状态","当前缺货"],["需求信号","买家已订阅到货"]]
  },
@@ -1528,15 +1526,15 @@ const opportunityCards = {
  },
  "offer-coat": {
   type:"respond", rank:3.1, product:"黑钻户外羽绒服 · S 码", image:"puffer",
-  signal:"买家已还价 ¥479", note:"今天 23:00 前响应", due:"今天 23:00",
+  signal:"买家已还价 ¥479",
   next:"核对这笔还价，响应后尝试匹配买家。", simulate:"模拟响应 ¥479", feedback:"响应已提交，等待匹配。",
-  rows:[["买家报价","¥479"],["还价有效期","今天 23:00"]]
+  rows:[["买家报价","¥479"]]
  },
  "offer-band": {
   type:"respond", rank:3.2, product:"运动智能手环 · 白色", image:"watch",
-  signal:"买家已还价 ¥265", note:"明天 10:00 前响应", due:"明天 10:00",
+  signal:"买家已还价 ¥265",
   next:"核对这笔还价，响应后尝试匹配买家。", simulate:"模拟响应 ¥265", feedback:"响应已提交，等待匹配。",
-  rows:[["买家报价","¥265"],["还价有效期","明天 10:00"]]
+  rows:[["买家报价","¥265"]]
  },
  "stock-demand": {
   type:"restock", rank:4, product:"休闲板鞋 · 43 码", image:"shoe",
@@ -1585,13 +1583,13 @@ const tools=[
 const fallbackNote="原型内容为示意，页面数据和跳转以实机为准。";
 const noticeCategories=["必读","公告","费率活动","卖家订单","出价通知","闪电直发","商家通知"];
 const recentNotices = [
- {id:"notice-invite",category:"出价通知",link:"invite-bid",title:"指定出价限制解除，邀请你出价",description:"户外羽绒服 XL 码已解除指定出价限制，邀请你在今天 22:00 前为该规格出价。"},
+ {id:"notice-invite",category:"出价通知",link:"invite-bid",title:"指定出价限制解除，邀请你出价",description:"户外羽绒服已解除指定出价限制，邀请你为 XL 码出价。"},
  {id:"notice-warehouse",category:"公告",link:"inbound-shoe",title:"部分鞋类商品收货仓地址变更",description:"廊坊仓部分鞋类商品收货地址已调整。请核对未寄出的入仓单，按最新仓址寄送。"},
  {id:"notice-refund",category:"商家通知",link:"service-watch",title:"一笔退款申请待审核",description:"买家已提交退款申请，请在申请单显示的时限内审核。"},
  {id:"notice-promo",category:"费率活动",link:"near-price",title:"羽绒服调价享费率优惠",description:"活动商品调至指导价，12 月 31 日前通过仓发渠道支付成功的订单可享活动费率。"},
  {id:"notice-reminder",category:"卖家订单",link:"ship-jacket",title:"买家已催发货",description:"买家已提醒你发货，请及时处理。"},
  {id:"notice-watch",category:"商家通知",link:"buyer-watch",title:"有买家订阅了到货提醒",description:"你出价过的户外羽绒服 L 码已缺货，有买家等待到货。"},
- {id:"notice-offer",category:"出价通知",link:"buyer-offer",title:"买家发起还价",description:"买家对你出售的休闲板鞋 42 码还价 ¥389，请在还价有效期内响应。"},
+ {id:"notice-offer",category:"出价通知",link:"buyer-offer",title:"买家发起还价",description:"买家对你出售的休闲板鞋 42 码还价 ¥389，可查看报价并响应。"},
  {id:"notice-ready",category:"闪电直发",link:"eligible-bid",title:"商品已鉴别通过",description:"运动智能手环已鉴别通过。可查看当前仍待出价的商品。"},
  {id:"notice-policy",category:"必读",title:"卖家规则更新",description:"请查看新规则的生效时间及适用范围，并确认已知悉。"},
  {id:"notice-announcement",category:"公告",title:"商家服务公告",description:"查看商家服务安排与生效时间。"},
@@ -1880,8 +1878,8 @@ const groupIcons = {
 };
 // Build both summaries from this group's remaining opportunities only.
 function groupReason(type, ids) {
- if(type === "respond") return "最早" + opportunityCards[ids[0]].due + " 截止";
- if(type === "quote") return ids.includes("invite-bid") ? "有 1 个限时邀约" : "有商品已开放出价";
+ if(type === "respond") return "买家已发起还价";
+ if(type === "quote") return ids.includes("invite-bid") ? "有 1 个定向邀约" : "有商品已开放出价";
  if(type === "restock") return ids.includes("buyer-watch") ? "1 个规格有买家等货" : "热销或近期成交的规格缺货";
  return ids.includes("near-price") ? "1 个规格可匹配报价" : "当前售价高于参考价";
 }
@@ -1897,7 +1895,7 @@ function groupProducts(ids) {
 
 // Highlight individual signals first. Only the remaining IDs can appear in mixed lists.
 function moduleRows(mode, ids, page = 0) {
- const top = ids.filter(id => opportunityCards[id].highlight).slice(0,2);
+ const top = ids.filter(id => opportunityCards[id].featured).slice(0,2);
  const offset = page * homeOpportunityLimit;
  const singles = mode === "individual" ? ids.slice(offset,offset+homeOpportunityLimit) : mode === "mixed" ? top : [];
  const rows = singles.map(id => ({id, featured:top.includes(id)}));
@@ -1921,12 +1919,12 @@ function moduleBody(mode, ids, preview = false) {
  const attrs = id => preview ? "" : `type="button" data-route="${id}" aria-haspopup="dialog"`;
  const items = rows.filter(row => !row.items).map(({id,featured}) => {
   const c = opportunityCards[id];
-  const badge = featured ? `<em class="${productFirst ? "badge-end" : ""}">${c.highlight}</em>` : "";
+  const badge = featured && c.badge ? `<em class="${productFirst ? "badge-end" : ""}">${c.badge}</em>` : "";
   const title = productFirst ? c.product + badge : badge + c.signal;
   const detail = productFirst ? c.signal : c.product;
   return `<${tag} class="offer-item${featured ? " featured" : ""}" ${attrs(id)} data-type="${c.type}">
     <img src="${opportunityProducts[c.image]}" alt="">
-    <span class="offer-text"><strong>${title}</strong><small class="offer-detail"><span>${detail}</span> <span>${c.note}</span></small></span>
+    <span class="offer-text"><strong>${title}</strong><small class="offer-detail"><span>${detail}</span>${c.note ? `<span>${c.note}</span>` : ""}</small></span>
     <span class="offer-cta">${opportunityTypes[c.type].action}</span>
    </${tag}>`;
  }).join("");
@@ -2076,7 +2074,7 @@ function processRecords(domain) {
    records.push({
     id, status:active ? "待出价" : "出售中", product, spec, number:"商品编号 SP"+(100 + Object.keys(inventoryRows).indexOf(id)), image:card.image,
     detail:active ? card.signal : card.feedback,
-    ...(active ? {route, action:"去出价", ...(card.highlight ? {deadline:card.note} : {})} : {})
+    ...(active ? {route, action:"去出价"} : {})
    });
   }
   addSamples("出售中",saleCount,0,"商品编号 SP","该规格正在出售，等待买家下单。");
@@ -2678,7 +2676,7 @@ function opportunityTask(type,ids) {
  return {
   ...meta,id:type,tab:"opp",count,unit,action:opportunityTypes[type].action,
   sub:first.product+(count>1?" 等":""),deadline:groupReason(type,ids),
-  note:first.signal+"，"+first.note+"。",route:"bucket-grouped-"+type
+  note:[first.signal,first.note].filter(Boolean).join("，")+"。",route:"bucket-grouped-"+type
  };
 }
 function operatingTask(type,ids) {
@@ -2942,7 +2940,7 @@ function routeContent(key) {
  if(bucket) {
   const {type,meta,ids} = bucket;
   const instruction = {
-   respond:"选择一笔还价，核对金额和有效期后响应。",
+   respond:"选择一笔还价，核对商品规格和金额后响应。",
    quote:"选择要出价的商品规格，查看参考行情后报价。",
    restock:"选择缺货的商品规格，核对库存后补货。",
    pricing:"选择要调价的商品规格，核对成本和参考价后调整售价。"
