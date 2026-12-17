@@ -1223,9 +1223,31 @@ button:active{filter:brightness(.97)}
 #tasks #important-more b{color:#eb374a;font-weight:600;font-variant-numeric:tabular-nums}
 #tasks #important-more span{margin-left:4px;vertical-align:1px}
 #tasks .work-row,#opportunity-module .chance-row{display:flex;align-items:center;gap:8px;min-width:0;width:100%;background:white;color:var(--ink);border:0;text-align:left;margin:0;padding:6px 0;min-height:48px}
+/* Compact thumbnails for the products in each open task. */
+#tasks .work-row{padding-block:4px;gap:9px}
+.work-images{
+ display:grid;flex:none;width:38px;height:38px;align-self:center;overflow:hidden;
+ grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:2px;
+ padding:2px;background:#f6f7f9;border-radius:4px
+}
+.work-images>span{overflow:hidden;display:grid;place-items:center;min-width:0;min-height:0}
+.work-images img{display:block;min-width:0;min-height:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.work-images img[data-pic=trainer]{transform:scale(1.33)}
+.work-images img[data-pic=tee]{transform:scale(1.65)}
+.work-images img[data-pic=runner]{transform:translateY(-16%) scale(1.33)}
+.work-images.count-3>span:first-child{grid-column:span 2}
+.work-images.count-3 img[data-pic=runner]{transform:translateY(-25%) scale(1.95)}
+.work-images.count-2{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:0}
+.work-images.count-2>span:first-child{grid-area:1/1/4/4}
+.work-images.count-2>span:last-child{grid-area:3/3/6/6}
+.work-images.count-1{display:block;padding:0;background:white}
+.work-images.count-1>span{width:100%;height:100%}
+@container(max-width:390px){
+ #tasks .work-qualifier{display:none}
+}
 #tasks .work-row+.work-row,#opportunity-module .chance-row+.chance-row{border-top:1px solid var(--rule)}
 #tasks .work-copy,.chance-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-#tasks .work-top{display:flex;align-items:baseline;gap:6px;justify-content:space-between;margin-right:4px;white-space:nowrap}
+#tasks .work-top{display:flex;align-items:baseline;gap:0 6px;flex-wrap:wrap;justify-content:space-between;margin-right:4px;white-space:nowrap}
 #tasks .work-top strong,.chance-copy strong{font-size:12.5px;line-height:17px;font-weight:600;letter-spacing:0}
 .work-time{font-size:11px;color:#767b8a;line-height:16px;font-variant-numeric:tabular-nums}
 .work-time.is-urgent{color:#ef394b;font-weight:500}
@@ -1262,12 +1284,12 @@ button:active{filter:brightness(.97)}
 #tasks .work-row:active,#opportunity-module .chance-row:active,#opportunity-module .chance-row:hover{background:#f3fbfb}
 .work-row:active .work-cta,.chance-row:active .work-cta{background:var(--brand);border-color:var(--brand);color:white}
 @container(max-width:355px){
- #tasks .work-top{gap:4px;margin-right:1px}
+ #tasks .work-top{gap:0 4px;margin-right:1px}
  #tasks .work-top strong,.chance-copy strong{font-size:12px}
  #tasks .work-time{font-size:10.5px}
  #tasks .work-row,#opportunity-module .chance-row{gap:5px}
  .work-cta{min-width:49px;padding-inline:5px;font-size:11.5px}
- .chance-images{width:33px;height:33px}
+ .chance-images,.work-images{width:33px;height:33px}
  #tasks .work-info,.chance-copy>span{font-size:10.5px}
 }
 @container(max-width:315px){#tasks .work-top{white-space:normal;flex-wrap:wrap;row-gap:0}}
@@ -1792,43 +1814,43 @@ const taskTypes = {
  "after-sale": {"bucket":"post","label":"审核退款申请","target":"售后中心 · 退款申请详情","action":"去审核","simulate":"模拟提交审核结果","feedback":"已提交退款审核结果。","empty":"暂无待审核的退款申请。","icon":"↩️","tier":0,"note":"超时未处理将默认同意退款"}
 };
 const sampleOrders = {
- "ship-shoe": {"type":"shipment","product":"得物限定运动休闲鞋 39 码","spec":"白色 / 39 数量×1","number":"订单号 2026121200938","deadline":"剩 2 小时 18 分","due":138,"status":"买家已支付，待发货","detail":"超时未发货将计入履约考核","summary":"得物限定运动休闲鞋 · 39 码 × 1","extra":false,"day":0},
- "ship-hat": {"type":"shipment","product":"潮流刺绣棒球帽 均码","spec":"黑色 / 均码 数量×2","number":"订单号 2026121198220","deadline":"剩 20 小时 30 分","due":1230,"status":"待发货","detail":"核对款式、数量和收货地址，寄出后回填物流单号。","summary":"潮流刺绣棒球帽 · 黑色 × 2","extra":false,"day":1},
- "inbound-sneaker": {"type":"inbound","product":"篮球鞋 Wal1TgVL8U","spec":"套装 2 数量×10","number":"货号 Wal1TgVL8U","deadline":"剩 50 小时 20 分","due":3020,"status":"待卖家发货入仓","detail":"核对仓址和 10 件入仓商品，寄出后回填运单号。","summary":"篮球鞋 · 待发货入仓 10 件","extra":false,"day":2},
+ "ship-shoe": {"image":"trainer","type":"shipment","product":"得物限定运动休闲鞋 39 码","spec":"白色 / 39 数量×1","number":"订单号 2026121200938","deadline":"剩 2 小时 18 分","due":138,"status":"买家已支付，待发货","detail":"超时未发货将计入履约考核","summary":"得物限定运动休闲鞋 · 39 码 × 1","extra":false,"day":0},
+ "ship-hat": {"image":"cap","type":"shipment","product":"潮流刺绣棒球帽 均码","spec":"黑色 / 均码 数量×2","number":"订单号 2026121198220","deadline":"剩 20 小时 30 分","due":1230,"status":"待发货","detail":"核对款式、数量和收货地址，寄出后回填物流单号。","summary":"潮流刺绣棒球帽 · 黑色 × 2","extra":false,"day":1},
+ "inbound-sneaker": {"image":"trainer","type":"inbound","product":"篮球鞋 Wal1TgVL8U","spec":"套装 2 数量×10","number":"货号 Wal1TgVL8U","deadline":"剩 50 小时 20 分","due":3020,"status":"待卖家发货入仓","detail":"核对仓址和 10 件入仓商品，寄出后回填运单号。","summary":"篮球鞋 · 待发货入仓 10 件","extra":false,"day":2},
  "proof-hoodie": {"type":"proof","product":"联名款连帽卫衣 L 码","spec":"灰色 / L 数量×1","number":"入仓单 RK20261210441","deadline":"剩 5 小时 20 分","due":320,"status":"物流单号校验失败，需补传","detail":"凭证缺失将导致入仓单关闭","summary":"联名款连帽卫衣 · L 码，单号校验失败","extra":false,"day":0},
  "parts-earbuds": {"type":"parts","product":"无线降噪耳机（缺充电盒）","spec":"套装 1 数量×1","number":"售后单 SH20261209117","deadline":"剩 2 天","due":2880,"status":"买家申请补寄缺失配件","detail":"请核对缺失配件，寄出充电盒后填写补寄单号。","summary":"无线降噪耳机 · 需补寄充电盒","extra":false,"day":2},
  "pickup-parcel": {"type":"pickup","product":"退货包裹 · 上门取件","spec":"上海市 浦东新区 · 张先生","number":"取件码 QJ20261211007","deadline":"剩 7 小时 30 分","due":450,"status":"首次取件失败，需重新预约","detail":"再次预约失败将转为自寄","summary":"退货包裹 · 首次取件失败","extra":false,"day":0},
  "payment-fee": {"type":"payment","product":"平台服务费缴款单","spec":"账单周期 2026-11","number":"缴款单号 JK20261201-88 · ¥1,286.40","deadline":"剩 76 小时","due":4560,"status":"待缴纳，逾期将从货款余额扣除","detail":"核对账期及应缴金额，逾期将从货款余额扣除。","summary":"平台服务费 · ¥1,286.40","extra":false,"day":2,"amount":1286.4},
- "bid-deposit": {"type":"bid-bond","product":"篮球鞋 · 42 码","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-001","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥400，逾期将取消该出价单。","summary":"需缴纳 ¥400","extra":false,"day":0,"units":1,"amount":400},
- "inbound-deposit": {"type":"inbound-bond","product":"运动鞋入仓申请","spec":"入仓单 · 数量 × 1","number":"入仓单 DEMO-001","deadline":"剩 20 分钟","due":20,"status":"入仓保证金待缴纳","detail":"请缴纳入仓保证金 ¥2,000，逾期将取消该入仓单。","summary":"需缴纳 ¥2,000","extra":false,"day":0,"units":1,"amount":2000},
+ "bid-deposit": {"image":"trainer","type":"bid-bond","product":"篮球鞋 · 42 码","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-001","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥400，逾期将取消该出价单。","summary":"需缴纳 ¥400","extra":false,"day":0,"units":1,"amount":400},
+ "inbound-deposit": {"image":"runner","type":"inbound-bond","product":"运动鞋入仓申请","spec":"入仓单 · 数量 × 1","number":"入仓单 DEMO-001","deadline":"剩 20 分钟","due":20,"status":"入仓保证金待缴纳","detail":"请缴纳入仓保证金 ¥2,000，逾期将取消该入仓单。","summary":"需缴纳 ¥2,000","extra":false,"day":0,"units":1,"amount":2000},
  "refund-shoe": {"type":"after-sale","product":"得物限定运动休闲鞋 39 码","spec":"申请原因：尺码不合适","number":"退款单 TK20261211553 · ¥899","deadline":"剩 10 小时 45 分","due":645,"status":"待卖家审核，超时默认同意","detail":"请核对退款原因和 ¥899 的申请金额。","summary":"运动休闲鞋 · ¥899，超时默认同意","extra":false,"day":0,"amount":899},
- "defect-sneaker": {"type":"defect","product":"篮球鞋 Pt752RqZqg","spec":"套装 2 数量×9 · 货值 ¥1,386","number":"货号 Pt752RqZqg","deadline":"剩 29 小时 10 分","due":1750,"status":"入仓查验发现瑕疵，待处理","detail":"瑕疵：鞋盒挤压变形 · 可退回或降价出售","summary":"篮球鞋 · 9 件，鞋盒挤压变形","extra":false,"day":1},
+ "defect-sneaker": {"image":"trainer","type":"defect","product":"篮球鞋 Pt752RqZqg","spec":"套装 2 数量×9 · 货值 ¥1,386","number":"货号 Pt752RqZqg","deadline":"剩 29 小时 10 分","due":1750,"status":"入仓查验发现瑕疵，待处理","detail":"瑕疵：鞋盒挤压变形 · 可退回或降价出售","summary":"篮球鞋 · 9 件，鞋盒挤压变形","extra":false,"day":1},
  "inspection-watch": {"type":"inspection","product":"机械腕表 42mm 精钢","spec":"套装 1 数量×1","number":"查验单 CY20261210042","deadline":"剩 81 小时 30 分","due":4890,"status":"鉴别未通过，可发起申诉","detail":"申诉需上传进货凭证，剩 1 次机会","summary":"机械腕表 · 鉴别未通过","extra":false,"day":2},
  "inspection-serum": {"type":"inspection","product":"精华套装 50ml×2","spec":"套装 3 数量×4","number":"查验单 CY20261209311","deadline":"剩 110 小时","due":6600,"status":"疑似非正品，待确认","detail":"请核对查验记录。如有异议，可提交凭证发起申诉。","summary":"精华套装 · 待确认查验结果","extra":false,"day":2},
- "ship-jacket": {"type":"shipment","product":"户外羽绒服","spec":"黑色 / L 码 × 1","number":"订单号 1028","deadline":"剩 14 小时 30 分","due":870,"status":"买家已催发货","detail":"请核对寄送地址，寄出后填写物流单号。","summary":"户外羽绒服 · L 码，买家已催发","extra":true,"hint":"买家已催发","day":1},
- "inbound-shoe": {"type":"inbound","product":"休闲板鞋","spec":"黑色 / 40 码 × 1","number":"入仓单 RK031","deadline":"剩 2 天","due":2880,"status":"收货仓地址已变更","detail":"请按最新仓址寄送至廊坊仓 B 区 2 号收货口，寄出后回填运单号。","summary":"休闲板鞋 · 40 码，仓址已变更","extra":true,"hint":"收货仓地址已变更","rows":[["新收货地址","廊坊仓 B 区 2 号收货口"]],"day":2},
- "defect-puffer": {"type":"defect","product":"黑钻户外羽绒服","spec":"粉色 / M 码 × 1","number":"查验单 0967","deadline":"剩 21 小时 50 分","due":1310,"status":"袖口有轻微污渍，待处理","detail":"请查看袖口污渍的查验记录，确认是否同意按瑕疵继续交易。","summary":"黑钻户外羽绒服 · M 码，袖口有污渍","extra":true,"day":1},
+ "ship-jacket": {"image":"jacket","type":"shipment","product":"户外羽绒服","spec":"黑色 / L 码 × 1","number":"订单号 1028","deadline":"剩 14 小时 30 分","due":870,"status":"买家已催发货","detail":"请核对寄送地址，寄出后填写物流单号。","summary":"户外羽绒服 · L 码，买家已催发","extra":true,"hint":"买家已催发","day":1},
+ "inbound-shoe": {"image":"shoe","type":"inbound","product":"休闲板鞋","spec":"黑色 / 40 码 × 1","number":"入仓单 RK031","deadline":"剩 2 天","due":2880,"status":"收货仓地址已变更","detail":"请按最新仓址寄送至廊坊仓 B 区 2 号收货口，寄出后回填运单号。","summary":"休闲板鞋 · 40 码，仓址已变更","extra":true,"hint":"收货仓地址已变更","rows":[["新收货地址","廊坊仓 B 区 2 号收货口"]],"day":2},
+ "defect-puffer": {"image":"puffer","type":"defect","product":"黑钻户外羽绒服","spec":"粉色 / M 码 × 1","number":"查验单 0967","deadline":"剩 21 小时 50 分","due":1310,"status":"袖口有轻微污渍，待处理","detail":"请查看袖口污渍的查验记录，确认是否同意按瑕疵继续交易。","summary":"黑钻户外羽绒服 · M 码，袖口有污渍","extra":true,"day":1},
  "service-watch": {"type":"after-sale","product":"运动智能手环","spec":"银色 · 退款 ¥269","number":"退款单 0876","deadline":"剩 15 小时","due":900,"status":"待卖家审核，超时默认同意","detail":"请查看手环的退款申请和凭证，在时限内提交审核结果。","summary":"运动智能手环 · 银色，退款 ¥269","extra":true,"day":1,"amount":269},
- "ship-tshirt": {"type":"shipment","product":"纯棉短袖上衣","spec":"白色 / XL 码 × 1","number":"订单号 2026121211421","deadline":"剩 1 天","due":1440,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"纯棉短袖上衣 · 白色 / XL 码 × 1","extra":true,"day":1},
- "ship-bag": {"type":"shipment","product":"轻量双肩包","spec":"灰色 / 20L × 1","number":"订单号 2026121211422","deadline":"剩 40 小时","due":2400,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"轻量双肩包 · 灰色 / 20L × 1","extra":true,"day":2},
- "ship-coat": {"type":"shipment","product":"连帽冲锋衣","spec":"蓝色 / S 码 × 2","number":"订单号 2026121211423","deadline":"剩 57 小时","due":3420,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"连帽冲锋衣 · 蓝色 / S 码 × 2","extra":true,"day":2},
- "inbound-bag": {"type":"inbound","product":"户外斜挎包","spec":"橄榄绿 × 4","number":"入仓单 RK20261212501","deadline":"剩 48 小时 20 分","due":2900,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"户外斜挎包 · 橄榄绿 × 4","extra":true,"day":2},
- "inbound-socks": {"type":"inbound","product":"运动中筒袜","spec":"白色 / 均码 × 12","number":"入仓单 RK20261212502","deadline":"剩 51 小时 40 分","due":3100,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"运动中筒袜 · 白色 / 均码 × 12","extra":true,"day":2},
+ "ship-tshirt": {"image":"tee","type":"shipment","product":"纯棉短袖上衣","spec":"白色 / XL 码 × 1","number":"订单号 2026121211421","deadline":"剩 1 天","due":1440,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"纯棉短袖上衣 · 白色 / XL 码 × 1","extra":true,"day":1},
+ "ship-bag": {"image":"bag","type":"shipment","product":"轻量双肩包","spec":"灰色 / 20L × 1","number":"订单号 2026121211422","deadline":"剩 40 小时","due":2400,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"轻量双肩包 · 灰色 / 20L × 1","extra":true,"day":2},
+ "ship-coat": {"image":"jacketBlue","type":"shipment","product":"连帽冲锋衣","spec":"蓝色 / S 码 × 2","number":"订单号 2026121211423","deadline":"剩 57 小时","due":3420,"status":"待发货","detail":"核对订单商品与收货地址，寄出后填写物流单号。","summary":"连帽冲锋衣 · 蓝色 / S 码 × 2","extra":true,"day":2},
+ "inbound-bag": {"image":"sling","type":"inbound","product":"户外斜挎包","spec":"橄榄绿 × 4","number":"入仓单 RK20261212501","deadline":"剩 48 小时 20 分","due":2900,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"户外斜挎包 · 橄榄绿 × 4","extra":true,"day":2},
+ "inbound-socks": {"image":"socks","type":"inbound","product":"运动中筒袜","spec":"白色 / 均码 × 12","number":"入仓单 RK20261212502","deadline":"剩 51 小时 40 分","due":3100,"status":"待卖家发货入仓","detail":"核对入仓数量和收货仓信息，发货后填写运单号。","summary":"运动中筒袜 · 白色 / 均码 × 12","extra":true,"day":2},
  "proof-coat": {"type":"proof","product":"长款保暖外套","spec":"米色 / M 码 × 1","number":"入仓单 RK20261212033","deadline":"剩 14 小时 30 分","due":870,"status":"发货凭证不清晰，需补传","detail":"请重新上传能够辨认物流单号的发货凭证。","summary":"长款保暖外套 · 米色 / M 码 × 1","extra":true,"day":1},
  "pickup-1": {"type":"pickup","product":"休闲鞋退货包裹","spec":"杭州市 · 西湖区","number":"取件码 QJ20261212121","deadline":"剩 13 小时","due":780,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"休闲鞋 · 需要重约取件","extra":true,"day":1},
  "pickup-2": {"type":"pickup","product":"运动背包退货包裹","spec":"上海市 · 杨浦区","number":"取件码 QJ20261212122","deadline":"剩 17 小时","due":1020,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"运动背包 · 需要重约取件","extra":true,"day":1},
  "pickup-3": {"type":"pickup","product":"跑步外套退货包裹","spec":"北京市 · 朝阳区","number":"取件码 QJ20261212123","deadline":"剩 20 小时 30 分","due":1230,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"跑步外套 · 需要重约取件","extra":true,"day":1},
  "pickup-4": {"type":"pickup","product":"保温杯退货包裹","spec":"南京市 · 玄武区","number":"取件码 QJ20261212124","deadline":"剩 23 小时 30 分","due":1410,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"保温杯 · 需要重约取件","extra":true,"day":1},
  "pickup-5": {"type":"pickup","product":"运动长裤退货包裹","spec":"成都市 · 武侯区","number":"取件码 QJ20261212125","deadline":"剩 28 小时 30 分","due":1710,"status":"取件未成功，需重新预约","detail":"核对上门地址，选择新的取件时段。","summary":"运动长裤 · 需要重约取件","extra":true,"day":1},
- "defect-1": {"type":"defect","product":"休闲帆布鞋","spec":"白色 / 36 码","number":"查验单 CY20261212201","deadline":"剩 23 小时 30 分","due":1410,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒破损。请核对查验记录，选择退回或降价出售。","summary":"休闲帆布鞋 · 鞋盒破损","extra":true,"day":1},
- "defect-2": {"type":"defect","product":"运动跑鞋","spec":"黑色 / 42 码","number":"查验单 CY20261212202","deadline":"剩 27 小时","due":1620,"status":"入仓查验发现瑕疵，待处理","detail":"鞋面有划痕。请核对查验记录，选择退回或降价出售。","summary":"运动跑鞋 · 鞋面有划痕","extra":true,"day":1},
- "defect-3": {"type":"defect","product":"圆领卫衣","spec":"米白色 / M 码","number":"查验单 CY20261212203","deadline":"剩 33 小时 30 分","due":2010,"status":"入仓查验发现瑕疵，待处理","detail":"领口有污点。请核对查验记录，选择退回或降价出售。","summary":"圆领卫衣 · 领口有污点","extra":true,"day":2},
- "defect-4": {"type":"defect","product":"皮质手提包","spec":"黑色 / 小号","number":"查验单 CY20261212204","deadline":"剩 36 小时 30 分","due":2190,"status":"入仓查验发现瑕疵，待处理","detail":"五金有划痕。请核对查验记录，选择退回或降价出售。","summary":"皮质手提包 · 五金有划痕","extra":true,"day":2},
- "defect-5": {"type":"defect","product":"棉质长裤","spec":"棕色 / L 码","number":"查验单 CY20261212205","deadline":"剩 45 小时 10 分","due":2710,"status":"入仓查验发现瑕疵，待处理","detail":"裤脚有脱线。请核对查验记录，选择退回或降价出售。","summary":"棉质长裤 · 裤脚有脱线","extra":true,"day":2},
- "defect-6": {"type":"defect","product":"太阳镜","spec":"银色镜框","number":"查验单 CY20261212206","deadline":"剩 52 小时","due":3120,"status":"入仓查验发现瑕疵，待处理","detail":"镜盒有压痕。请核对查验记录，选择退回或降价出售。","summary":"太阳镜 · 镜盒有压痕","extra":true,"day":2},
- "defect-7": {"type":"defect","product":"保温随行杯","spec":"蓝色 / 500ml","number":"查验单 CY20261212207","deadline":"剩 57 小时 30 分","due":3450,"status":"入仓查验发现瑕疵，待处理","detail":"杯盖有划痕。请核对查验记录，选择退回或降价出售。","summary":"保温随行杯 · 杯盖有划痕","extra":true,"day":2},
- "defect-8": {"type":"defect","product":"轻量徒步鞋","spec":"灰色 / 43 码","number":"查验单 CY20261212208","deadline":"剩 3 天","due":4320,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒变形。请核对查验记录，选择退回或降价出售。","summary":"轻量徒步鞋 · 鞋盒变形","extra":true,"day":2},
- "defect-9": {"type":"defect","product":"牛仔外套","spec":"浅蓝色 / M 码","number":"查验单 CY20261212209","deadline":"剩 95 小时","due":5700,"status":"入仓查验发现瑕疵，待处理","detail":"袖口有脱线。请核对查验记录，选择退回或降价出售。","summary":"牛仔外套 · 袖口有脱线","extra":true,"day":2},
+ "defect-1": {"image":"shoe","type":"defect","product":"休闲帆布鞋","spec":"白色 / 36 码","number":"查验单 CY20261212201","deadline":"剩 23 小时 30 分","due":1410,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒破损。请核对查验记录，选择退回或降价出售。","summary":"休闲帆布鞋 · 鞋盒破损","extra":true,"day":1},
+ "defect-2": {"image":"runner","type":"defect","product":"运动跑鞋","spec":"黑色 / 42 码","number":"查验单 CY20261212202","deadline":"剩 27 小时","due":1620,"status":"入仓查验发现瑕疵，待处理","detail":"鞋面有划痕。请核对查验记录，选择退回或降价出售。","summary":"运动跑鞋 · 鞋面有划痕","extra":true,"day":1},
+ "defect-3": {"image":"hoodie","type":"defect","product":"圆领卫衣","spec":"米白色 / M 码","number":"查验单 CY20261212203","deadline":"剩 33 小时 30 分","due":2010,"status":"入仓查验发现瑕疵，待处理","detail":"领口有污点。请核对查验记录，选择退回或降价出售。","summary":"圆领卫衣 · 领口有污点","extra":true,"day":2},
+ "defect-4": {"image":"handbag","type":"defect","product":"皮质手提包","spec":"黑色 / 小号","number":"查验单 CY20261212204","deadline":"剩 36 小时 30 分","due":2190,"status":"入仓查验发现瑕疵，待处理","detail":"五金有划痕。请核对查验记录，选择退回或降价出售。","summary":"皮质手提包 · 五金有划痕","extra":true,"day":2},
+ "defect-5": {"image":"trousers","type":"defect","product":"棉质长裤","spec":"棕色 / L 码","number":"查验单 CY20261212205","deadline":"剩 45 小时 10 分","due":2710,"status":"入仓查验发现瑕疵，待处理","detail":"裤脚有脱线。请核对查验记录，选择退回或降价出售。","summary":"棉质长裤 · 裤脚有脱线","extra":true,"day":2},
+ "defect-6": {"image":"shades","type":"defect","product":"太阳镜","spec":"银色镜框","number":"查验单 CY20261212206","deadline":"剩 52 小时","due":3120,"status":"入仓查验发现瑕疵，待处理","detail":"镜盒有压痕。请核对查验记录，选择退回或降价出售。","summary":"太阳镜 · 镜盒有压痕","extra":true,"day":2},
+ "defect-7": {"image":"cup","type":"defect","product":"保温随行杯","spec":"蓝色 / 500ml","number":"查验单 CY20261212207","deadline":"剩 57 小时 30 分","due":3450,"status":"入仓查验发现瑕疵，待处理","detail":"杯盖有划痕。请核对查验记录，选择退回或降价出售。","summary":"保温随行杯 · 杯盖有划痕","extra":true,"day":2},
+ "defect-8": {"image":"runner","type":"defect","product":"轻量徒步鞋","spec":"灰色 / 43 码","number":"查验单 CY20261212208","deadline":"剩 3 天","due":4320,"status":"入仓查验发现瑕疵，待处理","detail":"鞋盒变形。请核对查验记录，选择退回或降价出售。","summary":"轻量徒步鞋 · 鞋盒变形","extra":true,"day":2},
+ "defect-9": {"image":"denim","type":"defect","product":"牛仔外套","spec":"浅蓝色 / M 码","number":"查验单 CY20261212209","deadline":"剩 95 小时","due":5700,"status":"入仓查验发现瑕疵，待处理","detail":"袖口有脱线。请核对查验记录，选择退回或降价出售。","summary":"牛仔外套 · 袖口有脱线","extra":true,"day":2},
  "inspection-1": {"type":"inspection","product":"腕表","spec":"黑色 / 40mm","number":"查验单 CY20261212301","deadline":"剩 3 天","due":4320,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"腕表 · 查验结果待确认","extra":true,"day":2},
  "inspection-2": {"type":"inspection","product":"皮革腰带","spec":"棕色 / 100cm","number":"查验单 CY20261212302","deadline":"剩 75 小时 10 分","due":4510,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"皮革腰带 · 查验结果待确认","extra":true,"day":2},
  "inspection-3": {"type":"inspection","product":"运动板鞋","spec":"白色 / 38 码","number":"查验单 CY20261212303","deadline":"剩 85 小时 20 分","due":5120,"status":"查验未通过，可发起申诉","detail":"请先核对查验结果，如有异议可提交相关凭证申诉。","summary":"运动板鞋 · 查验结果待确认","extra":true,"day":2},
@@ -1836,13 +1858,13 @@ const sampleOrders = {
  "payment-1": {"type":"payment","product":"仓储服务费缴款单","spec":"2026-11 · ¥268.00","number":"缴款单号 JK20261212-41","deadline":"剩 3 天","due":4320,"status":"服务费待缴纳","detail":"请核对账期及金额，再确认缴款。","summary":"仓储服务费缴款单 · ¥268.00","extra":true,"day":2,"amount":268},
  "payment-2": {"type":"payment","product":"物流服务费缴款单","spec":"2026-11 · ¥96.00","number":"缴款单号 JK20261212-42","deadline":"剩 87 小时","due":5220,"status":"服务费待缴纳","detail":"请核对账期及金额，再确认缴款。","summary":"物流服务费缴款单 · ¥96.00","extra":true,"day":2,"amount":96},
  "refund-jacket": {"type":"after-sale","product":"轻量羽绒服","spec":"黑色 / L 码 · ¥469","number":"退款单 TK20261212456","deadline":"剩 22 小时 40 分","due":1360,"status":"待卖家审核，超时默认同意","detail":"买家已提交退款申请。请核对原因及凭证，再提交审核结果。","summary":"轻量羽绒服 · 退款 ¥469","extra":true,"day":1,"amount":469},
- "bid-deposit-2": {"type":"bid-bond","product":"篮球鞋 · 39 码","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-002","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥200，逾期将取消该出价单。","summary":"需缴纳 ¥200","extra":false,"day":0,"units":1,"amount":200},
- "bid-deposit-3": {"type":"bid-bond","product":"无线降噪耳机","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-003","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥300，逾期将取消该出价单。","summary":"需缴纳 ¥300","extra":false,"day":0,"units":1,"amount":300},
- "bid-deposit-4": {"type":"bid-bond","product":"潮流刺绣棒球帽","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-004","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥100，逾期将取消该出价单。","summary":"需缴纳 ¥100","extra":false,"day":0,"units":1,"amount":100},
- "bid-deposit-5": {"type":"bid-bond","product":"针织围巾","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-005","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥100，逾期将取消该出价单。","summary":"需缴纳 ¥100","extra":false,"day":0,"units":1,"amount":100},
- "bid-deposit-6": {"type":"bid-bond","product":"篮球鞋 · 41 码","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-006","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥100，逾期将取消该出价单。","summary":"需缴纳 ¥100","extra":false,"day":0,"units":1,"amount":100},
- "inbound-deposit-2": {"type":"inbound-bond","product":"服饰入仓申请","spec":"入仓单 · 数量 × 1","number":"入仓单 DEMO-002","deadline":"剩 20 分钟","due":20,"status":"入仓保证金待缴纳","detail":"请缴纳入仓保证金 ¥1,800，逾期将取消该入仓单。","summary":"需缴纳 ¥1,800","extra":false,"day":0,"units":1,"amount":1800},
- "inbound-deposit-3": {"type":"inbound-bond","product":"配件入仓申请","spec":"入仓单 · 数量 × 1","number":"入仓单 DEMO-003","deadline":"剩 20 分钟","due":20,"status":"入仓保证金待缴纳","detail":"请缴纳入仓保证金 ¥1,200，逾期将取消该入仓单。","summary":"需缴纳 ¥1,200","extra":false,"day":0,"units":1,"amount":1200}
+ "bid-deposit-2": {"image":"trainer","type":"bid-bond","product":"篮球鞋 · 39 码","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-002","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥200，逾期将取消该出价单。","summary":"需缴纳 ¥200","extra":false,"day":0,"units":1,"amount":200},
+ "bid-deposit-3": {"image":"headphones","type":"bid-bond","product":"无线降噪耳机","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-003","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥300，逾期将取消该出价单。","summary":"需缴纳 ¥300","extra":false,"day":0,"units":1,"amount":300},
+ "bid-deposit-4": {"image":"cap","type":"bid-bond","product":"潮流刺绣棒球帽","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-004","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥100，逾期将取消该出价单。","summary":"需缴纳 ¥100","extra":false,"day":0,"units":1,"amount":100},
+ "bid-deposit-5": {"image":"scarf","type":"bid-bond","product":"针织围巾","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-005","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥100，逾期将取消该出价单。","summary":"需缴纳 ¥100","extra":false,"day":0,"units":1,"amount":100},
+ "bid-deposit-6": {"image":"trainer","type":"bid-bond","product":"篮球鞋 · 41 码","spec":"出价单 · 数量 × 1","number":"出价单 DEMO-006","deadline":"剩 20 分钟","due":20,"status":"出价单即将取消，需缴纳保证金","detail":"请缴纳出价保证金 ¥100，逾期将取消该出价单。","summary":"需缴纳 ¥100","extra":false,"day":0,"units":1,"amount":100},
+ "inbound-deposit-2": {"image":"jacket","type":"inbound-bond","product":"服饰入仓申请","spec":"入仓单 · 数量 × 1","number":"入仓单 DEMO-002","deadline":"剩 20 分钟","due":20,"status":"入仓保证金待缴纳","detail":"请缴纳入仓保证金 ¥1,800，逾期将取消该入仓单。","summary":"需缴纳 ¥1,800","extra":false,"day":0,"units":1,"amount":1800},
+ "inbound-deposit-3": {"image":"watch","type":"inbound-bond","product":"配件入仓申请","spec":"入仓单 · 数量 × 1","number":"入仓单 DEMO-003","deadline":"剩 20 分钟","due":20,"status":"入仓保证金待缴纳","detail":"请缴纳入仓保证金 ¥1,200，逾期将取消该入仓单。","summary":"需缴纳 ¥1,200","extra":false,"day":0,"units":1,"amount":1200}
 };
 const scenarios = {
  fulfill: {
@@ -3895,6 +3917,69 @@ function completeV5(ids){
  for(const id of ids)state.orders.delete(id);
  renderHome();
 }
+// Compact illustrations for mock items without a catalog photo.
+const taskThumbs=(()=>{
+ const black=['51545a','212329','0b0c10'];
+ const art=([light,mid,dark],shapes)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="f" x1="0" x2=".88" y2="1"><stop stop-color="#${light}"/><stop offset=".6" stop-color="#${mid}"/><stop offset="1" stop-color="#${dark}"/></linearGradient><linearGradient id="g"><stop stop-color="#${dark}"/><stop offset=".24" stop-color="#${mid}"/><stop offset=".58" stop-color="#${light}"/><stop offset="1" stop-color="#${dark}"/></linearGradient></defs><g color="#${dark}" fill="url(#f)">${shapes}</g></svg>`);
+ const coat=(colors,details)=>art(colors,`
+  <path d="M13 8Q10 1 20 1Q30 1 27 8L34 12L39 32L33 34L29 20L30 38H10L11 20L7 34L1 32L6 12Z"/>
+  <path d="M10 10L8 18L4 31M30 10L32 18L36 31M12 15L13 24" stroke="white" opacity=".2" fill="none" stroke-width="2"/>
+  <path d="M13 8Q19 0 27 8L20 14Z" fill="currentColor"/>
+  <path d="M13 8L20 14L27 8M11 34H29" fill="none" stroke="white" opacity=".35"/>${details}`);
+ return {
+  headphones:art(black,`
+   <path d="M6 23C0-3 40-3 34 23" stroke="#17191d" stroke-width="5" fill="none"/>
+   <path d="M5 21C1-3 39-3 35 21" stroke="#787d84" stroke-width="1.7" fill="none"/>
+   <g transform="rotate(-18 10 27)"><rect x="2" y="17" width="13" height="20" rx="6" fill="url(#g)"/><rect x="10" y="16" width="7" height="22" rx="3"/><path d="M8 20V34" stroke="#bec1c5"/></g>
+   <g transform="rotate(18 30 27)"><rect x="25" y="17" width="13" height="20" rx="6" fill="url(#g)"/><rect x="23" y="16" width="7" height="22" rx="3"/><path d="M32 20V34" stroke="#bec1c5"/></g>`),
+  cap:art(black,`
+   <path d="M9 25C8 2 38-1 38 22L36 26L14 30Z"/>
+   <path d="M10 22Q18 21 26 25Q9 36 1 29Z"/>
+   <path d="M1 29Q7 32 26 25L22 29Q7 36 1 29" fill="currentColor"/>
+   <path d="M22 7Q27 11 26 25M10 22Q18 21 26 25L37 23" stroke="#777" fill="none" stroke-width=".8"/>
+   <path d="M17 11L18 15L22 16L18 17L17 21L16 17L13 16L16 15Z" fill="#eee"/>`),
+  scarf:art(['cd6e65','8f2330','42131f'],`
+   <path d="M13 10L4 33L16 36L25 11L33 33L24 36L14 11" stroke="currentColor" stroke-width="1.5"/>
+   <path d="M8 17Q0 4 14 2H27Q37 3 33 14Q27 23 8 17"/>
+   <path d="M8 8Q20 13 31 7M8 13Q20 17 31 11M7 27L17 30M23 31L31 28" fill="none" stroke="#eaa595" opacity=".6" stroke-width="2"/>
+   <path d="M5 33L4 36M9 34L8 37M13 35L12 38M25 35L26 38M28 34L29 37M32 33L33 36" stroke="currentColor" stroke-width="2"/>`),
+  bag:art(['a7acb0','626a73','303840'],`
+   <path d="M15 8V3Q20 0 25 3V8" stroke="currentColor" stroke-width="2.4" fill="none"/>
+   <rect x="4" y="20" width="32" height="15" rx="4" fill="currentColor"/>
+   <path d="M7 33V18Q7 5 20 5Q33 5 33 18V33Q33 39 20 38Q7 39 7 33"/>
+   <rect x="9" y="21" width="22" height="14" rx="4"/>
+   <path d="M10 18Q11 8 20 8Q29 8 30 18M11 25H29" stroke="currentColor" stroke-width="1.5" fill="none"/>
+   <rect x="17" y="13" width="6" height="5" rx="1" fill="#e3c7a6"/>`),
+  sling:art(['9f9e71','6a6943','343724'],`
+   <path d="M6 22Q11 1 25 4Q34 6 33 18" stroke="currentColor" stroke-width="3.5" fill="none"/>
+   <g transform="rotate(-12 20 25)"><rect x="2" y="15" width="36" height="20" rx="6"/>
+   <rect x="6" y="22" width="26" height="11" rx="3"/><path d="M8 24H30" stroke="currentColor" stroke-width="2"/>
+   <path d="M27 23V27" stroke="#ddd8b8" stroke-width="2"/></g>`),
+  socks:art(['fff','e5e6ea','a1a7ae'],`
+   <g id="sock"><path d="M16 3H26V23C26 27 17 31 8 34Q2 36 2 29L16 19Z" stroke="#92979f"/>
+   <path d="M17 7H25M17 11H25" stroke="#242732" stroke-width="2.5"/></g>
+   <use href="#sock" transform="translate(10 3)"/>`),
+  jacketBlue:coat(['77a2cf','285887','152d4d'],'<path d="M10 11H30L29 20H11Z" fill="currentColor"/><path d="M20 11V37M15 24L12 30M25 24L28 30" stroke="#a8c5da" stroke-width="1.4"/>'),
+  hoodie:coat(['d8d9dc','a1a4a8','53565b'],'<path d="M13 32L16 25H24L27 32Z"/><path d="M17 13V21M23 13V20" stroke="#ececee"/>'),
+  trousers:art(['aa7e60','715340','3e2e28'],'<path d="M9 2H31L34 38H23L20 15L17 38H6Z"/><path d="M10 6H30M20 6V13" stroke="currentColor" stroke-width="2"/>'),
+  shades:art(black,'<path d="M2 14Q10 12 17 15Q17 28 8 26Q3 25 2 14M23 15Q30 12 38 14Q37 25 32 26Q23 28 23 15"/><path d="M16 16Q20 14 24 16" stroke="currentColor" stroke-width="3"/><path d="M10 15L6 21M31 15L27 21" stroke="#98a4aa" stroke-width="2"/>'),
+  cup:art(['abd9eb','4586b2','174365'],'<rect x="11" y="3" width="18" height="35" rx="5" fill="url(#g)"/><rect x="10" y="2" width="20" height="9" rx="4" fill="currentColor"/><path d="M12 12H28" stroke="#bdc1c5" stroke-width="2"/>'),
+  handbag:art(black,'<path d="M13 19Q13 -6 20 6Q28 0 27 19M15 18Q14 4 20 4Q26 4 25 18" stroke="currentColor" fill="none" stroke-width="2.5"/><path d="M6 13H34L38 35Q20 39 2 35Z"/><rect x="18" y="15" width="4" height="5" fill="#dec292"/>'),
+  denim:coat(['c2d4e2','799ebc','4c6981'],'<path d="M20 13V36M12 18H17V22H12ZM23 18H28V22H23Z" stroke="#e7eced" fill="none"/>')
+ };
+})();
+
+// The detail list supplies outstanding order IDs in deadline order. Sizes sharing a photo use one cell.
+function taskArt(ids){
+ const pictures=[...new Set(ids.map(id=>sampleOrders[id].image).filter(Boolean))].slice(0,4);
+ if(!pictures.length)return "";
+ const cells=pictures.map(pic=>{
+  const src=directoryArt[pic]||opportunityProducts[pic]||taskThumbs[pic];
+  return `<span><img alt="" data-pic="${pic}" src="${src}"></span>`;
+ });
+ return `<span class="work-images count-${pictures.length}" aria-hidden="true">${cells.join("")}</span>`;
+}
 function meetingTasks(view){
  const section=node("tasks");
  section.dataset.layout="meeting";
@@ -3904,7 +3989,8 @@ function meetingTasks(view){
   const time=task.deadline.replaceAll(" ","");
   const action=task.id==="shipment"||task.id==="inbound"?"去发货":task.action;
   return `<button type="button" class="work-row" data-task-id="${task.id}" data-route="${task.route}">
-   <span class="work-copy"><span class="work-top"><strong>${task.title}</strong>
+   ${taskArt(task.ids)}
+   <span class="work-copy"><span class="work-top"><strong>${task.id==="defect"?task.title.replace("商品","<span class=work-qualifier>商品</span>"):task.title}</strong>
     <span class="work-time${task.due<=360?" is-urgent":""}">${task.ids.length>1&&task.ids.some(id=>sampleOrders[id].due!==task.due)?"最早":""}${time}</span></span>
     <span class="work-info">${task.hint}</span></span><span class="work-cta">${action}</span>
   </button>`;
