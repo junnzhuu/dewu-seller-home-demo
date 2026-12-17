@@ -1737,7 +1737,7 @@ button:active{filter:brightness(.97)}
    <summary><span><b>体验路径</b>　查看原消息和对应的首页动作</span></summary>
    <ol>
     <li>在「有待办和机会」场景，从铃铛打开仓址变更公告或退款通知，点击对应的经营待办。模拟处理后，任务卡更新剩余单量，铃铛保留原消息。</li>
-    <li class="meeting-only">点「全部待办」或卡片下方「查看更多」，在待处理页查看全部重要任务。点「全部机会」进入成交机会。</li>
+    <li class="meeting-only">点「全部待办」进入「售前准备」，点卡片下方的「查看更多」进入「重要待办」，点「全部机会」进入「成交机会」。</li>
     <li class="meeting-only">点保证金卡可模拟逐笔或批量缴纳。返回后核对剩余单量、金额和递补任务。</li>
     <li class="classic-only">点「经营待办」对比三种布局。点右侧「重要待办」查看完整清单。混排时，点「其他待办」下的分类，只看尚未单列的事项。</li>
     <li class="classic-only">点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
@@ -3590,7 +3590,8 @@ node("tasks").addEventListener("click",event=>{
  if(event.target.closest("[data-route]"))return;
  const bucket=event.target.closest("[data-task-bucket]");
  if(meeting){
-  if(event.target.closest("#task-summary,#important-more"))showTodoCenter("key");
+  if(event.target.closest("#task-summary"))showTodoCenter("pre");
+  else if(event.target.closest("#important-more"))showTodoCenter("key");
   return;
  }
  if(event.target.closest("#task-summary"))showTodoCenter("key");
