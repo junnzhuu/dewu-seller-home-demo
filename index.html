@@ -987,10 +987,6 @@ body{background:#f3f5f7}
 [data-layout="top"] .process-metrics .data-point{min-height:54px;padding:3px 0 7px;gap:2px}
 [data-layout="top"] .process-metrics .data-point+.data-point::before{top:11px;bottom:15px}
 [data-layout="top"] .process-metrics .data-point strong{font-weight:650;color:var(--ink)}
-[data-layout="top"] .process-metrics .has-pending strong{position:relative;padding-inline:6px}
-[data-layout="top"] .process-metrics .has-pending strong::after{
- content:"";position:absolute;right:0;top:0;width:5px;height:5px;border-radius:50%;background:var(--notice)
-}
 /* Fixed pending counts and direct management links are separate in the independent layout. */
 #process-card[data-layout="independent"]{padding-bottom:3px}
 #process-card[data-layout="entry"]{padding-bottom:6px}
@@ -998,6 +994,7 @@ body{background:#f3f5f7}
 [data-layout="independent"] .process-window{margin-top:2px}
 [data-layout="independent"] .process-metrics{padding:0}
 [data-layout="independent"] .process-metrics .data-point{min-height:50px}
+[data-layout="independent"] .process-metrics .data-point strong{color:#000}
 [data-layout="independent"] .process-metrics .data-point+.data-point::before{top:12px;bottom:12px}
 .inner .manager-shortcuts{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:7px;
@@ -1322,6 +1319,8 @@ button:active{filter:brightness(.97)}
 .chance-images.count-2 img{position:absolute;width:60%;height:65%;inset:2px auto auto 2px}
 .chance-images.count-2 img+img{inset:auto 2px 2px auto}
 .chance-copy strong{font-weight:550}
+.chance-copy .chance-benefit{display:flex;align-items:center;gap:5px}
+.chance-benefit .rate-label{flex:none;color:var(--ink);font-size:10px;line-height:14px;padding:0 3px;border:1px solid var(--rule);border-radius:2px}
 #tasks .work-row:active,#opportunity-module .chance-row:active,#opportunity-module .chance-row:hover{background:#f3fbfb}
 .work-row:active .work-cta,.chance-row:active .work-cta{background:var(--brand);border-color:var(--brand);color:white}
 @container(max-width:355px){
@@ -2658,8 +2657,7 @@ function renderProcess(){
  metrics.innerHTML=points.map(({status,count,domain,route,actionable=count>0})=>{
   const target=route?`data-route="${route}" aria-haspopup="dialog"`:`data-manager="${domain}" data-filter="${status}"`;
   const prefix=domain?processViews[domain].name+"，":"";
-  const dot=topLayout()&&domain==="orders"&&status==="待发货"&&count>0;
-  return `<button type="button" class="data-point${actionable?" actionable":""}${dot?" has-pending":""}" ${target} aria-label="${prefix}${status} ${count}，查看明细"><strong>${count}</strong><span>${status}</span></button>`;
+  return `<button type="button" class="data-point${actionable?" actionable":""}" ${target} aria-label="${prefix}${status} ${count}，查看明细"><strong>${count}</strong><span>${status}</span></button>`;
  }).join("");
  if(independentLayout()){
   processWindow.setAttribute("aria-label","待出价、待发货、待售后");
@@ -3996,15 +3994,40 @@ const meetingMeta = {
  quote:["指定出价限制已解除","🏷️","该商品的指定出价限制已解除，有货可直接出价。"],
  pricing:["在售调价","📊","当前售价高于参考价，核对成本后可调整售价。"]
 };
+// Resolve the benefit from the remaining examples so completed offers cannot advertise stale terms.
+function opportunityBenefit(type,ids){
+ const single=ids.length===1, first=opportunityCards[ids[0]];
+ const product=first.product.replace(" · "," ").replace(/([A-Z]) 码$/,"$1").replace(" 码","码");
+ if(type==="respond")return single?product+" · 响应后可匹配买家":"响应还价，尝试匹配买家";
+ if(type==="quote"){
+  const reference=Object.fromEntries(first.rows)["近 7 日成交参考"];
+  return product+" · "+(reference?"近7日成交参考 "+reference:"出价后可参与匹配");
+ }
+ if(type==="restock"){
+  if(single)return product+" · "+first.note;
+  if(ids.includes("buyer-watch"))return "1 个规格已被订阅，补货可通知买家";
+  if(ids.includes("stock-demand"))return "1 个规格近7天有成交，补货可再售";
+  return "补货后，缺货规格可恢复在售";
+ }
+ if(single){
+  const prices=Object.fromEntries(first.rows);
+  const reference=prices["平台参考价"]||prices["参考价"];
+  return product+" · "+(reference?"可调至 "+reference:first.note);
+ }
+ if(ids.includes("near-price")){
+  const price=Object.fromEntries(opportunityCards["near-price"].rows);
+  return "1 个规格可匹配 "+price["买家出价"]+" 报价";
+ }
+ return "售价高于参考价，调价可提升竞争力";
+}
 function meetingOpportunity(type,ids) {
  const [,icon,basis]=meetingMeta[type], first=opportunityCards[ids[0]];
  const count=ids.length, single=count===1;
  const unit=type==="respond"?"笔":"个规格";
  const titles={respond:count+" 笔买家还价待响应",restock:count+" 个规格待补货",pricing:count+" 个在售规格建议调价"};
  const waiting=ids.includes("buyer-watch");
- const sublines={respond:"查看买家报价，响应后尝试匹配",restock:waiting?"部分缺货规格有买家订阅到货":"补充库存，恢复可售",pricing:"调整价格，争取恢复动销"};
  const title=single?first.signal:titles[type];
- const sub=single?first.product:sublines[type];
+ const sub=opportunityBenefit(type,ids);
  const note=(single?first.product+"。":"")+(waiting?"有买家订阅到货提醒，补货后可通知买家。":basis);
  return {id:type,ids,tab:"opp",tier:type==="quote"?0:3,icon,count,unit,title,sub,note,
   deadline:"",action:opportunityTypes[type].action,route:single?ids[0]:"bucket-meeting-"+type};
@@ -4134,7 +4157,9 @@ function meetingOffers(view){
  node("opp-empty").hidden=true;
  node("opp-list").innerHTML=view.opp.map(task=>`<button type="button" class="chance-row" data-route="${task.route}" data-type="${task.id}">
    ${meetingArt(task.ids)}
-   <span class="chance-copy"><strong>${task.title}</strong><span>${task.sub}</span></span>
+   <span class="chance-copy"><strong>${task.title}</strong>
+    <span class="chance-benefit">${task.count>1&&task.ids.includes("near-price")?'<span class="rate-label">费率活动</span>':""}${task.sub}</span>
+   </span>
    <span class="work-cta">${task.action}</span>
   </button>`).join("");
 }
