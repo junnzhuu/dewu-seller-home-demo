@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="use-iframe" content="true">
 <meta name="html-box-height-mode" content="auto">
-<meta name="description" content="得物个卖中心首页交互原型。经营数据支持分区版、融合版、独立版和入口版。入口版在管理入口下展示在售件数、累计成交笔数和在仓件数。">
+<meta name="description" content="得物个卖中心首页交互原型。经营数据支持分区版、融合版、独立版、入口版和 Tab 上置版。切换管理标签查看状态，点击数字查看明细。">
 <title>得物个卖首页 · 经营待办与经营机会</title>
 <style>
 :root{color-scheme:light;--ink:#102725;--muted:#627572;--deep:#06645d;--line:#e4ecea;--mint:#e6f7f3;--paper:#f4f7f7;--white:#fff;--hot:#006d63;--money:#27705d}
@@ -827,6 +827,11 @@ body{background:#f3f5f7}
  background:linear-gradient(currentColor,currentColor) center 35%/100% 1px no-repeat,
  repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px) center 80%/10px 3px no-repeat
 }
+#data-layout .layout-switch{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr)}
+.layout-switch [data-layout-choice="top"]::before{
+ background:linear-gradient(currentColor,currentColor) 2px 2px/4px 2px no-repeat,
+ linear-gradient(currentColor,currentColor) center 80%/100% 4px no-repeat
+}
 .layout-switch button[aria-pressed=true]{
  --switch-fill:#fff;color:#00777a;font-weight:650;background:#fff;border-color:#9bdada;
  box-shadow:0 1px 3px #3d55671a
@@ -839,14 +844,17 @@ body{background:#f3f5f7}
 @media(min-width:721px){
  .compare-choices{container-type:inline-size}
  #data-layout .layout-switch button{min-width:74px;padding-inline:6px;gap:4px;white-space:nowrap}
- @container(max-width:530px){
+ @container(max-width:640px){
   #data-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}
   .layout-label{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .layout-label small{display:block;font-size:11px}
   #data-layout .layout-switch button{min-width:0;padding-inline:2px}
  }
+ @container(max-width:410px){
+  #data-layout .layout-switch button::before{display:none}
+ }
  @container(max-width:318px){
-  #data-layout .layout-switch button::before,#data-layout .layout-label small{display:none}
+  #data-layout .layout-label small{display:none}
  }
 }
 @media(min-width:721px) and (max-width:900px){
@@ -931,11 +939,11 @@ body{background:#f3f5f7}
  .process-enter>span{min-width:78px;gap:4px;padding-inline:4px}
 }
 /* Keep today's results visually separate from the management tabs inside one card. */
-.phone-scroll:is([data-data-layout="unified"],[data-data-layout="independent"],[data-data-layout="entry"])>.inner{
+.phone-scroll:is([data-data-layout="unified"],[data-data-layout="independent"],[data-data-layout="entry"],[data-data-layout="top"])>.inner{
  padding-top:8px;
  background:linear-gradient(var(--header-seam),#edf3f6 115px,var(--surface) 170px)
 }
-#process-card:is([data-layout="unified"],[data-layout="independent"],[data-layout="entry"]){
+#process-card:is([data-layout="unified"],[data-layout="independent"],[data-layout="entry"],[data-layout="top"]){
  --radius:7px;--entry-width:94px;
  position:relative;isolation:isolate;padding:6px 6px 2px;background:white;border-radius:10px;
  box-shadow:0 1px 2px #24334a0a,0 3px 8px #2337510c
@@ -965,6 +973,24 @@ body{background:#f3f5f7}
 [data-layout="unified"] .process-metrics .data-point{min-height:48px}
 [data-layout="unified"] .process-metrics .data-point+.data-point::before{display:none}
 [data-layout="unified"] .process-enter{padding:0 5px 3px 0}
+/* The status grid changes under the tabs. Today's totals stay outside the swipe area. */
+#process-card[data-layout="top"]{
+ --tab-height:40px;--ink:#15161b;--secondary:#797c8b;padding-block:0 6px
+}
+[data-layout="top"] .process-actions{grid-template-columns:1fr}
+[data-layout="top"] .process-link{font-size:13px;font-weight:400;color:var(--secondary)}
+[data-layout="top"] .process-link.active{color:var(--ink);font-weight:650}
+[data-layout="top"] .process-link.active::after{bottom:3px;width:20px;height:2.5px;background:var(--brand)}
+[data-layout="top"] .process-plate{filter:none}
+[data-layout="top"] .process-window{box-shadow:none;border-radius:0}
+[data-layout="top"] .process-metrics{padding:0}
+[data-layout="top"] .process-metrics .data-point{min-height:54px;padding:3px 0 7px;gap:2px}
+[data-layout="top"] .process-metrics .data-point+.data-point::before{top:11px;bottom:15px}
+[data-layout="top"] .process-metrics .data-point strong{font-weight:650;color:var(--ink)}
+[data-layout="top"] .process-metrics .data-point>span{display:inline-flex;align-items:center;gap:5px}
+[data-layout="top"] .process-metrics .data-point>span::after{
+ content:"";width:5px;height:5px;border:solid #a4a7b4;border-width:1.25px 1.25px 0 0;transform:rotate(45deg)
+}
 /* Fixed pending counts and direct management links are separate in the independent layout. */
 #process-card[data-layout="independent"]{padding-bottom:3px}
 #process-card[data-layout="entry"]{padding-bottom:6px}
@@ -1057,6 +1083,8 @@ body{background:#f3f5f7}
 .directory .dir-select,.directory .dir-timeout{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:33px;padding:0 12px;background:var(--soft);color:var(--quiet);border-radius:2px;font-weight:550;white-space:nowrap}
 .directory .dir-select svg{width:12px;height:12px;color:#a6a6b4}
 .directory .dir-select.is-filtered,.directory .dir-timeout[aria-pressed=true]{color:#008a8c;background:#e5fafa}
+.directory .dir-filterbar:has([data-picker="status"]){gap:7px;padding-inline:12px;flex-wrap:wrap}
+.directory .dir-filterbar:has([data-picker="status"]) .dir-select{padding-inline:8px;gap:4px}
 .directory .dir-alert{display:flex;align-items:center;gap:8px;width:100%;padding:0 var(--pad);height:33px;color:var(--quiet);font-size:12px;white-space:nowrap}
 .directory .dir-alert svg{width:15px;height:15px}
 .directory .dir-alert span{display:flex;align-items:center;gap:3px;margin-left:auto}
@@ -1167,7 +1195,7 @@ body{background:#f3f5f7}
  .mobile-tools .layout-label{gap:0;color:#e2e8eb;font-size:12px;white-space:nowrap}
  .mobile-tools .layout-label small{display:none}
  .mobile-tools .layout-label::after{content:"模拟数据";font-size:9px;line-height:1.1;font-weight:400;color:#b9cbd2}
- .mobile-tools .layout-switch{background:none;padding:0;gap:0;flex:1;max-width:300px}
+ .mobile-tools .layout-switch{background:none;padding:0;gap:0;flex:1;max-width:360px}
  .mobile-tools .layout-switch button{white-space:nowrap;min-height:44px;min-width:0;padding:0 3px;color:#e1e9eb;border:0;background:none;box-shadow:none;position:relative;isolation:isolate}
  .mobile-tools .layout-switch button::before{display:none}
  .mobile-tools .layout-switch button[aria-pressed=true]{color:#9af3ed;font-weight:650}
@@ -1183,6 +1211,17 @@ body{background:#f3f5f7}
  .shell:has(.sheet-overlay:not([hidden])) .mobile-tools{display:flex;visibility:hidden}
  .shell:has(.todo-center:not([hidden]),.buyer-center:not([hidden])) .mobile-tools{display:none}
  .phone-screen .management-filter{min-height:44px}
+}
+@media(max-width:420px){
+ .mobile-tools .layout-label{display:none}
+}
+@media(max-width:720px) and (max-height:606px){
+ .phone-scroll[data-data-layout="top"]>.inner{padding-top:4px}
+ #process-card[data-layout="top"]{--tab-height:34px;margin-bottom:4px;padding-bottom:4px}
+ [data-layout="top"] .process-link.active::after{bottom:1px}
+ [data-layout="top"] .process-metrics .data-point{min-height:44px;padding-block:1px 3px}
+ [data-layout="top"] .process-metrics .data-point+.data-point::before{top:8px;bottom:10px}
+ [data-layout="top"] .trade-metrics>button{min-height:44px}
 }
 @media(max-width:355px){
  .mobile-tools{padding-inline:10px 4px}
@@ -1500,12 +1539,13 @@ button:active{filter:brightness(.97)}
   </div>
   <div class="compare-choices" aria-label="切换首页方案">
    <div id="data-layout" role="group" aria-labelledby="data-layout-title">
-    <div class="layout-label"><b id="data-layout-title">经营数据</b><small id="layout-hint">点名称或数字进入对应管理页。</small></div>
+    <div class="layout-label"><b id="data-layout-title">经营数据</b><small id="layout-hint">切换标签看状态，点数字看明细。</small></div>
     <div class="layout-switch">
      <button type="button" data-layout-choice="separate" aria-controls="trade-data process-card" aria-pressed="false">分区版</button>
      <button type="button" data-layout-choice="unified" aria-controls="trade-data process-card" aria-pressed="false">融合版</button>
      <button type="button" data-layout-choice="independent" aria-controls="trade-data process-card manager-shortcuts" aria-pressed="false">独立版</button>
-     <button type="button" data-layout-choice="entry" aria-controls="trade-data process-card manager-shortcuts" aria-pressed="true">入口版</button>
+     <button type="button" data-layout-choice="entry" aria-controls="trade-data process-card manager-shortcuts" aria-pressed="false">入口版</button>
+     <button type="button" data-layout-choice="top" aria-controls="trade-data process-card manager-shortcuts" aria-pressed="true">Tab 上置版</button>
     </div>
    </div>
    <div id="edition-switch" role="group" aria-label="待办与机会方案">
@@ -1645,7 +1685,8 @@ button:active{filter:brightness(.97)}
     <li class="classic-only">点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
     <li class="classic-only">点聚合入口查看这一类的商品，点单品直接操作。单品直达每批最多展示 4 个机会，点「下一批」或左右滑动翻页。混排中已单列的机会不重复计入「其他机会」。</li>
     <li class="classic-only">点「去调价」查看费率活动的适用条件。点「关联公告」可以回看活动通知。已读不会移除仍可操作的机会。</li>
-    <li>上排展示今日实时累计数据。入口版在三个管理入口下展示在售件数、累计成交笔数和在仓件数，点名称或数字进入对应列表。独立版可点待出价、待发货、待售后查看明细。分区版和融合版可点管理标签切换数据，点右侧按钮进入列表。</li>
+    <li>Tab 上置版可点管理标签或左右滑动切换状态，点数字查看对应明细。下方蓝绿色区域始终展示今日实时累计数据和结算账单。</li>
+    <li>入口版在三个管理入口下展示在售件数、累计成交笔数和在仓件数，点名称或数字进入对应列表。独立版可点待出价、待发货、待售后查看明细。分区版和融合版可点管理标签切换数据，点右侧按钮进入列表。</li>
    </ol>
   </details>
   <p>待办按任务卡计数，单据数和金额随模拟操作更新。消息场景参考 2026.09.10–12.08 的公告与铃铛盘点，具体接入范围待确认。</p>
@@ -2455,7 +2496,7 @@ function processRecords(domain) {
    const detail = active ? order.hint || (refund ? "待审核退款申请" : order.detail)
     : refund ? "已提交审核，退款仍在处理中。" : type === "inbound" ? "已寄往仓库，等待签收。" : "卖家已确认发货。";
    records.push({
-    id, status, product, spec, number:order.number, detail, image:({"ship-shoe":"trainer","ship-tshirt":"tee"})[id]||pictures[product]||"",
+    id, status, product, spec, number:order.number, detail, image:({"ship-shoe":"trainer","ship-tshirt":"tee"})[id]||pictures[product]||(topLayout()?order.image:"")||"",
     ...(active ? {route:id, action:taskTypes[type].action, deadline:order.deadline} : {})
    });
   }
@@ -2535,12 +2576,14 @@ function stockTotal(rows){
 function saleUnits(){
  return stockTotal(processRecords("goods").filter(row=>row.status==="出售中"));
 }
-// Only the separate and unified layouts use management tabs.
+// Move the same controls between layouts to keep the data and keyboard order in sync.
 const tradeRow=node("trade-data"),plate=processCard.querySelector(".process-plate");
+const actions=processCard.querySelector(".process-actions");
 const viewTabs=processCard.querySelector(".process-links");
 const enterList=processCard.querySelector(".process-enter");
 const shortcuts=node("manager-shortcuts"),processWindow=node("process-data");
 const entryLayout=()=>processCard.dataset.layout==="entry";
+const topLayout=()=>processCard.dataset.layout==="top";
 const independentLayout=()=>entryLayout()||processCard.dataset.layout==="independent";
 function renderEntryStats(){
  // These illustrative totals use the same records as the management pages.
@@ -2582,7 +2625,7 @@ function renderProcess(){
   const rows=processRecords(currentView);
   points=statuses.map(status=>({
    status,count:viewCount(rows,status),domain:currentView,
-   actionable:rows.some(row=>row.status===status && row.route)
+   actionable:!topLayout()&&rows.some(row=>row.status===status && row.route)
   }));
  }
  metrics.style.setProperty("--cols",points.length);
@@ -2621,19 +2664,29 @@ function setDataLayout(mode,showHome=true){
   setBuyerView(false,false);
   if(!overlay.hidden)closeDrawer(false);
  }
- if(combined)plate.prepend(tradeRow);
- else processCard.parentElement.before(tradeRow);
+ const top=mode==="top";
+ if(top){
+  if(!topLayout())currentView="goods";
+  processCard.prepend(actions);
+  processWindow.after(tradeRow);
+ }else{
+  plate.after(actions);
+  if(combined)plate.prepend(tradeRow);
+  else processCard.parentElement.before(tradeRow);
+ }
+ node("pv-goods").textContent=top?"在售商品":"商品管理";
  processCard.dataset.layout=screenScroll.dataset.dataLayout=mode;
  processCard.setAttribute("aria-label",combined?"经营数据":"经营过程实时数据");
- processCard.querySelector(".process-actions").hidden=independent;
- plate.querySelector(".process-neck").hidden=independent;
+ actions.hidden=independent;
+ enterList.hidden=top;
+ plate.querySelector(".process-neck").hidden=independent||top;
  shortcuts.hidden=!independent;
  processWindow.hidden=entry;
  processWindow.setAttribute("role",independent?"group":"tabpanel");
  processWindow.removeAttribute(independent?"aria-labelledby":"aria-label");
- node("layout-hint").textContent=entry?"点名称或数字进入对应管理页。":independent?"点数字看待处理明细，点管理入口看列表。":"上排显示今日累计，下排随管理标签切换。";
+ node("layout-hint").textContent=top?"切换标签看状态，点数字看明细。":entry?"点名称或数字进入对应管理页。":independent?"点数字看待处理明细，点管理入口看列表。":"上排显示今日累计，下排随管理标签切换。";
  resetDrag();
- if(independent)node("process-metrics").getAnimations().forEach(animation=>animation.cancel());
+ node("process-metrics").getAnimations().forEach(animation=>animation.cancel());
  renderProcess();
  for(const button of layoutControl.querySelectorAll("[data-layout-choice]")){
   button.setAttribute("aria-pressed",String(button.dataset.layoutChoice===mode));
@@ -2657,7 +2710,7 @@ function selectView(next,{focus=false,dragX=0}={}){
  if(!step||reduceProcessMotion.matches)return;
  const opts={duration:210,easing:"cubic-bezier(.2,.72,.2,1)"};
  const cursor=viewKeys.indexOf(next);
- processCard.querySelector(".process-fill").animate([
+ if(!topLayout())processCard.querySelector(".process-fill").animate([
   {transform:`translateX(${(cursor-step)*100}%)`},
   {transform:`translateX(${cursor*100}%)`}
  ],opts);
@@ -2767,11 +2820,18 @@ const dirPages={
 };
 const dirSearch=node("dir-search"), dirQuery=node("dir-query"), dirFooter=node("dir-footer");
 let dirPage, dirOptions;
-function startDirectory(page) {
+// The incoming status and the rows must resolve to the same directory tab.
+function directoryTab(page,status){
+ if(page==="warehouse")return status==="已上架"?"已入仓":"待入仓";
+ if(page==="goods")return status==="待出价"?"待处理":"出售中";
+ return ({已完成:"交易成功",已关闭:"交易关闭"})[status]||status;
+}
+function startDirectory(page,status) {
  dirPage=page;
  node("manage-filters").replaceChildren();
- managementFilter=dirPages[page].initial;
+ managementFilter=status?directoryTab(page,status):dirPages[page].initial;
  dirOptions={};
+ if(status && (page==="warehouse" || status==="待出价"))dirOptions.status=status;
  dirQuery.value="";
  dirSearch.hidden=true;
 }
@@ -2782,7 +2842,7 @@ function directoryRecords(){
  if(dirPage==="goods"){
   const live=records.filter(row=>row.status!=="仓库中").map(row=>{
    const slow=["goods-006","goods-007","goods-008","goods-009"].includes(row.id);
-   return {stock:1,tag:"转赠",...row,slow,tab:row.status==="待出价"?"待处理":"出售中"};
+   return {stock:1,tag:"转赠",...row,slow,tab:directoryTab(dirPage,row.status)};
   });
   for(const id of rankedOpportunities()){
    const offer=opportunityCards[id];
@@ -2801,7 +2861,7 @@ function directoryRecords(){
    "商品质检有瑕疵，平台处理中，您的货物将会自动退回",
    "商品正在发往质检不通过货架。请您耐心等待 2-24h 后可操作转 95 分 / 立即变现 / 焕新分销 / 取回等动作"
   ].map((detail,i)=>({id:"received-"+i,number:"JS20261216000"+(i+1),tab:"待入仓",status:"平台已收货",product:"Nike 男女同款儿童运动鞋",sku:"AH8396-201",spec:"36 × 1",image:"runner",detail}));
-  return received.concat(records.map(row=>({...row,tab:row.status==="已上架"?"已入仓":"待入仓",number:row.number.replace(/^入仓单 /,"")}))).map((row,i)=>({
+  return received.concat(records.map(row=>({...row,tab:directoryTab(dirPage,row.status),number:row.number.replace(/^入仓单 /,"")}))).map((row,i)=>({
    ...row,source:i%3===2?"出售转入":"主动入仓",payment:i%3===1?"已预付":"未预付"
   }));
  }
@@ -2809,7 +2869,7 @@ function directoryRecords(){
  const pricing={"ship-shoe":[999,"989.72"],"ship-tshirt":[599,"589.72"],"ship-hat":[199,"193.20"],"ship-bag":[329,"320.40"],"ship-coat":[699,"682.30"],"ship-jacket":[469,"458.60"]};
  return records.map(row=>{
   const [price,income]=pricing[row.id]||[399,"390.60"];
-  const tab=({已完成:"交易成功",已关闭:"交易关闭"})[row.status]||row.status;
+  const tab=directoryTab(dirPage,row.status);
   const kind=tab==="退款中"?"售后":row.id==="ship-bag"?"闪电直发":"现货";
   return {...row,tab,price,income,kind,sku:row.number.split(" ").pop().slice(-6),
    due:sampleOrders[row.id]?.due,number:row.number.replace(/^订单号 /,"")};
@@ -2843,9 +2903,12 @@ function renderDirectory(reset){
  if(pos.right>rect.right+1)strip.scrollLeft+=pos.right-rect.right+5;
  else if(pos.left<rect.left-1)strip.scrollLeft+=pos.left-rect.left-5;
  let filters="";
+ const statusPicker="status" in dirOptions ? dirPicker("status",warehouse?"入仓状态":"商品状态",
+  processViews[dirPage].statuses.filter(s=>directoryTab(dirPage,s)===managementFilter)) : "";
+ if(dirPage==="goods"&&statusPicker)filters=`<div class="dir-filterbar">${statusPicker}</div>`;
  if(dirPage==="warehouse"){
   filters=`<button type="button" class="dir-alert" data-route="defect">${dirIcon("notice")}需要批量处理质检瑕疵商品？<span>去处理 ${dirIcon("arrow")}</span></button>
-  <div class="dir-filterbar">${dirPicker("payment","预付款状态",["已预付","未预付"])}${dirPicker("source","单据来源",["主动入仓","出售转入"])}</div>`;
+  <div class="dir-filterbar">${statusPicker}${dirPicker("payment","预付款状态",["已预付","未预付"])}${dirPicker("source","单据来源",["主动入仓","出售转入"])}</div>`;
  }
  if(dirPage==="orders"){
   const late=forTab("待发货").filter(row=>row.due<=0).length;
@@ -2876,7 +2939,7 @@ function dirList(rows){
  const query=dirQuery.value.trim().toLowerCase();
  const filtered=rows.filter(row=>row.tab===managementFilter&&
   (!dirOptions.late||row.due<=0)&&
-  ["kind","payment","source","tag"].every(key=>!dirOptions[key]||row[key]===dirOptions[key])&&
+  ["status","kind","payment","source","tag"].every(key=>!dirOptions[key]||row[key]===dirOptions[key])&&
   (!query||[row.product,row.spec,row.number,row.sku,row.status].join(" ").toLowerCase().includes(query)));
  if(dirOptions.sort==="价格从高到低")filtered.sort((a,b)=>b.price-a.price);
  if(dirOptions.sort==="价格从低到高")filtered.sort((a,b)=>a.price-b.price);
@@ -2895,7 +2958,7 @@ function renderDirectoryFeed(rows,reset=true) {
 }
 function directoryItem(row){
  const route=row.route||"directory:item:"+row.id;
- const image=directoryArt[row.image]||opportunityProducts[row.image];
+ const image=directoryArt[row.image]||opportunityProducts[row.image]||taskThumbs[row.image];
  const thumbnail=image?`<img alt="" src="${image}">`:`<svg aria-hidden="true" viewBox="0 0 24 24">${groupIcons.restock}</svg>`;
  let head,info,foot;
  if(dirPage==="goods"){
@@ -2912,7 +2975,8 @@ function directoryItem(row){
   foot=`<div class="dir-actions"><button type="button" data-route="${pending?"directory:report:"+row.id:route}">${pending?"无法发货报备":row.action||"查看详情"}</button></div>`;
  }else{
   const prefix=dirPage==="warehouse"?"入仓":"出仓";
-  head=`<span>${prefix}单号：${row.number}</span><span>${row.status}</span>`;
+  const identifier=row.number.startsWith("货号 ")?row.number:`${prefix}单号：${row.number}`;
+  head=`<span>${identifier}</span><span>${row.status}</span>`;
   info=`<strong>${row.product}</strong><span>${row.sku||row.number}</span><span class="dir-faint">${row.spec}</span>`;
   foot=`<div class="dir-note">${dirIcon("info")}<span>${row.detail}</span></div>`+
    (row.action?`<div class="dir-actions"><button type="button" class="primary" data-route="${route}">${row.action}</button></div>`:"");
@@ -2980,11 +3044,14 @@ function showManager(origin,fromTask=false){
  managerOrigin={key:origin.dataset.manager,filter:origin.dataset.filter,fromTask,fromTodo:!todoCenter.hidden};
  if(managerOrigin.fromTodo)todoCenter.hidden=true;
  managementView=managerOrigin.key;
- const isDirectory=!managerOrigin.filter;
+ const gridLink=topLayout()&&!fromTask&&!!managerOrigin.filter;
+ const stockList=gridLink&&managementView==="goods"&&managerOrigin.filter==="仓库中";
+ const isDirectory=!managerOrigin.filter||(gridLink&&!stockList);
+ node("manage-filters").hidden=stockList;
  manager.classList.toggle("directory",isDirectory);
  node("dir-tools").hidden=node("dir-filters").hidden=!isDirectory;
  dirSearch.hidden=dirFooter.hidden=true;
- if(isDirectory)startDirectory(managementView);
+ if(isDirectory)startDirectory(managementView,managerOrigin.filter);
  else managementFilter=managerOrigin.filter;
  screenScroll.inert=true;
  bottomNav.hidden=true;
@@ -3021,7 +3088,7 @@ function renderManager(reset=true){
  const view=processViews[managementView], rows=processRecords(managementView);
  const tabs=["全部",...view.statuses];
  const filtered=managementFilter==="全部"?rows:rows.filter(row=>row.status===managementFilter);
- node("manage-title").textContent=view.name+"管理";
+ node("manage-title").textContent=node("manage-filters").hidden?"仓库中商品":view.name+"管理";
  node("manage-filters").innerHTML=tabs.map(status=>`<button class="management-filter" type="button" data-status="${status}" aria-pressed="${status===managementFilter}">${status}${status==="全部"?"":`<small>${viewCount(rows,status)}</small>`}</button>`).join("");
  const count=filtered.length,unit=managementView==="goods"?"个规格":"单";
  managerFeed.innerHTML=`<div class="manage-summary"><span>${managementFilter} · ${count} ${unit}</span><span>模拟数据</span></div>`+
@@ -4333,7 +4400,7 @@ node("seller-score-value").textContent = experienceScore + " 分";
 renderTradeData();
 paintNoticeBadge();
 renderHome();
-setDataLayout("entry",false);
+setDataLayout("top",false);
 </script>
 </body>
 </html>
