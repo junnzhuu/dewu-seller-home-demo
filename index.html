@@ -146,6 +146,14 @@ dialog.drawer{margin:auto;inset:0;width:min(calc(100% - 24px),390px);border:1px 
 .catalog details p{margin:0 12px 5px;font-size:12px;line-height:1.6;color:#404c57}
 .catalog details p:last-child{padding-bottom:6px}
 .catalog p strong{color:var(--accent);margin-right:8px;font-weight:600}
+.task-kinds{margin:0 11px 7px;padding:0;list-style-position:inside;counter-reset:kind}
+.task-kinds li{display:grid;grid-template-columns:19px 115px 1fr;gap:6px;padding:6px 0;border-top:1px solid #e7eeee;line-height:1.5;font-size:12px;color:#535f6b}
+.task-kinds li::before{counter-increment:kind;content:counter(kind,decimal-leading-zero);color:var(--accent);font-variant-numeric:tabular-nums}
+.task-kinds b{color:#232932;font-weight:600}
+@media(max-width:899px){
+ .task-kinds li{grid-template-columns:19px 1fr;row-gap:1px}
+ .task-kinds span{grid-column:2}
+}
 .extra-guide summary{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:12px;color:#424c58;line-height:1.55;padding:3px 2px}
 .path-guide p{font-size:11.5px;margin-top:5px;line-height:1.55}
 .path-guide .extra-guide p{font-size:12px;margin:4px 2px 8px}
@@ -1250,13 +1258,12 @@ button:active{filter:brightness(.97)}
 #presentation[data-mode=demo] .guide-head>span{color:#20262e;font-size:13px}
 #presentation[data-mode=demo] .demo-reset{order:1;margin-left:auto}
 #presentation[data-mode=demo] .scenario{grid-template-columns:auto}
-#presentation[data-mode=demo] #edition-switch .layout-switch{grid-template-columns:auto;background:transparent;padding:0}
-#presentation[data-mode=demo] :is(.scenario,#edition-switch) button:disabled{
+#presentation[data-mode=demo] .scenario button:disabled{
  display:inline-flex;align-items:center;gap:6px;min-height:25px;font-size:12px;font-weight:550;line-height:17px;
  padding:4px 9px;border-radius:5px;border:0;box-shadow:none;opacity:1;color:#006f72;background:#e1f5f4;
  cursor:default;pointer-events:none;-webkit-text-fill-color:currentColor
 }
-#presentation[data-mode=demo] :is(.scenario,#edition-switch) button:disabled::before{
+#presentation[data-mode=demo] .scenario button:disabled::before{
  display:block;content:"";width:6px;height:6px;border:0;border-radius:50%;box-shadow:none;background:#00a7a8
 }
 @media(max-width:355px){
@@ -1587,11 +1594,11 @@ button:active{filter:brightness(.97)}
      <button type="button" data-layout-choice="top" aria-controls="trade-data process-card manager-shortcuts" aria-pressed="false">Tab 上置版</button>
     </div>
    </div>
-   <div class="version-switch" id="edition-switch" role="group" aria-label="待办与机会方案">
-    <div class="layout-label"><b>经营待办与机会</b><small class="review-only">同时切换两个模块</small></div>
+   <div class="version-switch review-only" id="edition-switch" role="group" aria-label="待办与机会方案">
+    <div class="layout-label"><b>经营待办与机会</b><small>同时切换两个模块</small></div>
     <div class="layout-switch">
      <button type="button" data-edition-choice="meeting" aria-pressed="true">妙记调整版</button>
-     <button class="review-only" type="button" data-edition-choice="classic" aria-pressed="false">原方案</button>
+     <button type="button" data-edition-choice="classic" aria-pressed="false">原方案</button>
     </div>
    </div>
    <div class="version-switch meeting-only" id="sell-position" role="group" aria-label="经营机会中的我要出售按钮位置">
@@ -1623,21 +1630,26 @@ button:active{filter:brightness(.97)}
   </div>
  </div>
  <section class="demo-guide type-guide task-guide" aria-labelledby="task-guide-title">
-  <h2 id="task-guide-title">经营待办<small>2 类 · 11 种事项</small></h2>
-  <p class="meeting-only">同一动作合成一张任务卡。首页最多展示 3 条最紧急的售前或售后任务。底部数量与「重要待办」一致，包含子页标记为重要的成交机会。</p>
+  <h2 id="task-guide-title">经营待办<small>4 类</small></h2>
+  <p class="meeting-only">首页从「重要待办」中优先展示最早到期的售前或售后任务，最多 3 条。同一动作合成一张任务卡，成交机会在「经营机会」模块单独展示。</p>
   <p class="classic-only">同一动作的多笔单据合成一张任务卡。首页从售前准备和售后结算中选出最多 2 项重要任务，优先展示最早到期的任务。右上角的数量还包括重要的成交机会。</p>
   <div class="catalog" id="task-guide-list">
    <details name="catalog">
-    <summary><b>售前准备</b><span>商品能否上架，订单能否按时发出</span><small>9 种事项</small></summary>
-    <p><strong>发货和入仓</strong>订单待发货、入仓单待发货、补传物流或发货凭证、补寄配件、重新预约上门取件。</p>
-    <p><strong>保证金</strong>缴纳出价保证金、入仓保证金，让出价继续生效或恢复入仓资格。</p>
-    <p><strong>查验处理</strong>处理瑕疵、处理查验异常，按单据选择退回、降价或申诉。</p>
-    <p><strong>消息示例</strong>铃铛里的买家催发货和订单待发货合为一项。Tips 提醒收货仓变更时，只提示受影响且还未寄出的入仓单。</p>
+    <summary><b>重要待办</b><span>从其余三类中选出需优先处理的事项</span><small id="important-guide-count"></small></summary>
+    <p id="important-guide-detail"></p>
    </details>
    <details name="catalog">
-    <summary><b>售后结算</b><span>支付待缴费用项，审核买家退款申请</span><small>2 种事项</small></summary>
-    <p><strong>缴款单</strong>有待缴金额且仍可操作时，查看单据、金额和缴款期限。</p>
-    <p><strong>审核退款申请</strong>铃铛提醒退款申请待处理时，只有轮到卖家审核的申请才展示，审核完成后移除。</p>
+    <summary><b>售前准备</b><span>缴纳保证金、发货、处理查验问题等</span><small id="pre-guide-count"></small></summary>
+    <ol class="task-kinds" id="pre-guide-list"></ol>
+   </details>
+   <details name="catalog">
+    <summary><b>售后结算</b><span>支付待缴费用、审核退款申请</span><small id="post-guide-count"></small></summary>
+    <ol class="task-kinds" id="post-guide-list"></ol>
+   </details>
+   <details name="catalog">
+    <summary><b>成交机会</b><span id="opp-guide-names"></span><small id="opp-guide-count"></small></summary>
+    <p class="meeting-only">点击首页「全部机会」进入「成交机会」，查看当前可操作的商品和报价。标为重要的机会也会出现在「重要待办」里。</p>
+    <p class="classic-only">在「成交机会」中按动作筛选商品或还价单，查看当前可操作的机会。</p>
    </details>
   </div>
  </section>
@@ -1646,13 +1658,13 @@ button:active{filter:brightness(.97)}
    <h2 id="meeting-opportunities-title">经营机会<small>4 类 · 单品与多品混排</small></h2>
    <p>单品直达操作页，多品进入对应清单。没有可操作的机会时，只保留「我要出售」。排序和聚合方式为演示示例。</p>
    <div class="catalog">
-    <details name="catalog"><summary><b>响应买家还价</b><span>买家已对具体规格发起还价</span><small>去响应</small></summary>
+    <details name="catalog"><summary><b>响应还价</b><span>买家已对具体规格发起还价</span><small>去响应</small></summary>
      <p>还价有效时可查看报价并尝试匹配。买家还需完成支付。</p></details>
     <details name="catalog"><summary><b>补货</b><span>缺货规格有到货订阅或近期成交</span><small>去补货</small></summary>
      <p>选择可补货的规格恢复销售。订阅代表有人等货，补货后可通知买家。</p></details>
-    <details name="catalog"><summary><b>指定出价限制解除</b><span>符合条件的商品可以出价了</span><small>去出价</small></summary>
-     <p>卖家和商品符合要求时，直接前往对应规格核对库存与报价。已入仓待出价归售前准备。</p></details>
-    <details name="catalog"><summary><b>在售调价</b><span>在售商品失去价格优势或无法动销</span><small>去调价</small></summary>
+    <details name="catalog"><summary><b>出价</b><span>有货且可出售的规格尚未出价</span><small>去出价</small></summary>
+     <p>例如，指定出价限制解除后，卖家可核对对应规格的库存和参考价，提交报价，参与买卖匹配。</p></details>
+    <details name="catalog"><summary><b>调价</b><span>在售商品失去价格优势或无法动销</span><small>去调价</small></summary>
      <p>查看受影响的规格，核对参考价和成本后调整报价，争取恢复动销。</p></details>
    </div>
   </div>
@@ -1725,7 +1737,7 @@ button:active{filter:brightness(.97)}
    <summary><span><b>体验路径</b>　查看原消息和对应的首页动作</span></summary>
    <ol>
     <li>在「有待办和机会」场景，从铃铛打开仓址变更公告或退款通知，点击对应的经营待办。模拟处理后，任务卡更新剩余单量，铃铛保留原消息。</li>
-    <li class="meeting-only">点「全部待办」或卡片下方「查看更多」，在待处理页查看全部重要任务。点「查看全部」进入成交机会。</li>
+    <li class="meeting-only">点「全部待办」或卡片下方「查看更多」，在待处理页查看全部重要任务。点「全部机会」进入成交机会。</li>
     <li class="meeting-only">点保证金卡可模拟逐笔或批量缴纳。返回后核对剩余单量、金额和递补任务。</li>
     <li class="classic-only">点「经营待办」对比三种布局。点右侧「重要待办」查看完整清单。混排时，点「其他待办」下的分类，只看尚未单列的事项。</li>
     <li class="classic-only">点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
@@ -1797,7 +1809,7 @@ button:active{filter:brightness(.97)}
    <section class="panel opportunities" id="opportunity-module" data-placement="top" aria-labelledby="opp-title">
     <header class="section-head">
      <h2 id="opp-title"><span class="meeting-only">经营机会</span><button type="button" id="compare-trigger" aria-label="经营机会，切换信息主次和展示方式" aria-expanded="false" aria-controls="compare-panel" title="对比经营机会的六种方案">经营机会</button></h2>
-     <button class="meeting-only" id="opp-all" type="button" aria-controls="todo-center">查看全部</button>
+     <button class="meeting-only" id="opp-all" type="button" aria-controls="todo-center">全部机会</button>
      <div class="opportunity-nav" id="opportunity-nav" aria-live="polite" aria-atomic="true" hidden></div>
     </header>
     <div class="candidate-list" id="opp-list"></div>
@@ -3451,6 +3463,7 @@ function taskMarkup(mode, view, preview=false) {
 }
 function renderTasks() {
  const view=taskView();
+ updateImportantGuide(view);
  const total=view.tasks.length;
  node("tasks").dataset.layout=taskLayout;
  node("tasks").classList.toggle("is-clear",!total);
@@ -4037,11 +4050,51 @@ function meetingOperation(type,ids) {
  return {...task,ids,unit,title,hint,action,tier,note,route};
 }
 const meetingMeta = {
- respond:["响应买家还价","🤝","买家已发起还价，响应后可尝试匹配。"],
- restock:["补货","📦","补货后，可让缺货规格恢复可售。"],
- quote:["指定出价限制已解除","🏷️","该商品的指定出价限制已解除，有货可直接出价。"],
- pricing:["在售调价","📊","当前售价高于参考价，核对成本后可调整售价。"]
+ respond:["🤝","买家已发起还价，响应后可尝试匹配。"],
+ restock:["📦","补货后，可让缺货规格恢复可售。"],
+ quote:["🏷️","该商品的指定出价限制已解除，有货可直接出价。"],
+ pricing:["📊","当前售价高于参考价，核对成本后可调整售价。"]
 };
+// Type counts describe supported actions. Only the important tab counts live cards.
+function installTaskGuide(){
+ const instructions={
+  "bid-bond":"按出价单缴纳，避免出价被取消",
+  "inbound-bond":"按入仓单缴纳，避免重新申请入仓",
+  shipment:"按订单发货，填入物流单号",
+  inbound:"核对收货仓地址，按入仓单寄出商品",
+  defect:"查看瑕疵记录，选择降价出售或转至分销",
+  proof:"物流单号校验失败时，补交发货凭证",
+  parts:"寄出缺失的配件，填写补寄单号",
+  pickup:"首次取件失败后，重新选择取件时间",
+  inspection:"核对查验结果，有异议可提交凭证申诉",
+  payment:"核对缴款单、金额和期限，支付费用",
+  "after-sale":"核对买家申请和凭证，提交审核结果"
+ };
+ for(const bucket of ["pre","post"]){
+  const list=node(bucket+"-guide-list");
+  for(const id of Object.keys(v5TaskConfig)){
+   const task=taskTypes[id];
+   if(task.bucket!==bucket)continue;
+   const row=document.createElement("li"),label=document.createElement("b"),note=document.createElement("span");
+   label.textContent=task.label;
+   note.textContent=instructions[id]||task.note;
+   row.append(label,note);
+   list.append(row);
+  }
+  node(bucket+"-guide-count").textContent=list.childElementCount+" 种事项";
+ }
+ const actions=Object.keys(meetingMeta).map(type=>opportunityTypes[type].label);
+ node("opp-guide-names").textContent=actions.join("、");
+ node("opp-guide-count").textContent=actions.length+" 类机会";
+}
+function updateImportantGuide(view){
+ const total=view.key.length;
+ const opportunities=view.key.filter(task=>task.tab==="opp").length;
+ node("important-guide-count").textContent="当前 "+total+" 条";
+ node("important-guide-detail").textContent=total
+  ?"其中有 "+(total-opportunities)+" 条经营任务和 "+opportunities+" 条成交机会。每条也会出现在原分类中，处理一次即可。"
+  :"当前暂无重要待办。";
+}
 // Resolve the benefit from the remaining examples so completed offers cannot advertise stale terms.
 function opportunityBenefit(type,ids){
  const single=ids.length===1, first=opportunityCards[ids[0]];
@@ -4069,7 +4122,7 @@ function opportunityBenefit(type,ids){
  return "售价高于参考价，调价可提升竞争力";
 }
 function meetingOpportunity(type,ids) {
- const [,icon,basis]=meetingMeta[type], first=opportunityCards[ids[0]];
+ const [icon,basis]=meetingMeta[type], first=opportunityCards[ids[0]];
  const count=ids.length, single=count===1;
  const unit=type==="respond"?"笔":"个规格";
  const titles={respond:count+" 笔买家还价待响应",restock:count+" 个规格待补货",pricing:count+" 个在售规格建议调价"};
@@ -4172,6 +4225,7 @@ function taskArt(ids){
  return `<span class="work-images count-${pictures.length}" aria-hidden="true">${cells.join("")}</span>`;
 }
 function meetingTasks(view){
+ updateImportantGuide(view);
  const section=node("tasks");
  section.dataset.layout="meeting";
  section.classList.toggle("is-clear",!view.featured.length);
@@ -4573,6 +4627,7 @@ node("mode-switch").addEventListener("click",event=>{
 
 node("seller-score-value").textContent = experienceScore + " 分";
 renderTradeData();
+installTaskGuide();
 setPreviewMode("demo");
 </script>
 </body>
