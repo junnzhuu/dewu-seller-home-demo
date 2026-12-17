@@ -1196,20 +1196,20 @@ button:active{filter:brightness(.97)}
 /* The seller view has no prototype-only controls inside its new module titles. */
 #presentation [hidden]{display:none!important}
 [data-edition="meeting"] .classic-only,[data-edition="classic"] .meeting-only{display:none!important}
-#edition-switch{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;padding:8px 10px 8px 12px;border:1px solid #dbe3e8;border-radius:9px}
-#edition-switch .layout-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
-#edition-switch .layout-switch button::before{display:none}
-#edition-switch .layout-switch button[aria-pressed=true]{background:#007f82;color:#fff;border-color:#007f82;box-shadow:0 1px 3px #006d721a}
-#edition-switch .layout-switch button{min-height:32px;white-space:nowrap}
+:is(#edition-switch,#sell-switch){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;padding:8px 10px 8px 12px;border:1px solid #dbe3e8;border-radius:9px}
+:is(#edition-switch,#sell-switch) .layout-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#edition-switch,#sell-switch) .layout-switch button::before{display:none}
+:is(#edition-switch,#sell-switch) .layout-switch button[aria-pressed=true]{background:#007f82;color:#fff;border-color:#007f82;box-shadow:0 1px 3px #006d721a}
+:is(#edition-switch,#sell-switch) .layout-switch button{min-height:32px;white-space:nowrap}
 #presentation[data-edition="meeting"] .compare-launch .launch-current{display:none}
 #presentation[data-edition="meeting"] .compare-launch{grid-template-rows:auto;min-height:39px}
 #presentation[data-edition="meeting"] .compare-launch svg,#presentation[data-edition="meeting"] .compare-launch:after{grid-row:1}
 @media(max-width:960px){
- #edition-switch{padding-inline:8px}
- #edition-switch .layout-switch button{padding-inline:6px;min-width:65px}
- #edition-switch .layout-label small{display:none}
+ :is(#edition-switch,#sell-switch){padding-inline:8px}
+ :is(#edition-switch,#sell-switch) .layout-switch button{padding-inline:6px;min-width:65px}
+ :is(#edition-switch,#sell-switch) .layout-label small{display:none}
 }
-@media(max-width:720px){#edition-switch .layout-switch button{min-height:38px}}
+@media(max-width:720px){:is(#edition-switch,#sell-switch) .layout-switch button{min-height:38px}}
 #tasks[data-layout=meeting],#opportunity-module[data-layout=meeting],#opportunity-module[data-layout=meeting] .section-head{box-shadow:none;cursor:default}
 #tasks[data-layout=meeting]{padding-top:7px;padding-bottom:4px}
 #tasks[data-layout=meeting].is-clear{padding-bottom:7px}
@@ -1233,6 +1233,21 @@ button:active{filter:brightness(.97)}
 .work-cta{display:inline-grid;place-items:center;flex:none;min-width:56px;min-height:25px;padding:3px 7px;background:#fff;font-size:12px;line-height:16px;font-weight:500;color:#009da0;border:1px solid var(--outline);border-radius:2px;white-space:nowrap}
 #opportunity-module[data-layout=meeting]{padding-block:10px}
 #opportunity-module[data-layout=meeting] .sell-action{margin:0;min-height:34px;font-size:13px}
+#sell-main svg{display:none;pointer-events:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+[data-layout=meeting] #sell-main[data-style=brand]{
+ position:relative;min-height:44px;padding:0 42px;gap:5px;border:0;border-radius:5px;
+ font-size:16px;line-height:22px;letter-spacing:.025em;font-weight:700;color:#10191d;
+ background:linear-gradient(115deg,transparent 74%,#ffffff24 74% 79%,transparent 79% 81%,#ffffff13 81% 83%,transparent 83%),
+            linear-gradient(104deg,#00d1ca,#43ecdc 50%,#05c7ce);
+ box-shadow:inset 0 0 0 1px #00888d13;
+}
+[data-layout=meeting] #sell-main[data-style=brand] svg{display:block;width:19px;height:19px;stroke-width:2.3}
+[data-layout=meeting] #sell-main[data-style=brand] .sell-arrow{position:absolute;right:16px;width:20px;height:20px;stroke-width:2}
+[data-layout=meeting] #sell-main[data-style=brand]:focus-visible{outline:2px solid #123539;outline-offset:2px}
+@media(hover:hover){
+ [data-layout=meeting] #sell-main[data-style=brand]:hover{filter:brightness(1.035)}
+}
+[data-layout=meeting] #sell-main[data-style=brand]:active{filter:brightness(.91)}
 #opportunity-module[data-layout=meeting] .section-head{margin:8px 0 0}
 #opportunity-module .chance-row{min-height:51px;gap:9px}
 #opportunity-module .chance-row:last-child{padding-bottom:2px}
@@ -1478,6 +1493,13 @@ button:active{filter:brightness(.97)}
      <button type="button" data-edition-choice="classic" aria-pressed="false">原方案</button>
     </div>
    </div>
+   <div class="meeting-only" id="sell-switch" role="group" aria-label="我要出售按钮样式">
+    <div class="layout-label"><b>我要出售</b><small>对比按钮样式</small></div>
+    <div class="layout-switch">
+     <button type="button" data-sell-style="brand" aria-controls="sell-main" aria-pressed="true">品牌渐变</button>
+     <button type="button" data-sell-style="original" aria-controls="sell-main" aria-pressed="false">原样式</button>
+    </div>
+   </div>
    <button type="button" class="compare-launch" aria-controls="compare-panel" aria-expanded="false" id="task-launch">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="8" height="16" rx="2"/><rect x="13.5" y="4" width="8" height="16" rx="2"/><path d="M5 9h3m-3 3h3m8-3h3m-3 3h3m-3 3h3"/></svg>
     <b id="task-compare-label">经营待办 · 三种方案</b><span class="launch-current" id="current-task-mode"></span>
@@ -1671,7 +1693,7 @@ button:active{filter:brightness(.97)}
     </header>
     <div class="candidate-list" id="opp-list"></div>
     <div class="opp-empty" id="opp-empty" hidden>暂无经营机会</div>
-    <button type="button" class="sell-action" id="sell-main" data-route="sell" aria-haspopup="dialog">我要出售</button>
+    <button type="button" class="sell-action" id="sell-main" data-route="sell" data-style="brand" aria-haspopup="dialog"><svg class="sell-add" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>我要出售<svg class="sell-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
    </section>
    <button class="banner" data-route="banner"><span class="banner-copy"><b>【官方溯源】功能已上线</b><small>查看费率优惠和适用商品</small></span><span class="banner-art"><img data-asset="banner" alt=""></span></button>
   <section class="panel" aria-labelledby="tools-title"><header class="section-head"><h2 id="tools-title">常用工具</h2></header><div class="tools" id="tools"></div></section>
@@ -3954,6 +3976,17 @@ function selectEdition(next,fromLaunch=false){
 node("edition-switch").addEventListener("click",event=>{
  const pick=event.target.closest("[data-edition-choice]");
  if(pick)selectEdition(pick.dataset.editionChoice);
+});
+
+node("sell-switch").addEventListener("click",event=>{
+ const pick=event.target.closest("[data-sell-style]");
+ if(!pick)return;
+ node("sell-main").dataset.style=pick.dataset.sellStyle;
+ for(const button of event.currentTarget.querySelectorAll("[data-sell-style]"))
+  button.setAttribute("aria-pressed",String(button===pick));
+ if(compactScreen.matches)showOptions(false,true);
+ node("sell-main").scrollIntoView({block:"nearest"});
+ node("variant-status").textContent="我要出售按钮已切换为"+pick.textContent;
 });
 
 // V5 uses task cards across the four tabs. Counts and deadlines follow the same live items as Home.
