@@ -1234,20 +1234,20 @@ button:active{filter:brightness(.97)}
 /* The seller view has no prototype-only controls inside its new module titles. */
 #presentation [hidden]{display:none!important}
 [data-edition="meeting"] .classic-only,[data-edition="classic"] .meeting-only{display:none!important}
-:is(#edition-switch,#sell-switch){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;padding:8px 10px 8px 12px;border:1px solid #dbe3e8;border-radius:9px}
-:is(#edition-switch,#sell-switch) .layout-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
-:is(#edition-switch,#sell-switch) .layout-switch button::before{display:none}
-:is(#edition-switch,#sell-switch) .layout-switch button[aria-pressed=true]{background:#007f82;color:#fff;border-color:#007f82;box-shadow:0 1px 3px #006d721a}
-:is(#edition-switch,#sell-switch) .layout-switch button{min-height:32px;white-space:nowrap}
+.version-switch{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;padding:8px 10px 8px 12px;border:1px solid #dbe3e8;border-radius:9px}
+.version-switch .layout-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+.version-switch .layout-switch button::before{display:none}
+.version-switch .layout-switch button[aria-pressed=true]{background:#007f82;color:#fff;border-color:#007f82;box-shadow:0 1px 3px #006d721a}
+.version-switch .layout-switch button{min-height:32px;white-space:nowrap}
 #presentation[data-edition="meeting"] .compare-launch .launch-current{display:none}
 #presentation[data-edition="meeting"] .compare-launch{grid-template-rows:auto;min-height:39px}
 #presentation[data-edition="meeting"] .compare-launch svg,#presentation[data-edition="meeting"] .compare-launch:after{grid-row:1}
 @media(max-width:960px){
- :is(#edition-switch,#sell-switch){padding-inline:8px}
- :is(#edition-switch,#sell-switch) .layout-switch button{padding-inline:6px;min-width:65px}
- :is(#edition-switch,#sell-switch) .layout-label small{display:none}
+ .version-switch{padding-inline:8px}
+ .version-switch .layout-switch button{padding-inline:6px;min-width:65px}
+ .version-switch .layout-label small{display:none}
 }
-@media(max-width:720px){:is(#edition-switch,#sell-switch) .layout-switch button{min-height:38px}}
+@media(max-width:720px){.version-switch .layout-switch button{min-height:38px}}
 #tasks[data-layout=meeting],#opportunity-module[data-layout=meeting],#opportunity-module[data-layout=meeting] .section-head{box-shadow:none;cursor:default}
 #tasks[data-layout=meeting]{padding-top:7px;padding-bottom:4px}
 #tasks[data-layout=meeting].is-clear{padding-bottom:7px}
@@ -1309,6 +1309,8 @@ button:active{filter:brightness(.97)}
 }
 [data-layout=meeting] #sell-main[data-style=brand]:active{filter:brightness(.91)}
 #opportunity-module[data-layout=meeting] .section-head{margin:8px 0 0}
+#opportunity-module[data-layout=meeting][data-placement=bottom] .section-head{margin:0}
+#opportunity-module[data-layout=meeting][data-placement=bottom] .section-head:not([hidden])~.sell-action{margin-top:8px}
 #opportunity-module .chance-row{min-height:51px;gap:9px}
 #opportunity-module .chance-row:last-child{padding-bottom:2px}
 .chance-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:38px;height:38px;gap:2px;flex:none;padding:2px;background:#f6f7f9;border-radius:4px;overflow:hidden}
@@ -1549,14 +1551,21 @@ button:active{filter:brightness(.97)}
      <button type="button" data-layout-choice="top" aria-controls="trade-data process-card manager-shortcuts" aria-pressed="true">Tab 上置版</button>
     </div>
    </div>
-   <div id="edition-switch" role="group" aria-label="待办与机会方案">
+   <div class="version-switch" id="edition-switch" role="group" aria-label="待办与机会方案">
     <div class="layout-label"><b>经营待办与机会</b><small>同时切换两个模块</small></div>
     <div class="layout-switch">
      <button type="button" data-edition-choice="meeting" aria-pressed="true">妙记调整版</button>
      <button type="button" data-edition-choice="classic" aria-pressed="false">原方案</button>
     </div>
    </div>
-   <div class="meeting-only" id="sell-switch" role="group" aria-label="我要出售按钮样式">
+   <div class="version-switch meeting-only" id="sell-position" role="group" aria-label="经营机会中的我要出售按钮位置">
+    <div class="layout-label"><b>经营机会</b><small>「我要出售」位置</small></div>
+    <div class="layout-switch">
+     <button type="button" data-sell-position="top" aria-controls="opportunity-module" aria-pressed="false">顶部按钮版</button>
+     <button type="button" data-sell-position="bottom" aria-controls="opportunity-module" aria-pressed="true">底部按钮版</button>
+    </div>
+   </div>
+   <div class="version-switch meeting-only" id="sell-switch" role="group" aria-label="我要出售按钮样式">
     <div class="layout-label"><b>我要出售</b><small>对比按钮样式</small></div>
     <div class="layout-switch">
      <button type="button" data-sell-style="brand" aria-controls="sell-main" aria-pressed="true">品牌渐变</button>
@@ -1599,7 +1608,7 @@ button:active{filter:brightness(.97)}
  <section class="demo-guide type-guide opportunity-guide" aria-label="经营机会说明">
   <div class="meeting-only">
    <h2 id="meeting-opportunities-title">经营机会<small>4 类 · 单品与多品混排</small></h2>
-   <p>「我要出售」始终在推荐上方。单品直达操作页，多品进入对应清单。只展示仍可操作的机会，排序和聚合方式为演示示例。</p>
+   <p>单品直达操作页，多品进入对应清单。没有可操作的机会时，只保留「我要出售」。排序和聚合方式为演示示例。</p>
    <div class="catalog">
     <details name="catalog"><summary><b>响应买家还价</b><span>买家已对具体规格发起还价</span><small>去响应</small></summary>
      <p>还价有效时可查看报价并尝试匹配。买家还需完成支付。</p></details>
@@ -1749,9 +1758,9 @@ button:active{filter:brightness(.97)}
     </header>
     <div class="task-list" id="task-list"></div>
    </section>
-   <section class="panel opportunities" id="opportunity-module" aria-labelledby="opp-title">
+   <section class="panel opportunities" id="opportunity-module" data-placement="bottom" aria-labelledby="opp-title">
     <header class="section-head">
-     <h2 id="opp-title"><span class="meeting-only">更多经营机会</span><button type="button" id="compare-trigger" aria-label="经营机会，切换信息主次和展示方式" aria-expanded="false" aria-controls="compare-panel" title="对比经营机会的六种方案">经营机会</button></h2>
+     <h2 id="opp-title"><span class="meeting-only">经营机会</span><button type="button" id="compare-trigger" aria-label="经营机会，切换信息主次和展示方式" aria-expanded="false" aria-controls="compare-panel" title="对比经营机会的六种方案">经营机会</button></h2>
      <button class="meeting-only" id="opp-all" type="button" aria-controls="todo-center">查看全部</button>
      <div class="opportunity-nav" id="opportunity-nav" aria-live="polite" aria-atomic="true" hidden></div>
     </header>
@@ -4151,7 +4160,6 @@ function meetingOffers(view){
  section.dataset.layout="meeting";
  section.removeAttribute("data-emphasis-view");
  section.querySelector(".section-head").hidden=!view.opp.length;
- section.setAttribute("aria-label",view.opp.length?"更多经营机会":"我要出售");
  section.setAttribute("aria-labelledby",view.opp.length?"opp-title":"sell-main");
  node("opportunity-nav").hidden=true;
  node("opp-empty").hidden=true;
@@ -4164,17 +4172,22 @@ function meetingOffers(view){
   </button>`).join("");
 }
 
+function positionSellButton(){
+ const section=node("opportunity-module"),sell=node("sell-main");
+ const onTop=meeting&&section.dataset.placement==="top";
+ if(onTop)section.prepend(sell);
+ else section.append(sell);
+ node("opp-title").querySelector(".meeting-only").textContent=onTop?"更多经营机会":"经营机会";
+}
 function installEdition(){
  for(const [id,times] of Object.entries(timesByEdition))Object.assign(sampleOrders[id],times[meeting?0:1]);
  const shell=node("presentation");
  shell.dataset.edition=meeting?"meeting":"classic";
  for(const el of shell.querySelectorAll("[data-edition-choice]"))
   el.setAttribute("aria-pressed",String(el.dataset.editionChoice===shell.dataset.edition));
- const offers=node("opportunity-module"),sell=offers.querySelector(".sell-action");
- if(meeting)offers.prepend(sell);
- else offers.append(sell);
+ const offers=node("opportunity-module");
+ positionSellButton();
  offers.querySelector(".section-head").hidden=false;
- offers.removeAttribute("aria-label");
  offers.setAttribute("aria-labelledby","opp-title");
  node("task-trigger").hidden=node("compare-trigger").hidden=meeting;
  node("todo-page-title").textContent=meeting?"待处理":"经营待办";
@@ -4209,6 +4222,18 @@ node("edition-switch").addEventListener("click",event=>{
  if(pick)selectEdition(pick.dataset.editionChoice);
 });
 
+node("sell-position").addEventListener("click",event=>{
+ const pick=event.target.closest("[data-sell-position]");
+ if(!pick)return;
+ const section=node("opportunity-module");
+ section.dataset.placement=pick.dataset.sellPosition;
+ positionSellButton();
+ for(const button of event.currentTarget.querySelectorAll("[data-sell-position]"))
+  button.setAttribute("aria-pressed",String(button===pick));
+ if(compactScreen.matches)showOptions(false,true);
+ section.scrollIntoView({block:"nearest"});
+ node("variant-status").textContent="经营机会已切换为"+pick.textContent;
+});
 node("sell-switch").addEventListener("click",event=>{
  const pick=event.target.closest("[data-sell-style]");
  if(!pick)return;
