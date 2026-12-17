@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="use-iframe" content="true">
 <meta name="html-box-height-mode" content="auto">
-<meta name="description" content="得物个卖中心首页交互原型。可切换经营数据分区版与融合版。点商品管理、订单管理或仓发管理切换数据。点右侧按钮进入全部列表，点数字查看对应状态。">
-<title>得物个卖首页 · 经营数据双方案</title>
+<meta name="description" content="得物个卖中心首页交互原型。支持分区版、融合版和独立版。独立版下排左右滑动查看商品、订单和仓发状态，三个管理入口直接打开对应页面。">
+<title>得物个卖首页 · 经营数据三方案</title>
 <style>
 :root{color-scheme:light;--ink:#102725;--muted:#627572;--deep:#06645d;--line:#e4ecea;--mint:#e6f7f3;--paper:#f4f7f7;--white:#fff;--hot:#006d63;--money:#27705d}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}button:disabled{cursor:default}[hidden]{display:none!important}h1,h2,h3,p{margin:0}.shell{max-width:1000px;margin:auto;background:#eef4f2;border:1px solid #e0e9e6;border-radius:25px;padding:26px;display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,430px);gap:25px;align-items:start}
@@ -811,7 +811,7 @@ body{background:#f3f5f7}
 }
 .layout-label{display:grid;gap:3px;font-size:13px;line-height:1.4;color:#20262e}
 .layout-label small{font-size:11.5px;color:#626d79}
-.layout-switch{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;flex:none;background:#edf1f4;border-radius:7px;padding:3px}
+.layout-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;flex:none;background:#edf1f4;border-radius:7px;padding:3px}
 .layout-switch button{
  display:flex;align-items:center;justify-content:center;gap:6px;min-width:85px;
  font-size:12.5px;font-weight:550;line-height:18px;color:#53616c;
@@ -821,6 +821,8 @@ body{background:#f3f5f7}
  background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}
 .layout-switch [data-layout-choice="separate"]::before{height:6px;transform:translateY(-4px);background:none;
  box-shadow:0 8px 0 -1.35px var(--switch-fill,#edf1f4),0 8px currentColor}
+.layout-switch [data-layout-choice="independent"]::before{height:9px;transform:translateY(-2.5px);
+ background:none;box-shadow:-5px 8px 0 -3px currentColor,0 8px 0 -3px currentColor,5px 8px 0 -3px currentColor}
 .layout-switch button[aria-pressed=true]{
  --switch-fill:#fff;color:#00777a;font-weight:650;background:#fff;border-color:#9bdada;
  box-shadow:0 1px 3px #3d55671a
@@ -829,6 +831,15 @@ body{background:#f3f5f7}
 @media(min-width:721px) and (max-width:980px),(min-width:1120px) and (max-width:1279px){
  .layout-label small{display:none}
  .layout-switch button{min-width:76px;padding-inline:6px}
+}
+@media(min-width:721px){
+ .compare-choices{container-type:inline-size}
+ @container(max-width:480px){
+  #data-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}
+  .layout-label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .layout-label small{display:block;font-size:11px}
+  .layout-switch button{min-width:0;padding-inline:3px;gap:4px}
+ }
 }
 @media(min-width:721px) and (max-width:900px){
  .compare-choices .compare-launch{grid-template-columns:minmax(0,1fr) auto;padding-inline:8px;column-gap:3px}
@@ -912,11 +923,11 @@ body{background:#f3f5f7}
  .process-enter>span{min-width:78px;gap:4px;padding-inline:4px}
 }
 /* Keep today's results visually separate from the management tabs inside one card. */
-.phone-scroll[data-data-layout="unified"]>.inner{
+.phone-scroll:is([data-data-layout="unified"],[data-data-layout="independent"])>.inner{
  padding-top:8px;
  background:linear-gradient(var(--header-seam),#edf3f6 115px,var(--surface) 170px)
 }
-#process-card[data-layout="unified"]{
+#process-card:is([data-layout="unified"],[data-layout="independent"]){
  --radius:7px;--entry-width:94px;
  position:relative;isolation:isolate;padding:6px 6px 2px;background:white;border-radius:10px;
  box-shadow:0 1px 2px #24334a0a,0 3px 8px #2337510c
@@ -946,6 +957,52 @@ body{background:#f3f5f7}
 [data-layout="unified"] .process-metrics .data-point{min-height:48px}
 [data-layout="unified"] .process-metrics .data-point+.data-point::before{display:none}
 [data-layout="unified"] .process-enter{padding:0 5px 3px 0}
+/* The dashboard pages describe their own data. The three links below are always destinations. */
+#process-card[data-layout="independent"]{padding-bottom:3px}
+[data-layout="independent"] .process-plate{filter:none}
+[data-layout="independent"] .process-window{
+ display:grid;grid-template-columns:52px 25px minmax(0,1fr) 25px;align-items:center;
+ margin-top:2px;touch-action:pan-y pinch-zoom
+}
+.process-page{grid-column:1;grid-row:1;display:grid;justify-items:center;gap:6px;color:var(--ink);pointer-events:none}
+.process-page b{font-size:12px;line-height:17px;font-weight:600}
+.process-progress{display:flex;align-items:center;gap:3px;height:4px}
+.process-progress i{display:block;width:4px;height:4px;background:#d9dce3;border-radius:3px}
+.process-progress i.current{width:11px;background:var(--brand)}
+.process-step{
+ display:grid;place-items:center;grid-row:1;align-self:stretch;min-width:0;
+ color:#818793;background:none;border:0;padding:0;position:relative;z-index:1
+}
+.process-step::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.process-step[data-step="-1"]{grid-column:2}
+.process-step[data-step="-1"]::before{transform:rotate(-135deg)}
+.process-step[data-step="1"]{grid-column:4}
+.process-step[aria-disabled="true"]{color:#dce0e5;cursor:default}
+.process-track{min-width:0;overflow:hidden}
+[data-layout="independent"] .process-track{grid-column:3;grid-row:1}
+[data-layout="independent"] .process-metrics{padding:0}
+[data-layout="independent"] .process-metrics .data-point{min-height:50px}
+[data-layout="independent"] .process-metrics .data-point+.data-point::before{top:12px;bottom:12px}
+.inner .manager-shortcuts{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:7px;
+ background:#fff;padding:0 2px
+}
+.manager-shortcuts button{
+ display:flex;align-items:center;justify-content:center;position:relative;gap:6px;
+ min-height:44px;white-space:nowrap;font-size:12px;font-weight:600;
+ padding:0;border:0;background:none;color:var(--ink)
+}
+.manager-shortcuts button+button::before{content:"";position:absolute;left:0;width:1px;height:16px;background:#eceef2}
+.manager-shortcuts svg{height:16px;width:16px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.manager-shortcuts button::after{content:"";height:6px;width:6px;border:solid #a3a7b4;border-width:1.3px 1.3px 0 0;transform:rotate(45deg)}
+.manager-shortcuts button:active{background:#f2f8f9}
+@media(hover:hover){
+ .process-step[aria-disabled="false"]:hover,.manager-shortcuts button:hover{color:#007e82}
+}
+@container(max-width:355px){
+ [data-layout="independent"] .process-window{grid-template-columns:42px 21px minmax(0,1fr) 21px}
+ .manager-shortcuts button{gap:4px}
+}
 @container(max-width:355px){
  #process-card[data-layout="unified"]{--entry-width:84px}
  .process-plate .trade-metrics{grid-template-columns:1.1fr 1fr 1fr .9fr}
@@ -1102,12 +1159,12 @@ body{background:#f3f5f7}
  .phone-scroll>.account{height:var(--seller-height);padding-top:6px}
  .mobile-tools{display:flex;align-items:center;justify-content:space-between;gap:3px;background:#24343e;color:#ced9dd;padding:0 9px 0 14px;font-size:11px;line-height:1.4;flex:none}
  .mobile-tools button,.mobile-dismiss{display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;background:none;min-height:44px;padding:0 8px;border:0;font-size:12px;font-weight:550}
- .mobile-tools #data-layout{flex:1;padding:0;border:none;border-radius:0;background:none;justify-content:flex-start;gap:12px}
+ .mobile-tools #data-layout{flex:1;min-width:0;padding:0;border:none;border-radius:0;background:none;justify-content:flex-start;gap:8px}
  .mobile-tools .layout-label{gap:0;color:#e2e8eb;font-size:12px;white-space:nowrap}
  .mobile-tools .layout-label small{display:none}
  .mobile-tools .layout-label::after{content:"模拟数据";font-size:9px;line-height:1.1;font-weight:400;color:#b9cbd2}
- .mobile-tools .layout-switch{background:none;padding:0;gap:0}
- .mobile-tools .layout-switch button{min-height:44px;min-width:72px;padding:0 9px;color:#e1e9eb;border:0;background:none;box-shadow:none;position:relative;isolation:isolate}
+ .mobile-tools .layout-switch{background:none;padding:0;gap:0;flex:1;max-width:245px}
+ .mobile-tools .layout-switch button{min-height:44px;min-width:0;padding:0 3px;color:#e1e9eb;border:0;background:none;box-shadow:none;position:relative;isolation:isolate}
  .mobile-tools .layout-switch button::before{display:none}
  .mobile-tools .layout-switch button[aria-pressed=true]{color:#9af3ed;font-weight:650}
  .mobile-tools .layout-switch button[aria-pressed=true]::after{content:"";position:absolute;inset:5px 2px;border-radius:5px;background:#2f5057;z-index:-1}
@@ -1127,7 +1184,7 @@ body{background:#f3f5f7}
  .mobile-tools{padding-inline:10px 4px}
  .mobile-tools button{padding-inline:6px}
  .mobile-tools #data-layout{gap:6px}
- .mobile-tools .layout-switch button{min-width:62px;padding-inline:5px}
+ .mobile-tools .layout-switch button{padding-inline:2px}
  .mobile-tools svg{display:none}
 }
 button{-webkit-tap-highlight-color:transparent}
@@ -1152,10 +1209,11 @@ button:active{filter:brightness(.97)}
   </div>
   <div class="compare-choices" aria-label="切换首页方案">
    <div id="data-layout" role="group" aria-labelledby="data-layout-title">
-    <div class="layout-label"><b id="data-layout-title">经营数据</b><small>上排显示今日累计，下排随管理标签切换。</small></div>
+    <div class="layout-label"><b id="data-layout-title">经营数据</b><small id="layout-hint">左右滑动下排数据，点管理入口直达列表。</small></div>
     <div class="layout-switch">
      <button type="button" data-layout-choice="separate" aria-controls="trade-data process-card" aria-pressed="false">分区版</button>
-     <button type="button" data-layout-choice="unified" aria-controls="trade-data process-card" aria-pressed="true">融合版</button>
+     <button type="button" data-layout-choice="unified" aria-controls="trade-data process-card" aria-pressed="false">融合版</button>
+     <button type="button" data-layout-choice="independent" aria-controls="trade-data process-card manager-shortcuts" aria-pressed="true">独立版</button>
     </div>
    </div>
    <button type="button" class="compare-launch" aria-controls="compare-panel" aria-expanded="false" id="task-launch">
@@ -1263,7 +1321,7 @@ button:active{filter:brightness(.97)}
     <li>点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
     <li>点聚合入口查看这一类的商品，点单品直接操作。单品直达每批最多展示 4 个机会，点「下一批」或左右滑动翻页。混排中已单列的机会不重复计入「其他机会」。</li>
     <li>点「去调价」查看费率活动的适用条件。点「关联公告」可以回看活动通知。已读不会移除仍可操作的机会。</li>
-    <li>在「经营数据」切换分区版和融合版。上排为今日实时累计，下排为各状态当前数量，默认展示商品。点管理标签切换下排数据，点右侧按钮进入全部列表，点数字或状态查看对应清单。点结算账单看明细，点体验综合分看考核周期。</li>
+    <li>上排为今日实时累计，下排默认展示商品状态。独立版可左右滑动下排或点箭头切换数据，三个管理入口直达各自的列表。分区版和融合版点管理标签切换数据，点右侧按钮进入列表。三版均可点数字或状态查看明细。</li>
    </ol>
   </details>
   <p>待办沿用聚合页的分类和数量，含 13 项原示例和 31 项补充示例。消息场景参考 2026.09.10–12.08 的公告与铃铛盘点，具体接入范围待确认。</p>
@@ -1304,7 +1362,10 @@ button:active{filter:brightness(.97)}
     <section class="panel process-card" id="process-card" aria-label="经营过程实时数据">
      <div class="process-plate">
       <div id="process-data" class="process-window" role="tabpanel" aria-labelledby="pv-goods">
-       <div class="process-metrics" id="process-metrics"></div>
+       <div class="process-page" hidden><b id="process-name"></b><span class="process-progress" aria-hidden="true"></span></div>
+       <button type="button" class="process-step" data-step="-1" aria-controls="process-metrics" hidden></button>
+       <div class="process-track"><div class="process-metrics" id="process-metrics"></div></div>
+       <button type="button" class="process-step" data-step="1" aria-controls="process-metrics" hidden></button>
       </div>
       <span class="process-neck" aria-hidden="true"><span class="process-fill"></span></span>
      </div>
@@ -1313,6 +1374,11 @@ button:active{filter:brightness(.97)}
       <button type="button" class="process-enter" aria-controls="manager"><span></span></button>
      </div>
     </section>
+    <nav class="panel manager-shortcuts" id="manager-shortcuts" aria-label="管理入口" hidden>
+     <button type="button" data-manager="goods" aria-controls="manager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>商品管理</button>
+     <button type="button" data-manager="orders" aria-controls="manager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M9 10h6m-6 5h5"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>订单管理</button>
+     <button type="button" data-manager="warehouse" aria-controls="manager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-6 10 6v13H2zM6 21V10h12v11M6 14h12M6 17.5h12"/></svg>仓发管理</button>
+    </nav>
     <section class="panel task-panel" id="tasks" aria-labelledby="task-title">
     <header class="section-head">
      <h2 id="task-title"><button type="button" id="task-trigger" aria-label="经营待办，查看三种方案" aria-expanded="false" aria-controls="compare-panel" title="查看三种经营待办方案">经营待办</button></h2>
@@ -2093,10 +2159,19 @@ const processCard=node("process-card"), manager=node("manager"), managerFeed=nod
 let currentView=viewKeys[0], managementView=null, managementFilter="全部", managerOrigin=null;
 function viewCount(rows,status){return rows.filter(row=>row.status===status).length}
 function sellingCount(){return viewCount(processRecords("goods"),"出售中")}
-// Keep the same buttons and counts in both layouts. The tabs only control the second row.
+// The three layouts share data, but only the first two use management tabs.
 const tradeRow=node("trade-data"),plate=processCard.querySelector(".process-plate");
 const viewTabs=processCard.querySelector(".process-links");
 const enterList=processCard.querySelector(".process-enter");
+const shortcuts=node("manager-shortcuts"),processWindow=node("process-data");
+const pageLabel=processWindow.querySelector(".process-page"),steps=processWindow.querySelectorAll(".process-step");
+const independentLayout=()=>processCard.dataset.layout==="independent";
+const progress=pageLabel.querySelector(".process-progress");
+progress.innerHTML=viewKeys.map(()=>"<i></i>").join("");
+shortcuts.addEventListener("click",event=>{
+ const button=event.target.closest("button[data-manager]");
+ if(button)showManager(button);
+});
 viewTabs.innerHTML=viewKeys.map(key=>
  `<button type="button" class="process-link" role="tab" id="pv-${key}" data-view-tab="${key}" aria-controls="process-data">${processViews[key].name}管理</button>`
 ).join("");
@@ -2114,15 +2189,25 @@ function renderProcess(){
   button.setAttribute("aria-selected",String(active));
   button.tabIndex=active?0:-1;
  }
- node("process-data").setAttribute("aria-labelledby","pv-"+currentView);
+ const index=viewKeys.indexOf(currentView);
+ if(independentLayout()){
+  node("process-name").textContent=name;
+  processWindow.setAttribute("aria-label",`${name}数据，第 ${index+1} 组，共 ${viewKeys.length} 组，左右滑动切换`);
+  [...progress.children].forEach((mark,i)=>mark.classList.toggle("current",i===index));
+  for(const button of steps){
+   const step=Number(button.dataset.step), neighbour=viewKeys[index+step];
+   button.setAttribute("aria-disabled",String(!neighbour));
+   button.setAttribute("aria-label",neighbour?"查看"+processViews[neighbour].name+"数据":step<0?"已是第一组":"已是最后一组");
+  }
+ }else processWindow.setAttribute("aria-labelledby","pv-"+currentView);
  processCard.dataset.current=currentView;
- processCard.style.setProperty("--cursor",viewKeys.indexOf(currentView));
+ processCard.style.setProperty("--cursor",index);
  enterList.dataset.manager=currentView;
  enterList.firstElementChild.textContent=allLabel;
  if(!manager.hidden)renderManager(false);
 }
 function setDataLayout(mode,showHome=true){
- const unified=mode==="unified";
+ const independent=mode==="independent",combined=mode!=="separate";
  if(showHome){
   if(!comparePanel.hidden)setComparison(false);
   leaveManager(false);
@@ -2130,16 +2215,25 @@ function setDataLayout(mode,showHome=true){
   setBuyerView(false,false);
   if(!overlay.hidden)closeDrawer(false);
  }
- if(unified)plate.prepend(tradeRow);
+ if(combined)plate.prepend(tradeRow);
  else processCard.parentElement.before(tradeRow);
  processCard.dataset.layout=screenScroll.dataset.dataLayout=mode;
- processCard.setAttribute("aria-label",unified?"经营数据":"经营过程实时数据");
+ processCard.setAttribute("aria-label",combined?"经营数据":"经营过程实时数据");
+ processCard.querySelector(".process-actions").hidden=independent;
+ plate.querySelector(".process-neck").hidden=independent;
+ shortcuts.hidden=pageLabel.hidden=!independent;
+ for(const step of steps)step.hidden=!independent;
+ processWindow.setAttribute("role",independent?"group":"tabpanel");
+ processWindow.removeAttribute(independent?"aria-labelledby":"aria-label");
+ node("layout-hint").textContent=independent?"左右滑动下排数据，点管理入口直达列表。":"上排显示今日累计，下排随管理标签切换。";
+ resetDrag();
+ renderProcess();
  for(const button of layoutControl.querySelectorAll("[data-layout-choice]")){
   button.setAttribute("aria-pressed",String(button.dataset.layoutChoice===mode));
  }
  if(showHome){
   screenScroll.scrollTop=0;
-  node("variant-status").textContent="经营数据已切换到"+(unified?"融合版":"分区版")+"，当前为"+processViews[currentView].name+"管理";
+  node("variant-status").textContent="经营数据已切换到"+layoutControl.querySelector('[aria-pressed="true"]').textContent+"，当前为"+processViews[currentView].name+"数据";
  }
 }
 const reduceProcessMotion=matchMedia("(prefers-reduced-motion: reduce)");
@@ -2149,12 +2243,13 @@ function selectView(next,{focus=false,dragX=0}={}){
  currentView=next;
  renderProcess();
  const metrics=node("process-metrics");
+ metrics.style.transform="";
  if(focus)processCard.querySelector(".process-link.active").focus({preventScroll:true});
- node("variant-status").textContent=processViews[next].name+"管理，"+[...metrics.children].map(el=>el.lastElementChild.textContent+" "+el.firstElementChild.textContent).join("，");
+ node("variant-status").textContent=processViews[next].name+"数据，"+[...metrics.children].map(el=>el.lastElementChild.textContent+" "+el.firstElementChild.textContent).join("，");
  if(!step||reduceProcessMotion.matches)return;
  const opts={duration:210,easing:"cubic-bezier(.2,.72,.2,1)"};
  const cursor=viewKeys.indexOf(next);
- processCard.querySelector(".process-fill").animate([
+ if(!independentLayout())processCard.querySelector(".process-fill").animate([
   {transform:`translateX(${(cursor-step)*100}%)`},
   {transform:`translateX(${cursor*100}%)`}
  ],opts);
@@ -2167,6 +2262,18 @@ function shiftView(delta,dragX=0){
  return !!next;
 }
 processCard.addEventListener("keydown",e=>{
+ if(independentLayout()&&e.target.closest(".process-window")){
+  const delta={ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(delta){
+   e.preventDefault();
+   const index=[...node("process-metrics").children].indexOf(e.target);
+   if(shiftView(delta)&&index>=0){
+    const buttons=node("process-metrics").children;
+    buttons[Math.min(index,buttons.length-1)].focus({preventScroll:true});
+   }
+  }
+  return;
+ }
  if(!e.target.closest("[data-view-tab]"))return;
  const i=viewKeys.indexOf(currentView);
  const n=viewKeys.length;
@@ -2225,6 +2332,8 @@ processCard.addEventListener("wheel",e=>{
 },{passive:false});
 processCard.addEventListener("click",e=>{
  if(swallowClick&&e.detail){swallowClick=false;e.preventDefault();return}
+ const step=e.target.closest(".process-step");
+ if(step){shiftView(Number(step.dataset.step));return}
  const tab=e.target.closest("[data-view-tab]");
  if(tab){
   if(tab.dataset.viewTab!==currentView)selectView(tab.dataset.viewTab,{focus:true});
@@ -2508,7 +2617,8 @@ function leaveManager(restore=true){
   return;
  }
  if(restore){
-  const target=[...processCard.querySelectorAll("[data-manager]")].find(el=>el.dataset.manager===managerOrigin.key && el.dataset.filter===managerOrigin.filter);
+  const origin=independentLayout()&&!managerOrigin.filter?shortcuts:processCard;
+  const target=[...origin.querySelectorAll("[data-manager]")].find(el=>el.dataset.manager===managerOrigin.key && el.dataset.filter===managerOrigin.filter);
   (target||processCard.querySelector("button")).focus({preventScroll:true});
  }
 }
@@ -3294,7 +3404,7 @@ node("seller-score-value").textContent = experienceScore + " 分";
 renderTradeData();
 paintNoticeBadge();
 renderHome();
-setDataLayout("unified",false);
+setDataLayout("independent",false);
 </script>
 </body>
 </html>
