@@ -975,7 +975,7 @@ body{background:#f3f5f7}
 [data-layout="unified"] .process-enter{padding:0 5px 3px 0}
 /* The status grid changes under the tabs. Today's totals stay outside the swipe area. */
 #process-card[data-layout="top"]{
- --tab-height:40px;--ink:#15161b;--secondary:#797c8b;padding-block:0 6px
+ --tab-height:40px;--ink:#15161b;--secondary:#797c8b;padding-block:6px 0
 }
 [data-layout="top"] .process-actions{grid-template-columns:1fr}
 [data-layout="top"] .process-link{font-size:13px;font-weight:400;color:var(--secondary)}
@@ -1217,7 +1217,7 @@ body{background:#f3f5f7}
 }
 @media(max-width:720px) and (max-height:606px){
  .phone-scroll[data-data-layout="top"]>.inner{padding-top:4px}
- #process-card[data-layout="top"]{--tab-height:34px;margin-bottom:4px;padding-bottom:4px}
+ #process-card[data-layout="top"]{--tab-height:34px;margin-bottom:4px;padding-top:4px}
  [data-layout="top"] .process-link.active::after{bottom:1px}
  [data-layout="top"] .process-metrics .data-point{min-height:44px;padding-block:1px 3px}
  [data-layout="top"] .process-metrics .data-point+.data-point::before{top:8px;bottom:10px}
@@ -1685,7 +1685,7 @@ button:active{filter:brightness(.97)}
     <li class="classic-only">点「经营机会」切换标题。选「机会为主」先看机会原因，选「商品为主」先看商品名称。两种表达都能搭配按类聚合、单品直达和混排。</li>
     <li class="classic-only">点聚合入口查看这一类的商品，点单品直接操作。单品直达每批最多展示 4 个机会，点「下一批」或左右滑动翻页。混排中已单列的机会不重复计入「其他机会」。</li>
     <li class="classic-only">点「去调价」查看费率活动的适用条件。点「关联公告」可以回看活动通知。已读不会移除仍可操作的机会。</li>
-    <li>Tab 上置版可点管理标签或左右滑动切换状态，点数字查看对应明细。下方蓝绿色区域始终展示今日实时累计数据和结算账单。</li>
+    <li>Tab 上置版可点管理标签或左右滑动切换状态，点数字查看对应明细。上方蓝绿色区域始终展示今日实时累计数据和结算账单。</li>
     <li>入口版在三个管理入口下展示在售件数、累计成交笔数和在仓件数，点名称或数字进入对应列表。独立版可点待出价、待发货、待售后查看明细。分区版和融合版可点管理标签切换数据，点右侧按钮进入列表。</li>
    </ol>
   </details>
@@ -2667,8 +2667,7 @@ function setDataLayout(mode,showHome=true){
  const top=mode==="top";
  if(top){
   if(!topLayout())currentView="goods";
-  processCard.prepend(actions);
-  processWindow.after(tradeRow);
+  plate.prepend(tradeRow,actions);
  }else{
   plate.after(actions);
   if(combined)plate.prepend(tradeRow);
