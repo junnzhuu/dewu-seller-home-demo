@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="use-iframe" content="true">
 <meta name="html-box-height-mode" content="auto">
-<meta name="description" content="得物个卖中心首页交互原型。经营数据支持分区版、融合版、独立版、入口版和 Tab 上置版。切换管理标签查看状态，点击数字查看明细。">
+<meta name="description" content="得物个卖中心首页交互原型。经营待办、在售商品、订单和仓发管理可切换，支持查看机会和模拟出价。">
 <title>得物个卖首页 · 经营待办与经营机会</title>
 <style>
 :root{color-scheme:light;--ink:#102725;--muted:#627572;--deep:#06645d;--line:#e4ecea;--mint:#e6f7f3;--paper:#f4f7f7;--white:#fff;--hot:#006d63;--money:#27705d}
@@ -1560,16 +1560,189 @@ button:active{filter:brightness(.97)}
 }
 
 </style>
+<style>
+.shell:not([data-mode=four]) .four-only,
+#presentation[data-mode=four] :is(.compare-choices,.demo-guide,.guide-rule,#data-layout,#tasks,#manager-shortcuts,#process-card,#sell-main,.bronze-badge),
+#presentation[data-mode=four] .phone-screen:not(.is-buyer)>.bottom-nav,
+.phone-screen:has(.bottom-nav[hidden],#sell-flow:not([hidden])).phone-screen #fs-bar,
+.phone-screen.is-buyer #fs-bar{display:none!important}
+#presentation[data-mode=four] :where(.fs-side,.fs-trade,.fs-board,#fs-bar) button{appearance:none;color:inherit;background:transparent;border:0;padding:0;font:inherit;letter-spacing:0}
+#presentation[data-mode=four] .preview-heading{gap:6px}
+#presentation[data-mode=four] .preview-controls{margin-top:20px}
+#presentation[data-mode=four] .scenario{margin-top:6px}
+#presentation[data-mode=four] .guide-head>span{font-size:13px;color:#20262e}
+#presentation .fs-side{margin-top:14px;line-height:1.5}
+.fs-options{display:grid;gap:8px}
+.fs-control{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:11px 12px;border:1px solid #dce4ea;border-radius:9px;font-size:13px;gap:8px}
+.fs-side small{display:block;font-size:12px;font-weight:400;line-height:1.55;margin-top:2px;color:#687481}
+.fs-control [role=group]{display:flex;background:#f0f3f6;padding:3px;gap:2px;border-radius:7px;flex:none}
+#presentation[data-mode=four] .fs-control button{padding:8px 10px;border-radius:5px;font-size:12px;font-weight:600;min-width:70px;color:#5c6672}
+#presentation[data-mode=four] .fs-control button[aria-pressed=true]{background:#007f83;color:#fff}
+.fs-side h2{font-size:16px;margin:20px 0 8px}
+.fs-walk{background:white;border:1px solid #dce4ea;border-radius:9px;overflow:hidden}
+#presentation[data-mode=four] .fs-walk button{display:flex;text-align:left;align-items:center;width:100%;font-size:13px;padding:12px 15px;gap:14px}
+#presentation[data-mode=four] .fs-walk button+button{border-top:1px solid #edf0f3}
+.fs-walk span{font-weight:650;color:#03848a;font-variant-numeric:tabular-nums;font-size:12px}
+.fs-walk button:after,.fs-trade i,.fs-all i,.fs-enter i{content:"";display:inline-block;width:6px;height:6px;border-top:1.25px solid;border-right:1.25px solid;transform:rotate(45deg);vertical-align:2px}
+.fs-walk button:after{margin-left:auto;flex:none;color:#8b97a0}
+.fs-side .fs-note{line-height:1.7;margin-top:12px}
+#presentation[data-mode=four] .fs-walk button:hover{background:#f4fbfb}
+#presentation[data-mode=four] .fs-walk button:focus-visible{outline-offset:-3px}
+@media(min-width:721px) and (max-width:1010px){.fs-control{flex-wrap:wrap}.fs-control small{display:none}.fs-control [role=group]{flex:1}.fs-control button{flex:1}}
+#presentation[data-mode=four] .phone-screen:not(.is-buyer){--lower-safe:79px}
+#presentation[data-mode=four] #fs-bar{
+ position:absolute;bottom:0;left:0;right:0;height:var(--lower-safe);padding:9px 10px 0 6px;
+ display:grid;grid-template-columns:repeat(3,10.8%) minmax(0,1fr) minmax(0,1.86fr);
+ background:white;border-top:1px solid #ededf2;align-items:start;z-index:2
+}
+#presentation[data-mode=four] #fs-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:44px;font-weight:500;font-size:11px;line-height:14px;white-space:nowrap}
+#fs-bar svg{width:22px;height:22px;fill:none;stroke:#14151b;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#presentation[data-mode=four] #fs-bar .fs-search,#presentation[data-mode=four] #fs-bar .fs-sell{font-size:16px;font-weight:600;border-radius:2px;margin-left:8px}
+#presentation[data-mode=four] #fs-bar .fs-search{border:1px solid #e2e3e9}
+#presentation[data-mode=four] #fs-bar .fs-sell{color:white;background:#01c5c7}
+#presentation[data-mode=four] #fs-bar button:active{opacity:.68}
+.fs-enter{display:flex;align-items:center;justify-content:space-between}
+.fs-enter #fs-subentry{flex:1;text-align:left;font-size:14px;font-weight:650;margin-left:3cqi;min-height:36px}
+.fs-enter #switch-to-seller{width:auto;min-height:36px}
+#presentation[data-mode=four] .fs-trade{background:linear-gradient(112deg,#02b5b7,#00c6c6);border-radius:7px;margin-bottom:9px;padding:10px 15px 14px;color:#fff}
+.fs-period,.fs-period>div{display:flex;align-items:center}
+.fs-period{justify-content:space-between;line-height:20px;font-size:12px}
+.fs-period b{font-weight:600}
+.fs-period em{display:inline-block;width:6px;height:6px;margin:0 6px 2px 0;border-radius:100%;background:white;box-shadow:0 0 0 3px #ffffff25}
+#presentation[data-mode=four] .fs-period>div button{font-size:11px;padding-left:11px;margin-left:11px;border-left:1px solid #ffffff65;line-height:13px}
+.fs-trade i{vertical-align:1px}
+.fs-totals{display:grid;grid-template-columns:1.25fr 1fr .98fr;margin-top:10px;gap:5px}
+#presentation[data-mode=four] .fs-totals button{display:grid;justify-items:start;gap:2px;text-align:left;font-size:12px}
+.fs-totals strong{font-family:Arial,"PingFang SC",sans-serif;font-weight:700;font-size:clamp(18px,5.65cqi,24px);line-height:1.19;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
+.fs-totals small{font-size:65%;margin-right:2px}
+.fs-trade button:focus-visible{outline:2px solid #fff}
+.fs-board{background:white;border-radius:6px;margin-bottom:9px;overflow:hidden}
+#fs-tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:0 5px;gap:0}
+#presentation[data-mode=four] #fs-tabs button{position:relative;white-space:nowrap;height:46px;color:#737584;font-size:clamp(13px,3.66cqi,15px);font-weight:500}
+#presentation[data-mode=four] #fs-tabs [aria-selected=true]{color:var(--ink);font-weight:700;font-size:clamp(14px,3.95cqi,16px)}
+#fs-tabs [aria-selected=true]:after{content:"";position:absolute;bottom:2px;left:calc(50% - 10px);height:3px;width:20px;border-radius:2px;background:var(--brand)}
+.fs-board button:focus-visible{outline-offset:-2px}
+.fs-stats{display:flex;margin:10px 14px 6px;padding:9px 0;background:#f7f9fa;border-radius:4px}
+#presentation[data-mode=four] .fs-stats button{flex:1;display:grid;gap:2px;justify-items:center;text-align:center;color:#707382;font-size:11.5px;line-height:16px}
+.fs-stats b{font:600 18px/22px Arial,sans-serif;color:#16171b}
+.fs-rows{padding:0 15px}
+#presentation[data-mode=four] .fs-board .fs-row{display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:60px;padding-block:7px}
+#presentation[data-mode=four] .fs-board .fs-row+.fs-row{border-top:1px solid #f0f1f4}
+.fs-row .chance-images,.fs-row .work-images{width:40px;height:40px}
+.fs-copy{display:grid;flex:1;min-width:0;gap:3px}
+.fs-copy strong,.fs-copy>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-copy strong{font-size:14px;font-weight:600;line-height:19px}
+.fs-copy>span{font-size:11.5px;color:#777b89;line-height:16px}
+.fs-copy em{font-weight:500;font-style:normal;margin-right:7px}
+.fs-copy em.due{color:#f54152}
+.fs-action{display:grid;flex:none;place-items:center;color:#009fa3;font-weight:550;font-size:12px;height:28px;min-width:57px;padding:0 6px;border:1px solid var(--outline);border-radius:2px}
+#presentation[data-mode=four] .fs-board .fs-all{display:block;width:calc(100% - 30px);margin:4px 15px 13px;height:36px;color:#008e92;background:#e8fafa;font-size:13px;font-weight:600;border-radius:3px}
+.fs-all i{margin-left:3px}
+#presentation[data-mode=four] .fs-board button:active{background:#e8f9f9}
+.fs-none{display:flex;align-items:center;justify-content:center;gap:7px;color:#858999;min-height:95px;font-size:13px}
+.fs-none b{font-weight:500}
+.fs-none svg{color:var(--brand)}
+#presentation[data-mode=four] #opportunity-module{padding:12px 15px 6px;border-radius:6px}
+#presentation[data-mode=four] #opportunity-module .section-head{margin:0}
+#presentation[data-mode=four] #opportunity-module .section-head h2{font-size:16px}
+#presentation[data-mode=four] #opportunity-module .chance-row{gap:10px;min-height:57px}
+#presentation[data-mode=four] #opportunity-module .chance-row .chance-copy strong{font-size:14px;font-weight:600}
+#presentation[data-mode=four] #opportunity-module .chance-images{width:40px;height:40px}
+#presentation[data-mode=four] #opportunity-module .work-cta{min-width:57px;min-height:28px}
+@container(max-width:365px){
+ .fs-copy strong,#presentation[data-mode=four] #opportunity-module .chance-row .chance-copy strong{font-size:13px}
+ .fs-copy>span{font-size:10.5px}
+ .fs-row .chance-images,.fs-row .work-images,#presentation[data-mode=four] #opportunity-module .chance-images{width:33px;height:33px}
+ .fs-rows{padding-inline:10px}
+ #presentation[data-mode=four] .fs-board .fs-row,#presentation[data-mode=four] #opportunity-module .chance-row{gap:7px}
+ #presentation[data-mode=four] #opportunity-module{padding-inline:10px}
+ #presentation[data-mode=four] #fs-bar .fs-search{font-size:14px}
+ #presentation[data-mode=four] .fs-board .fs-row .fs-copy>span{white-space:normal}
+ .fs-stats{margin-inline:8px}
+}
+@media(max-width:720px){
+ #presentation[data-mode=four] .phone-screen:not(.is-buyer){--lower-safe:calc(62px + env(safe-area-inset-bottom,0px))}
+ #presentation[data-mode=four] #mobile-tools{order:-1;padding:0 8px;height:36px;font-size:11px;gap:7px}
+ #presentation[data-mode=four] #mobile-tools button{min-height:32px}
+ #presentation[data-mode=four] #mobile-tools .fs-mobile{display:flex;align-items:center;flex:1}
+ #presentation[data-mode=four] #mobile-tools [aria-pressed=true]{background:#34565c;color:#8bfff6;border-radius:4px}
+ #presentation[data-mode=four] #mobile-tools [data-freset]{margin-left:auto;color:#cfdee0}
+ #presentation[data-mode=four]:has(#sell-flow:not([hidden])) #mobile-tools{display:none}
+ .fs-control{padding:10px 8px}
+ .fs-control small{display:none}
+ .fs-side{padding-bottom:15px}
+}
+@media(min-width:721px){.fs-mobile{display:none}}
+#presentation[data-mode=four] .fs-stats button:disabled{cursor:default}
+
+#sell-flow{position:absolute;inset:var(--upper-safe) 0 0;z-index:9;background:var(--surface);display:flex;flex-direction:column;color:var(--ink);font-size:14px;line-height:1.5}
+#sell-flow[hidden]{display:none}
+#sell-flow button{background:none;color:inherit;border:0;padding:0;cursor:pointer}
+#sell-flow button:active{opacity:.7}
+#sell-flow header{background:#fff;display:grid;grid-template-columns:50px 1fr 50px;align-items:center;text-align:center;height:46px;flex:none}
+#sell-flow header button{min-height:42px;display:grid;place-content:center}
+#sell-flow h2{font-size:17px;line-height:24px;font-weight:600;margin:0;outline:none}
+#sell-flow .sf-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:28px}
+#sell-flow .sf-box{background:white;padding:4px 14px 13px;position:sticky;top:0;z-index:1}
+#sell-flow label{display:flex;align-items:center;gap:7px;padding:0 12px;color:var(--secondary);background:var(--surface);border-radius:4px}
+#sell-flow input{height:38px;min-width:0;flex:1;font:inherit;border:0;outline:none;background:none;padding:0;color:var(--ink)}
+#sell-flow label:focus-within{box-shadow:inset 0 0 0 1px var(--brand)}
+#sell-flow :is(.sf-results,.sf-section){margin-top:8px;padding:0 16px;background:#fff}
+#sell-flow h3{font-size:15px;line-height:22px;padding:15px 0 6px;margin:0;font-weight:650}
+#sell-flow .sf-row{padding:14px 0;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-bottom:1px solid var(--rule)}
+#sell-flow .sf-row img{width:clamp(60px,19cqi,78px);height:clamp(60px,19cqi,78px);object-fit:contain;border-radius:4px}
+#sell-flow .sf-row span{min-width:0;flex:1}
+#sell-flow .sf-row b{display:block;font-size:15px;font-weight:550}
+#sell-flow small{font-size:12px;color:#737381}
+#sell-flow .sf-row strong{display:inline-block;font-size:16px;margin-top:6px}
+#sell-flow .sf-row b+small{display:block;margin-top:3px}
+#sell-flow .sf-row em{color:var(--action-ink);font-size:13px;font-style:normal;border:1px solid var(--outline);border-radius:3px;padding:4px 10px}
+#sell-flow .sf-blank{text-align:center;padding:45px 0;color:var(--secondary)}
+#sell-flow .sf-blank button{display:block;color:var(--action-ink);margin:12px auto}
+#sell-flow .sf-spec{display:flex;gap:10px;padding:6px 0 16px}
+#sell-flow .sf-spec button{flex:1;background:var(--surface);padding:8px 0;font-size:13px;border-radius:4px}
+#sell-flow .sf-spec button[aria-pressed=true]{background:#eaffff;color:#007a7d;box-shadow:inset 0 0 0 1px var(--brand)}
+#sell-flow .sf-market{display:grid;grid-template-columns:1fr 1fr;padding:14px 0;text-align:center;color:var(--secondary);font-size:12px;margin-top:6px;background:#f6f8fa}
+#sell-flow .sf-market strong{display:block;font-size:22px;margin-top:3px;color:var(--ink)}
+#sell-flow .sf-market div+div{border-left:1px solid #e4e7ea}
+#sell-flow .sf-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0;color:#5e5e6a;font-size:13px}
+#sell-flow .sf-line+.sf-line{border-top:1px solid var(--rule)}
+#sell-flow .sf-line b{color:var(--ink);font-size:14px;font-weight:550}
+#sell-flow .sf-line button{color:#00898c}
+#sell-flow p{font-size:12px;line-height:1.6;color:#767681;margin:12px 16px}
+#sell-flow .sf-price{font-size:23px;color:var(--ink);font-weight:600;padding:6px 12px;margin-top:8px}
+#sell-flow .sf-price input::placeholder{font-weight:400;font-size:16px}
+#sell-flow .sf-error:not(:empty){font-size:12px;color:#ca3040;margin-top:6px}
+#sell-flow footer{padding:10px 16px max(21px,env(safe-area-inset-bottom));background:white;border-top:1px solid var(--rule)}
+#sell-flow .sf-main{width:100%;min-height:44px;background:var(--brand);color:#fff;font-weight:600;font-size:16px;border-radius:4px}
+#sell-flow .sf-confirm{text-align:center;padding:27px 0 20px}
+#sell-flow .sf-confirm h2{margin:10px 0 4px;font-size:19px}
+@container (max-width:340px){#sell-flow :is(.sf-results,.sf-section){padding-inline:12px}#sell-flow .sf-row{gap:8px}#sell-flow .sf-row em{padding-inline:7px}#sell-flow .sf-row b{font-size:14px}}
+#sell-flow .sf-demand{padding:9px 12px;background:#eefafa;border-radius:4px;margin:6px 0 8px;font-size:13px}
+#sell-flow .sf-demand div{display:flex;align-items:center;gap:6px}
+#sell-flow .sf-demand b{font-size:17px}
+#sell-flow .sf-demand button{margin-left:auto;color:#007f81}
+#sell-flow .sf-demand small{display:block;font-size:12px;color:#53686e;margin-top:2px}
+
+.directory .dir-actions .four-current{color:#585d69;font-size:12px}
+.directory .four-current b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.four-stock-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+.four-stock-form label{display:grid;gap:6px;color:#535965;font-size:12px}
+.four-stock-form input{width:100%;min-width:0;height:40px;border:1px solid #dce0e4;border-radius:5px;background:#fbfcfc;padding:0 10px;color:var(--ink);font-family:inherit;font-size:16px;font-weight:600}
+.four-stock-form input:focus{outline:2px solid #008e92;outline-offset:-1px}
+.four-stock-form button{grid-column:1/-1}
+
+</style>
 </head>
 <body>
-<main class="shell" id="presentation" data-mode="demo" data-edition="meeting">
+<main class="shell" id="presentation" data-mode="four" data-edition="meeting">
 <aside class="preview" id="demo-options" aria-label="原型预览与首页事项分类">
  <button type="button" class="mobile-dismiss" id="mobile-dismiss">返回演示 ×</button>
  <div class="preview-intro">
   <div class="preview-heading">
    <h1>个卖中心首页</h1>
    <div class="mode-switch" id="mode-switch" role="group" aria-label="页面版本">
-    <button type="button" data-mode-choice="demo" aria-pressed="true">演示版</button>
+    <button type="button" data-mode-choice="four" aria-pressed="true">四 Tab 版</button><button type="button" data-mode-choice="demo" aria-pressed="false">原演示版</button>
     <button type="button" data-mode-choice="review" aria-pressed="false">评审初稿</button>
    </div>
   </div>
@@ -1583,7 +1756,22 @@ button:active{filter:brightness(.97)}
     <button class="review-only" type="button" data-scenario="empty" aria-pressed="false">两区均为空</button>
    </div>
   </div>
-  <div class="compare-choices" aria-label="切换首页方案">
+  <section class="four-only fs-side" aria-label="新版演示设置">
+ <div class="fs-options">
+  <div class="fs-control"><div><b>经营数据</b><small>切换卖家的经营频次</small></div><div role="group" aria-label="卖家活跃度"><button data-active-seller="yes" aria-pressed="true">活跃卖家</button><button data-active-seller="no" aria-pressed="false">低频卖家</button></div></div>
+  <div class="fs-control"><div><b>管理区布局</b><small>对比是否展示各项数量</small></div><div role="group" aria-label="管理区布局"><button data-fig="yes" aria-pressed="true">有数字</button><button data-fig="no" aria-pressed="false">无数字</button></div></div>
+ </div>
+ <h2>首页动线</h2>
+ <div class="fs-walk">
+  <button data-walk="todo"><span>01</span><div><b>处理重要待办</b><small>查看临期事项，处理后核对剩余数量</small></div></button>
+  <button data-walk="goods"><span>02</span><div><b>管理在售商品</b><small>响应买家还价，或进在售管理自主调价</small></div></button>
+  <button data-walk="orders"><span>03</span><div><b>处理订单</b><small>确认发货、审核退款，没待办时查看历史订单</small></div></button>
+  <button data-walk="warehouse"><span>04</span><div><b>跟进入仓进度</b><small>在仓发管理查看已入仓商品，继续出价</small></div></button>
+  <button data-walk="offers"><span>05</span><div><b>找到新机会</b><small>首页推荐新增出价，全部机会进入待处理的成交机会</small></div></button>
+ </div>
+ <p class="fs-note">底部「我要出售」可直接选品出价。切换到买家版后，点「出售」进入二级页，或点右侧切换至卖家版。</p>
+</section>
+<div class="compare-choices" aria-label="切换首页方案">
    <div id="data-layout" role="group" aria-labelledby="data-layout-title">
     <div class="layout-label"><b id="data-layout-title">经营数据</b><small id="layout-hint">切换标签看状态，点数字看明细。</small></div>
     <div class="layout-switch">
@@ -1782,7 +1970,20 @@ button:active{filter:brightness(.97)}
       </div>
      </section>
    <div class="inner">
-    <section class="panel process-card" id="process-card" aria-label="经营过程实时数据">
+    <section class="four-only fs-trade" aria-label="经营结果">
+ <div class="fs-period"><div id="fs-current"></div><button data-route="settlement">结算账单 <i></i></button></div>
+ <div class="fs-totals" id="fs-totals"></div>
+</section>
+<section class="four-only fs-board" aria-label="经营管理">
+ <div id="fs-tabs" role="tablist" aria-label="经营管理">
+  <button id="fs-tab-todo" role="tab" aria-controls="fs-body" data-ftab="todo">经营待办</button>
+  <button id="fs-tab-goods" role="tab" aria-controls="fs-body" data-ftab="goods">在售商品</button>
+  <button id="fs-tab-orders" role="tab" aria-controls="fs-body" data-ftab="orders">订单管理</button>
+  <button id="fs-tab-warehouse" role="tab" aria-controls="fs-body" data-ftab="warehouse">仓发管理</button>
+ </div>
+ <div id="fs-body" role="tabpanel"></div>
+</section>
+<section class="panel process-card" id="process-card" aria-label="经营过程实时数据">
      <div class="process-plate">
       <div id="process-data" class="process-window" role="tabpanel" aria-labelledby="pv-goods">
        <div class="process-metrics" id="process-metrics"></div>
@@ -1839,7 +2040,14 @@ button:active{filter:brightness(.97)}
  </section>
  <section id="v5-detail" class="todo-center" aria-label="任务详情" tabindex="-1" hidden></section>
  <section class="buyer-center" id="buyer-center" aria-label="买家版个人中心" tabindex="-1" hidden></section>
- <nav class="bottom-nav" aria-label="应用导航">
+ <nav id="fs-bar" class="four-only" aria-label="卖家常用操作">
+ <button type="button" data-fmanage="goods"><svg viewBox="0 0 24 24"><path d="M3 6.7 12 2l9 4.7v10.6L12 22l-9-4.7Z M3.3 6.9 12 11.6l8.7-4.7 M12 11.6V22 M7.7 4.4l8.6 4.7v3.5"/></svg>在售</button>
+ <button type="button" data-fmanage="orders"><svg viewBox="0 0 24 24"><path d="M8 4H4v17.5h16V4h-4M8 2h8v4H8zM8 11h8m-8 5h5"/></svg>订单</button>
+ <button type="button" data-fmanage="warehouse"><svg viewBox="0 0 24 24"><path d="M1.5 9 12 2l10.5 7M3 8v13h18V8M7 21V11h10v10M7 15h10M7 18h10"/></svg>仓发</button>
+ <button type="button" class="fs-search" data-fsell="search">搜商品</button>
+ <button type="button" class="fs-sell" data-fsell="sell">我要出售</button>
+</nav>
+<nav class="bottom-nav" aria-label="应用导航">
   <button data-route="buyer-home"><img data-asset="nav-home" alt="">得物</button>
   <button data-route="buyer-orders"><img data-asset="nav-shopping" alt="">购买</button>
   <button data-route="buyer-discover"><span class="discover-icon" data-count="16" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13" cy="12.5" r="10"/><path d="M3.7 16C-4 25 16 18 23 10q3-4-2-4"/><path d="m12 6 .7 1.9L15 9l-2.3.8-.7 2.2-.8-2.2L9 9l2.2-1.1Z" fill="currentColor" stroke="none"/><circle cx="8.7" cy="13.2" r=".9" fill="currentColor" stroke="none"/></svg></span>探索</button>
@@ -1867,7 +2075,7 @@ button:active{filter:brightness(.97)}
 </article>
 </div>
 <div class="mobile-tools" id="mobile-tools" aria-label="原型演示控制">
- <button type="button" id="show-settings" aria-controls="demo-options" aria-expanded="false">
+ <div class="fs-mobile four-only"><button data-fig="yes">有数字</button><button data-fig="no">无数字</button><button data-freset>重置</button></div><button type="button" id="show-settings" aria-controls="demo-options" aria-expanded="false">
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>演示设置</button>
 </div>
 <aside class="compare-panel" id="compare-panel" aria-labelledby="compare-title" hidden>
@@ -2395,7 +2603,7 @@ function renderTradeData() {
 }
 
 function activeInventory() {
- const inventory = scenarios[choice].inventory;
+ const inventory = scenarios[choice].inventory; if(fourActive())return {...inventory,"awaiting-bid":[]};
  return {...inventory, "awaiting-bid": inventory["awaiting-bid"].filter(id => state.opportunities.has(inventoryRows[id][2]))};
 }
 
@@ -2605,7 +2813,7 @@ function processRecords(domain) {
   addSamples("已上架",warehouseUnits.length,0,"入仓单 RK20261210","该入仓单的商品已上架。");
  } else if (domain === "goods") {
   const pending = new Set(activeInventory()["awaiting-bid"]);
-  for (const id of sample.inventory["awaiting-bid"]) {
+  for (const id of (fourActive()?[]:sample.inventory["awaiting-bid"])) {
    const [, label, route] = inventoryRows[id];
    const card = opportunityCards[route];
    const [product, spec] = label.split(" · ");
@@ -2631,7 +2839,7 @@ const viewKeys=Object.keys(processViews);
 const processCard=node("process-card"), manager=node("manager"), managerFeed=node("manage-feed");
 let currentView=viewKeys[0], managementView=null, managementFilter="全部", managerOrigin=null;
 function viewCount(rows,status){return rows.filter(row=>row.status===status).length}
-function sellingCount(){return viewCount(processRecords("goods"),"出售中")}
+function sellingCount(){if(fourActive())return fourManageCounts().stock;return viewCount(processRecords("goods"),"出售中")}
 function stockTotal(rows){
  return rows.reduce((total,row)=>total+row.stock,0);
 }
@@ -2668,6 +2876,7 @@ viewTabs.innerHTML=viewKeys.map(key=>
 // Totals in the two reference screenshots include more records than the interactive samples.
 // Keep the displayed snapshot and the drill-down totals in sync as samples change state.
 function topCounts(domain){
+ if(fourActive())return {};
  const sample=scenarios[choice];
  if(domain==="orders"){
   const shipped=sample.orders.filter(id=>sampleOrders[id].type==="shipment"&&!state.orders.has(id)).length;
@@ -2913,7 +3122,7 @@ function startDirectory(page,status) {
  node("manage-filters").replaceChildren();
  managementFilter=status?directoryTab(page,status):dirPages[page].initial;
  dirOptions={};
- if(topLayout()&&page==="goods"&&Object.hasOwn(topCounts(page),status))dirOptions.metric=status;
+ if(topLayout()&&!fourActive()&&page==="goods"&&Object.hasOwn(topCounts(page),status))dirOptions.metric=status;
  if(status && (page==="warehouse" || status==="待出价"))dirOptions.status=status;
  dirQuery.value="";
  dirSearch.hidden=true;
@@ -2933,7 +3142,7 @@ function directoryRecords(){
     live.push({id,tag,product,spec,status:"无法动销",tab:"出售中",number:"商品编号 SP120",image:"shoe",stock:1,detail:label+" · "+tag});
    }
   }
-  for(const id of rankedOpportunities()){
+  for(const id of (fourActive()?state.opportunities:rankedOpportunities())){
    const offer=opportunityCards[id];
    if(offer.type!=="restock")continue;
    const [product,spec]=offer.product.split(" · ");
@@ -3174,6 +3383,7 @@ function leaveManager(restore=true){
  manager.hidden=true;
  managerFeed.replaceChildren();
  managementView=null;
+ if(fourActive())fourPaint(meetingView());
  if(managerOrigin.fromTodo){
   todoCenter.hidden=false;
   renderTodoCenter(false);
@@ -3182,6 +3392,7 @@ function leaveManager(restore=true){
  }
  bottomNav.hidden=false;
  screenScroll.inert=false;
+ if(fourActive()&&restore){fourFocus();return}
  if(restore&&managerOrigin.fromTask){
   (node("task-list").querySelector('[data-route="shipping-list"]')||node("task-summary")).focus({preventScroll:true});
   return;
@@ -3550,6 +3761,7 @@ function leaveTodoCenter(restore=true) {
  todoCenter.hidden=true;
  bottomNav.hidden=false;
  screenScroll.inert=false;
+ if(restore&&fourActive()&&!todoOrigin?.isConnected){fourFocus();return}
  if(restore)(todoOrigin?.isConnected?todoOrigin:node("task-trigger")).focus({preventScroll:true});
 }
 node("todo-back").addEventListener("click",()=>leaveTodoCenter());
@@ -3600,12 +3812,13 @@ node("tasks").addEventListener("click",event=>{
 });
 
 function renderHome() {
- if(!buyerCenter.hidden) node("buyer-shipping").textContent=ordersFor("shipment").length;
+ if(!buyerCenter.hidden){node("buyer-shipping").textContent=ordersFor("shipment").length;node("buyer-selling").textContent=sellingCount()}
  renderProcess();
  if(meeting){
   const view=meetingView();
   meetingTasks(view);
   meetingOffers(view);
+  if(fourActive())fourPaint(view);
   if(!todoCenter.hidden)renderV5Feed(view,false);
   v5Detail.refresh();
  }else{
@@ -3625,6 +3838,7 @@ function rankedOpportunities(opportunities=state.opportunities) {
 }
 
 function routeContent(key) {
+ if(fourActive()&&key.startsWith("period:"))return fourPeriodDetail(key);
  if(key.startsWith("tasks:")){
   const type=key.slice(6), flow=taskTypes[type], ids=ordersFor(type);
   return [flow.label,"共 "+ids.length+(type==="payment"?" 笔":" 单"),ids.length?flow.note:flow.empty,
@@ -3794,6 +4008,7 @@ function renderRoute(key, entry, feedback) {
 }
 
 function openRoute(key, fromDrawer = false) {
+ if(fourActive()&&fourRoute(key))return;
  if(key.startsWith("v5:")){v5Detail.open(key.slice(3));return}
  if(key==="shipping-list"){
   showManager({dataset:{manager:"orders"}},true);
@@ -3847,6 +4062,7 @@ function commitDemoAction(key) {
   for(const id of ordersFor(order.type))state.orders.delete(id);
  }
  if (!order && (!opportunityCards[key]?.simulate || !state.opportunities.delete(key))) return;
+ if(fourActive()&&!order)fourComplete(key);
  renderHome();
  const result = order ? taskTypes[order.type].feedback : opportunityCards[key].feedback;
  const feedback = "模拟结果：" + result;
@@ -3855,6 +4071,7 @@ function commitDemoAction(key) {
 }
 
 function switchScenario(key,keepOptions=false) {
+ fourReset();
  if(inDemoMode()&&key!=="fulfill")return;
  v5Detail.close();
  if(compactScreen.matches&&!keepOptions)showOptions(false,true);
@@ -3865,6 +4082,7 @@ function switchScenario(key,keepOptions=false) {
  closeDrawer(false);
  choice = key;
  state = createState(key);
+ if(fourActive())fourSeed(key);
  acknowledgedNotices.clear();
  noticeCategory = "全部";
  noticeUnreadOnly = false;
@@ -4130,7 +4348,7 @@ function meetingOpportunity(type,ids) {
  const waiting=ids.includes("buyer-watch");
  const title=single?first.signal:titles[type];
  const sub=opportunityBenefit(type,ids);
- const note=(single?first.product+"。":"")+(waiting?"有买家订阅到货提醒，补货后可通知买家。":basis);
+ const note=(single?first.product+"。":"")+(waiting?(fourActive()&&!single?"其中 1 个规格有买家订阅，补货后可通知买家。":"有买家订阅到货提醒，补货后可通知买家。"):basis);
  return {id:type,ids,tab:"opp",tier:type==="quote"?0:3,icon,count,unit,title,sub,note,
   deadline:"",action:opportunityTypes[type].action,route:single?ids[0]:"bucket-meeting-"+type};
 }
@@ -4139,15 +4357,15 @@ function meetingView(){
   const ids=ordersFor(type);
   return ids.length?meetingOperation(type,ids):null;
  }).filter(Boolean).sort((a,b)=>a.due-b.due);
- const important=tasks.filter(t=>t.tier);
- const remaining=new Set(meetingExamples[choice].filter(id=>state.opportunities.has(id)));
+ const important=tasks.filter(t=>t.tier||(fourActive()&&t.id==="after-sale"));
+ const remaining=new Set((fourActive()?fourIDs():meetingExamples[choice]).filter(id=>state.opportunities.has(id)));
  const opp=[];
  // Pull out targeted items before aggregating the balance, so no ID appears twice.
  for(const type of Object.keys(meetingMeta)){
   const matches=[...remaining].filter(id=>opportunityCards[id].type===type);
   for(const id of matches){
    if(type==="quote"||id==="buyer-offer"){
-    opp.push(meetingOpportunity(type,[id]));
+    opp.push(fourActive()?fourNewText(meetingOpportunity(type,[id])):meetingOpportunity(type,[id]));
     remaining.delete(id);
    }
   }
@@ -4602,6 +4820,8 @@ function inDemoMode(){
  return node("presentation").dataset.mode==="demo";
 }
 function setPreviewMode(mode){
+ if(compactScreen.matches && mode==="four")showOptions(false);
+ fourPrepMode(mode);
  const shell=node("presentation"), demo=mode==="demo";
  if(!comparePanel.hidden)setComparison(false);
  shell.dataset.mode=mode;
@@ -4612,10 +4832,10 @@ function setPreviewMode(mode){
  for(const detail of optionsPanel.querySelectorAll("details[open]"))detail.open=false;
  meeting=true;
  installEdition();
- setSellPosition(demo?"top":"bottom");
+ setSellPosition(mode==="review"?"bottom":"top");
  setSellStyle("brand");
  switchScenario("fulfill",true);
- setDataLayout(demo?"entry":"top",false);
+ setDataLayout(demo?"entry":"top",false);if(fourActive())fourPaint(meetingView());
  optionsPanel.scrollTop=0;
 }
 node("mode-switch").addEventListener("click",event=>{
@@ -4626,10 +4846,624 @@ node("mode-switch").addEventListener("click",event=>{
  node("variant-status").textContent="已切换至"+button.textContent;
 });
 
+// Four task views share the same open records with the detail pages.
+const fourListings=[];
+const fsHome=node('fs-body'), fsTabs=node('fs-tabs'), fsModule=node('opportunity-module');
+const fsTitles={todo:'经营待办',goods:'在售商品',orders:'订单管理',warehouse:'仓发管理'};
+const fsSellerSwitch=sellerSwitch.innerHTML;
+let fsChosen='todo',fsFigures=true,fsFrequent=true,fsChild=false,fsBack=null;
+function fourActive(){return node('presentation').dataset.mode==='four'}
+function fourFocus(){
+ if(!buyerCenter.hidden){(buyerCenter.querySelector('[data-route=inventory]')||buyerCenter).focus({preventScroll:true});return}
+ const target=fsBack?.isConnected&&fsBack.getClientRects().length?fsBack:node('fs-tab-'+fsChosen);
+ target.focus({preventScroll:true});
+}
+function fourPrepMode(mode){
+ fsModule.hidden=false;
+ const v=mode==='four',intro=optionsPanel.querySelector('.preview-controls');
+ for(const el of intro.querySelectorAll('[data-scenario]')){
+  if(!el.dataset.original)el.dataset.original=el.textContent;
+  el.textContent=v?({fulfill:'有待办和机会',opportunities:'仅新增出价',empty:'无待办和机会'})[el.dataset.scenario]:el.dataset.original;
+ }
+ node('buyer-guide').textContent=v?'点「出售」进入二级页，点右侧「切换至得物卖家」切换身份。':'在买家版「我」页向下滑动，点「出售」旁的「切换至得物卖家」返回个卖首页。';
+}
+function fourReset(){
+ if(typeof closeSellFlow==='function')closeSellFlow(false);
+ fourListings.length=0; fsBack=null; fsChosen='todo';
+ fsChild=false;
+ sellerSwitch.innerHTML=fsSellerSwitch;
+ phoneScreen.classList.remove('fs-child');
+ if(!buyerCenter.hidden)setBuyerView(false,false);
+ buyerCenter.replaceChildren();
+}
+const fsNew=['open-shoe','invite-bid','eligible-bid'];
+function fourIDs(){
+ return choice==='empty'?[]:[...fsNew,...meetingExamples[choice].filter(id=>opportunityCards[id].type!=='quote')];
+}
+function fourSeed(key){
+ state.opportunities=new Set(key==='fulfill'?fourIDs():key==='opportunities'?fsNew:[]);
+ state.inbox=recentNotices.filter(n=>!n.link||state.orders.has(n.link)||state.opportunities.has(n.link));
+ state.unread=new Set(state.inbox.filter(n=>n.link||n.category==='必读').map(n=>n.id));
+}
+function fourNewText(task){
+ if(task.id!=='quote')return task;
+ const id=task.ids[0],title=({'open-shoe':'买家求购休闲板鞋','invite-bid':'指定出价限制已解除','eligible-bid':'同款近期有成交'})[id];
+ const sub=({'open-shoe':'44 码 · 买家出价 ¥379','invite-bid':'户外羽绒服 XL · 近7日成交参考 ¥469','eligible-bid':'运动智能手环 黑色 · 近7日成交参考 ¥295'})[id];
+ if(!title)return task;
+ return {...task,title,sub,note:sub+'。'+(id==='open-shoe'?'有货可出价，价格和规格合适时可尝试匹配。':'确认商品和规格后可新增出价。')};
+}
+window.fourListed=({product,spec,image,price,sourceId})=>{
+ if(!fourActive())return;
+ if(fourListings.some(t=>t.product===product&&t.spec===spec))return;
+ if(sourceId)state.opportunities.delete(sourceId);
+ fourListings.unshift({product,spec,image,price:Number(price)});
+ renderHome();
+};
+const fsStockPrices={'buyer-watch':469,'stock-demand':399,'stock-coat':459,'stock-watch':295};
+const fsSaleLinks={'goods-003':'buyer-offer','goods-004':'adjust-jacket','goods-009':'price-shoe','goods-010':'near-price','goods-011':'adjust-watch','goods-017':'adjust-sneaker','goods-018':'adjust-coat','goods-013':'adjust-band'};
+function fourComplete(key){
+ const offer=opportunityCards[key];
+ if(offer.type==='restock'){
+  const [product,spec]=offer.product.split(' · ');
+  fourListings.unshift({product,spec,image:offer.image,price:fsStockPrices[key]});
+ }
+ if(offer.type==='pricing'){
+  const id=Object.keys(fsSaleLinks).find(x=>fsSaleLinks[x]===key);
+  const price=Number(offer.simulate.match(/¥([0-9.]+)/)?.[1]);
+  if(!id||!price)return;
+  state.fourEdits??={};
+  state.fourEdits[id]={price,stock:state.fourEdits[id]?.stock??1};
+ }
+}
+function fourRoute(key){
+ if(key==='switch'||key==='seller-center'||key==='fs-secondary'){
+  const active=key==='switch';
+  const restore=fsChild;
+  fsChild=key==='fs-secondary';
+  phoneScreen.classList.toggle('fs-child',fsChild);
+  sellerSwitch.innerHTML=fsChild?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 4-8 8 8 8"/></svg>返回买家页':fsSellerSwitch;
+  setBuyerView(active);
+  if(active){
+   const button=node('switch-to-seller');
+   if(button&&!node('fs-subentry')){
+    const row=document.createElement('div');
+    row.className='fs-enter';
+    button.before(row);
+    const small=button.querySelector('small');
+    button.replaceChildren(small);
+    row.append(button);
+    row.insertAdjacentHTML('afterbegin','<button id="fs-subentry" data-route="fs-secondary">出售 <i></i></button>');
+   }
+   if(restore&&node('fs-subentry'))node('fs-subentry').scrollIntoView({block:'center'});
+  } else {fsChosen='todo';screenScroll.scrollTop=0;fourPaint(meetingView())}
+  return true;
+ }
+ if(key==='inventory'&&!buyerCenter.hidden){fourManageJump('goods','出售中');return true}
+ if(key==='buyer-orders'){openSellFlow('search');return true}
+ if(key==='sell'||(fsNew.includes(key)&&state.opportunities.has(key))){
+  if(!overlay.hidden)closeDrawer(false);
+  openSellFlow('sell',key==='sell'?'':key);
+  return true;
+ }
+ if(key==='fs-checked'){fourManageJump('warehouse','已入仓','checked');return true}
+ if(key==='fs-transfer'){fourManageJump('warehouse','待入仓','transfer');return true}
+ return false;
+}
+function fourTrade(){
+ return fsFrequent?{money:'1,480.00',orders:6,refund:'80.00',period:'今日',total:'26,380.00'}:
+  {money:'1,268.00',orders:3,refund:'0.00',period:'本月',total:'1,268.00'};
+}
+function fourPeriodDetail(key){
+ const d=fourTrade(), month=key==='period:month';
+ const at=month?'本月':d.period;
+ const rows=month?[['成交金额','¥'+d.total]]:[['成交金额','¥'+d.money],['成交订单数',d.orders+' 单'],['退款金额','¥'+d.refund]];
+ return [at+'经营数据','数据中心 · 交易概览',at==='今日'?'今天 00:00 至当前':'本月 1 日 00:00 至当前',rows,'数据为演示示例。'];
+}
+function fourTop(){
+ const d=fourTrade();
+ node('fs-current').innerHTML=fsFrequent?'<b><em></em>今日实时</b><button data-route="period:month">本月成交 ¥'+d.total+' <i></i></button>':'<b>本月累计</b>';
+ node('fs-totals').innerHTML=[['成交金额','<small>¥</small>'+d.money],['成交订单数',d.orders],['退款金额','<small>¥</small>'+d.refund]].map(([label,val],i)=>`<button type="button" data-route="period:${i}"><strong>${val}</strong>${label}</button>`).join('');
+ document.querySelectorAll('[data-active-seller]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.activeSeller==='yes')===fsFrequent)));
+ document.querySelectorAll('[data-fig]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.fig==='yes')===fsFigures)));
+}
+function fsImg(pic){
+ return `<span class="chance-images count-1"><img alt="" src="${directoryArt[pic]||opportunityProducts[pic]||taskThumbs[pic]||assets.shoe}"></span>`;
+}
+const fsTaskPics={'after-sale':'shoe',proof:'jacket',pickup:'bag',payment:'watch',inspection:'watch',parts:'headphones'};
+function fsCard({title,note,art,act,when='',action,urgent=false}){
+ return `<button class="fs-row" type="button" ${act}>${art}<span class="fs-copy"><strong>${title}</strong><span>${when?'<em class="'+(urgent?'due':'')+'">'+when+'</em>':''}${note}</span></span><span class="fs-action">${action}</span></button>`;
+}
+function fsItem(t){
+ if(t.tab==='opp')return fsCard({title:t.title,note:t.sub,art:meetingArt(t.ids),act:'data-route="'+t.route+'"',action:t.action});
+ if(t.custom)return fsCard(t);
+ const when=t.deadline.replaceAll(' ','');
+ const hint=({'bid-bond':'逾期将取消出价单','inbound-bond':'逾期需重新申请入仓',shipment:'超时影响履约考核',inbound:'请核对仓库地址',defect:'可转分销或取回',proof:'避免入仓单关闭','after-sale':'超时将默认同意'})[t.id]||t.hint;
+ const note=when&&t.ids.length>1&&t.ids.some(id=>sampleOrders[id].due!==t.due)?'最早'+when:when;
+ return fsCard({title:t.title,note:hint,when:note,art:taskArt(t.ids)||fsImg(fsTaskPics[t.id]),action:t.action.replace('批量发货','去发货'),urgent:t.due<=360,act:'data-route="'+t.route+'"'});
+}
+function fsStats(data){
+ return '<div class="fs-stats">'+data.map(([label,n,a])=>`<button type="button" ${n===0?'disabled':a}><b>${n}</b>${label}</button>`).join('')+'</div>';
+}
+function fsRecords(key){
+ if(key==='todo')return '<div class="fs-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg><b>暂无重要待办</b></div>';
+ if(key==='goods'){
+  const goods=fourManageCounts().selling;
+  return goods.slice(0,3).map(r=>fsCard({title:r.product,note:r.spec+(r.price?' · ¥'+r.price:''),art:fsImg(r.image),action:'查看',act:'data-fmanage="goods" data-fitem="'+r.product+'"'})).join('');
+ }
+ const isOrder=key==='orders', record=processRecords(key).filter(r=>r.status===(isOrder?'已完成':'已上架'));
+ return record.slice(0,3).map(r=>fsCard({title:r.product,note:r.spec+' · '+(isOrder?'交易成功':'已入仓'),art:fsImg(r.image),action:'查看',act:'data-fmanage="'+key+'" data-ffilter="'+(isOrder?'交易成功':'已上架')+'" data-fitem="'+r.number.split(' ').pop()+'"'})).join('');
+}
+function fourPaint(view){
+ if(!fourActive())return;
+ fourTop();
+ const pending=fourManageCounts();
+ const goods=view.opp.filter(t=>t.id!=='quote');
+ const fresh=view.opp.filter(t=>t.id==='quote');
+ const relevant=(...ids)=>view.tasks.filter(t=>ids.includes(t.id));
+ const inbound=relevant('inbound','inbound-bond','defect','proof','inspection');
+ if(pending.ready)inbound.splice(inbound[0]?.id==='inbound-bond'?1:0,0,{custom:true,title:'1 件商品入仓后待出价',note:'轻量缓震跑鞋 · 已通过查验',art:fsImg('runner'),act:'data-route="fs-checked"',action:'去出价'});
+ if(pending.shipping)inbound.splice(inbound[0]?.id==='inbound-bond'?1:0,0,{custom:true,title:'1 单出价后待发货入仓',note:'户外斜挎包 · 按入仓单寄出',art:fsImg('bag'),act:'data-route="fs-transfer"',action:'去发货'});
+ const rows={todo:view.key.slice(0,3),goods,orders:relevant('shipment','after-sale'),warehouse:inbound};
+ const a=(manager,filter='')=>'data-fmanage="'+manager+'" data-ffilter="'+filter+'"';
+ const t=tab=>'data-ftodo="'+tab+'"';
+ const o=id=>{const found=goods.find(g=>g.id===id);return [found?.count||0,found?'data-route="'+found.route+'"':t('opp')]};
+ const orders=processRecords('orders');
+ const m=(k)=>ordersFor(k).length;
+ const r=(k)=>relevant(k)[0]?.route||'tasks:'+k;
+ const stats={
+  todo:[['重要待办',view.key.length,t('key')],['售前准备',view.pre.length,t('pre')],['售后结算',view.post.length,t('post')],['成交机会',view.opp.length,t('opp')]],
+  goods:[['在售库存',pending.stock,a('goods','在售库存')],['待响应',...o('respond')],['待补货',...o('restock')],['建议调价',...o('pricing')]],
+  orders:[['待发货',m('shipment'),a('orders','待发货')],['待审退款',m('after-sale'),'data-route="'+r('after-sale')+'"'],['已发货',viewCount(orders,'已发货'),a('orders','已发货')],['交易成功',viewCount(orders,'已完成'),a('orders','交易成功')]],
+  warehouse:[['待发货入仓',m('inbound')+pending.shipping,a('warehouse','待发货')],['待处理瑕疵',m('defect'),'data-route="'+r('defect')+'"'],['入仓待出价',pending.ready,a('goods','入仓未出价')]]
+ };
+ const link={todo:'查看全部待办',goods:'进入在售管理',orders:'进入订单管理',warehouse:'进入仓发管理'};
+ for(const el of fsTabs.querySelectorAll('[data-ftab]')){
+  const selected=el.dataset.ftab===fsChosen;
+  el.setAttribute('aria-selected',String(selected));el.tabIndex=selected?0:-1;
+ }
+ const act=fsChosen==='todo'?t('key'):a(fsChosen);
+ const body=rows[fsChosen];
+ fsHome.setAttribute('aria-labelledby','fs-tab-'+fsChosen);
+ fsHome.innerHTML=(fsFigures?fsStats(stats[fsChosen]):'')+
+  '<div class="fs-rows">'+(body.length?body.map(fsItem).join(''):fsRecords(fsChosen))+'</div>'+
+  `<button class="fs-all" type="button" ${act}>${link[fsChosen]} <i></i></button>`;
+ meetingOffers({opp:fresh});
+ fsModule.hidden=!fresh.length;
+ fsModule.querySelector('.meeting-only').textContent='更多经营机会';
+ node('opp-all').textContent='全部机会';
+ node('variant-status').textContent=fsTitles[fsChosen]+'，'+body.length+' 条展示事项';
+}
+function fourPick(k){
+ if(!fsTitles[k])return;
+ fsChosen=k;fourPaint(meetingView());
+}
+function fourSide(id){
+ closeSellFlow(false); v5Detail.close();leaveManager(false);leaveTodoCenter(false);
+ closeDrawer(false);setBuyerView(false,false);
+ if(compactScreen.matches)showOptions(false);
+ if(id==='offers'){
+  if(fsModule.hidden)showTodoCenter('opp');
+  else fsModule.scrollIntoView({block:'center',behavior:'smooth'});
+ }else{
+  fourPick(id);screenScroll.scrollTop=0;
+  node('fs-tab-'+id).focus({preventScroll:true});
+ }
+}
+document.addEventListener('click',event=>{
+ if(!fourActive())return;
+ const el=event.target.closest('button');
+ if(!el)return;
+ const d=el.dataset;
+ if(d.ftab)fourPick(d.ftab);
+ if(d.fig||d.activeSeller){
+  if(d.fig)fsFigures=d.fig==='yes';
+  if(d.activeSeller)fsFrequent=d.activeSeller==='yes';
+  fourPaint(meetingView());
+  if(compactScreen.matches&&optionsPanel.contains(el))showOptions(false);
+ }
+ if(d.walk)fourSide(d.walk);
+ if('freset' in d)switchScenario(choice);
+ if(d.fmanage){
+  fsBack=el;
+  showManager({dataset:{manager:d.fmanage,filter:d.ffilter||undefined}});
+  if(d.fitem){
+   toggleDirSearch(true);dirQuery.value=d.fitem;
+   renderDirectoryFeed(directoryRecords());dirQuery.blur();
+  }
+ }
+ if(d.ftodo)showTodoCenter(d.ftodo);
+ if(d.fsell)openSellFlow(d.fsell);
+});
+fsTabs.addEventListener('keydown',e=>{
+ const keys=Object.keys(fsTitles);
+ const idx=keys.indexOf(fsChosen);
+ const next=({ArrowLeft:(idx+3)%4,ArrowRight:(idx+1)%4,Home:0,End:3})[e.key];
+ if(next==null)return;
+ e.preventDefault();fourPick(keys[next]);node('fs-tab-'+fsChosen).focus({preventScroll:true});
+});
+const fsBoard=fsHome.closest('.fs-board');
+let fsTouch=null;
+fsBoard.addEventListener('touchstart',e=>{fsTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
+fsBoard.addEventListener('touchend',e=>{
+ const start=fsTouch;fsTouch=null;
+ if(!start)return;
+ const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+ if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(end.clientY-start.clientY)*1.65)return;
+ const keys=Object.keys(fsTitles), next=keys.indexOf(fsChosen)+(dx<0?1:-1);
+ if(!keys[next])return;
+ if(e.cancelable)e.preventDefault();
+ fourPick(keys[next]);
+},{passive:false});
+fsBoard.addEventListener('touchcancel',()=>fsTouch=null);
+
+
+// Product search and listing share a catalog, with simulated prices per specification.
+const {openSellFlow,closeSellFlow}=(()=>{
+ const items=[
+  ['jacket','户外羽绒服','黑色 · 连帽款','XL 码,2XL 码,3XL 码',469,'invite-bid','冬装外套'],
+  ['shoe','休闲板鞋','黑白 · 低帮款','44 码,44.5 码,45 码',399,'open-shoe','运动鞋 adidas'],
+  ['watch','运动智能手环','全天候心率监测','黑色,橙色,紫色',295,'eligible-bid','手表'],
+  ['runner','轻量跑鞋','浅卡其 · 透气网面','41 码,42 码,43 码',359,'','运动鞋 Nike'],
+  ['tee','宽松圆领短袖','黑色 · 纯棉','M 码,L 码,XL 码',169,'','T恤上衣'],
+  ['puffer','黑钻户外羽绒服','浅粉色 · 短款','XL 码,2XL 码,3XL 码',499,'','冬装外套'],
+  ['trainer','缓震训练鞋','银灰色 · 低帮款','39 码,40 码,41 码',569,'','运动跑鞋 Nike'],
+  ['dress','印花连衣裙','粉色 · 碎花款','S 码,M 码,L 码',289,'','裙装女装']
+ ].map(([image,product,desc,specs,base,key,keywords])=>({image,product,desc,specs:specs.split(','),base,key,keywords}));
+ const root=document.createElement('section');
+ root.id='sell-flow';
+ root.hidden=true;
+ root.setAttribute('role','dialog');
+ root.setAttribute('aria-modal','true');
+ root.setAttribute('aria-labelledby','sf-title');
+ phoneScreen.appendChild(root);
+ let opener,mode,item,index,page,direct,query,offset,price;
+ const get=sel=>root.querySelector(sel);
+ const action=(name,title,cl='')=>'<button type="button" class="'+cl+'" data-sf="'+name+'">'+title+'</button>';
+ const photo=i=>'<img alt="" src="'+(directoryArt[i.image]||opportunityProducts[i.image])+'">';
+ const ref=()=>item.base+[0,10,-5][index];
+ const tag=n=>'¥'+Number(n.toFixed(2));
+ const offer=()=>item.key==='open-shoe'&&item.specs[index]==='44 码'?379:null;
+ function offerMessage(editing=true){
+  return editing&&Number(price)>offer()?'当前售价高于买家报价，提交后等待其他买家下单。':'按求购价出价可尝试匹配，不保证成交。';
+ }
+ function demand(showAction=false){
+  if(!offer())return '';
+  return '<div class="sf-demand"><div>买家求购出价 <b>'+tag(offer())+'</b>'+(showAction?action('offer','使用求购价'):'')+'</div><small aria-live="polite">'+offerMessage(showAction)+'</small></div>';
+ }
+ function closeSellFlow(restore=true){
+  if(root.hidden)return;
+  root.hidden=true;
+  root.replaceChildren();
+  if(restore&&opener?.isConnected)opener.focus({preventScroll:true});
+  opener=null;
+ }
+ function back(){
+  if(page==='price')return detail();
+  if(page==='detail'&&!direct)return list();
+  closeSellFlow();
+ }
+ function shell(step,title,body,foot=''){
+  page=step;
+  root.innerHTML='<header>'+action('back','<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4l-8 8 8 8"/></svg>')+
+   '<h2 id="sf-title" tabindex="-1">'+title+'</h2>'+action('close','关闭')+'</header>'+
+   '<div class="sf-scroll">'+body+'</div>'+(foot?'<footer>'+foot+'</footer>':'');
+  get('[data-sf=back]').setAttribute('aria-label','返回');
+  get('#sf-title').focus({preventScroll:true});
+ }
+ function list(){
+  shell('list',mode==='search'?'搜索商品':'我要出售',
+   '<div class="sf-box"><label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索商品" placeholder="搜索商品名称、款式或尺码" autocomplete="off"></label></div>'+
+   '<div class="sf-results"></div>');
+  get('input').value=query;
+  results();
+  get('.sf-scroll').scrollTop=offset;
+ }
+ function results(){
+  const clean=s=>s.toLowerCase().replace(/\s/g,'');
+  const q=clean(query);
+  const cards=items.map((i,n)=>{
+   if(!clean([i.product,i.desc,i.keywords,...i.specs].join(' ')).includes(q))return '';
+   return action('pick:'+n,photo(i)+'<span><b>'+i.product+'</b><small>'+i.desc+'</small><strong>'+tag(i.base)+'</strong> <small>成交参考</small></span><em>'+(mode==='search'?'看行情':'去出售')+'</em>','sf-row');
+  }).join('');
+  get('.sf-results').innerHTML='<h3>'+(q?'搜索结果':mode==='search'?'热门商品':'可出售商品')+'</h3>'+
+   (cards||'<div class="sf-blank">没有找到相关商品'+action('clear','查看全部商品')+'</div>');
+ }
+ const summary=()=>'<div class="sf-row">'+photo(item)+'<span><b>'+item.product+'</b><small>'+item.desc+' · '+item.specs[index]+'</small></span></div>';
+ function listed(){
+  return fourListings.some(row=>row.product===item.product&&row.spec===item.specs[index]);
+ }
+ function editListing(){
+  closeSellFlow(false);
+  if(!buyerCenter.hidden)setBuyerView(false,false);
+  if(!todoCenter.hidden)leaveTodoCenter(false);
+  fourManageJump('goods','出售中');
+  const row=directoryRecords().find(r=>r.id.startsWith('new-')&&r.product===item.product&&r.spec===item.specs[index]);
+  if(row){
+   fourManageJump('goods',row.tab,row.id);
+   openRoute('directory:item:'+row.id);
+  }
+ }
+ function detail(){
+  const p=ref();
+  shell('detail','商品详情','<div class="sf-section">'+summary()+
+   '<h3>选择规格</h3><div class="sf-spec">'+item.specs.map((s,n)=>'<button type="button" data-sf="spec:'+n+'" aria-pressed="'+(n===index)+'">'+s+'</button>').join('')+'</div></div>'+
+   '<div class="sf-section"><h3>该规格行情</h3>'+demand()+'<div class="sf-market"><div>近 7 日成交参考<strong>'+tag(p)+'</strong></div><div>当前最低售价<strong>'+tag(p+3)+'</strong></div></div>'+
+   '<h3>最近成交</h3>'+[0,4,-4].map((d,n)=>'<div class="sf-line">'+['今天','昨天','前天'][n]+'<span>'+item.specs[index]+'</span><b>'+tag(p+d)+'</b></div>').join('')+
+   '</div><p>行情为模拟数据，实际成交价以买卖双方匹配结果为准。</p>',listed()?action('manage','已出价，去管理','sf-main'):action('price','我要出售','sf-main'));
+ }
+ function bidding(){
+  shell('price','新增出价','<div class="sf-section">'+summary()+'</div><div class="sf-section"><h3>出价金额</h3>'+
+   '<label class="sf-price">¥<input inputmode="decimal" aria-label="出价金额" placeholder="请输入售价" maxlength="12" autocomplete="off"></label>'+
+   '<div class="sf-error" role="alert"></div>'+demand(true)+'<div class="sf-line">近 7 日成交参考 '+tag(ref())+action('fill','使用参考价')+'</div>'+
+   '<div class="sf-line">出售方式<b>现货</b></div><div class="sf-line">出售数量<b>1 件</b></div></div>'+
+   '<p>请确认该规格有货。提交后商品将在售，等待买家下单。</p>',action('submit','确认出价','sf-main'));
+  get('input').value=price;
+ }
+ function updatePrice(value){
+  price=value;
+  get('.sf-error').textContent='';
+  if(offer())get('.sf-demand small').textContent=offerMessage();
+ }
+ function submit(){
+  if(page!=='price')return;
+  if(listed())return editListing();
+  const value=get('input').value.trim();
+  if(!/^\d+(?:\.\d{1,2})?$/.test(value)||Number(value)<=0){
+   get('.sf-error').textContent='请输入大于 0 的金额，最多保留两位小数';
+   get('input').focus();return;
+  }
+  const {image,product,specs}=item;
+  const amount=Number(value);
+  shell('success','出价结果','<div class="sf-section"><div class="sf-confirm"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="var(--brand)"/><path d="M13 24l7 7 15-15" stroke="white" stroke-width="3" fill="none"/></svg><h2>出价成功</h2><small>商品已加入在售列表，等待买家下单</small></div>'+summary()+'<div class="sf-line">出价金额<b>'+tag(amount)+'</b></div><div class="sf-line">出售数量<b>1 件</b></div></div>',action('close','完成','sf-main'));
+  window.fourListed?.({product,spec:specs[index],image,price:amount,sourceId:index===0?item.key:''});
+ }
+ root.addEventListener('input',e=>{
+  if(page==='list'){query=e.target.value;results();get('.sf-scroll').scrollTop=0}
+  if(page==='price')updatePrice(e.target.value);
+ });
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-sf]');if(!b)return;
+  const [key,n]=b.dataset.sf.split(':');
+  if(key==='back')back();
+  if(key==='close')closeSellFlow();
+  if(key==='clear'){query='';get('input').value='';results();get('input').focus()}
+  if(key==='pick'){
+   offset=get('.sf-scroll').scrollTop;item=items[Number(n)];
+   index=Math.max(0,item.specs.findIndex(s=>query.trim()&&s.toLowerCase().includes(query.trim().toLowerCase())));
+   price=String(ref());detail();
+  }
+  if(key==='spec'){index=Number(n);price=String(ref());detail();get('[aria-pressed=true]').focus({preventScroll:true})}
+  if(key==='manage')editListing();
+  if(key==='price')bidding();
+  if(key==='fill'||key==='offer'){get('input').value=key==='fill'?ref():offer();updatePrice(get('input').value)}
+  if(key==='submit')submit();
+ });
+ document.addEventListener('keydown',e=>{
+  if(root.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();back();return}
+  if(!root.contains(e.target))return;
+  if(e.key==='Enter'&&!e.isComposing&&e.target.matches('input')){
+   e.preventDefault();
+   if(page==='list')get('.sf-row')?.focus();
+   if(page==='price')submit();
+  }
+  if(e.key==='Tab'){
+   const elements=[...root.querySelectorAll('button,input')];
+   const edge=e.shiftKey?elements[0]:elements.at(-1);
+   if(e.target===edge||e.target===get('#sf-title')){e.preventDefault();(e.shiftKey?elements.at(-1):elements[0]).focus()}
+  }
+ },true);
+ function openSellFlow(start='sell',key=''){
+  if(root.hidden)opener=document.activeElement;
+  root.hidden=false;
+  mode=start;query='';offset=0;
+  item=key&&items.find(i=>i.key===key);direct=!!item;
+  if(direct){index=0;price=String(ref());detail();return}
+  list();
+  if(mode==='search')get('input').focus({preventScroll:true});
+ }
+ return {openSellFlow,closeSellFlow};
+})();
+window.openSellFlow=openSellFlow;
+window.closeSellFlow=closeSellFlow;
+
+// Four-tab prototype. Changes live on the scenario, never on the source listings.
+function fourInStock(){
+ return {product:"AJ13 复古篮球鞋",spec:"黑白 / 42 码",image:"trainer",price:1299,stock:2,...state.fourEdits?.aj13};
+}
+function fourManageJump(page,tab,id){
+ if(!fourActive())return;
+ closeDrawer(false);
+ if(manager.hidden||!manager.classList.contains("directory"))showManager({dataset:{manager:page}});
+ managementView=page;
+ startDirectory(page);
+ managementFilter=tab;
+ renderManager();
+ const target=id&&managerFeed.querySelector('.dir-product[data-route="directory:item:'+id+'"]');
+ if(target)managerFeed.scrollTop=target.closest("article").getBoundingClientRect().top-managerFeed.getBoundingClientRect().top;
+ (target||node("manage-back")).focus({preventScroll:true});
+}
+const fourManageCounts=(()=>{
+ const getRows=directoryRecords, card=directoryItem, route=directoryRoute, draw=renderRoute;
+ const keys=new WeakMap();
+ let nextKey=0;
+ const checked={id:"checked",product:"轻量缓震跑鞋",spec:"白色 / 38 码",image:"runner",price:399,stock:1};
+ const transfer={id:"transfer",product:"户外斜挎包",spec:"黑色 / 中号",image:"bag",price:269,stock:1};
+ function goods(item){
+  const edited=state.fourEdits?.[item.id]??(item===checked&&choice!=="fulfill"?{price:item.price,stock:item.stock}:null);
+  const sale={stock:1,...item,...edited};
+  const pending=(item===checked||item===transfer)&&!edited;
+  const inbound=item===transfer&&edited;
+  const status=pending?(item===checked?"待出价":"待确认出价"):inbound?(state.fourSent?"已寄仓":"待发货入仓"):sale.stock?"出售中":"已售罄";
+  const tag=item===checked?"已入仓":item===transfer?"仓发":"现货";
+  const detail=pending?item===checked?"查验通过，出价后即可参与匹配。":"出价后需寄往平台仓库，查验通过后才能出售。":
+   inbound?state.fourSent?"商品已寄出，等待仓库签收。":"已出价，请查看入仓单并发货。":"可随时调整这个规格的售价和库存。";
+  return {...sale,number:"商品编号 "+item.id.toUpperCase(),tag,status,detail,fourItem:true,pending,
+   tab:pending||inbound?"待处理":status,action:pending?"去出价":inbound?state.fourSent?"查看入仓单":"去发货入仓":sale.stock?"调价 / 管理库存":"补充库存"};
+ }
+ function customRows(){
+  const items=fourListings.map(item=>{
+   if(!keys.has(item))keys.set(item,"new-"+(++nextKey));
+   return {...item,id:keys.get(item)};
+  });
+  items.push({...fourInStock(),id:"aj13"},checked);
+  if(choice==="fulfill")items.push(transfer);
+  return items.map(goods);
+ }
+ function stockRows(rows){
+  if(choice!=="fulfill")return rows;
+  return rows.map(row=>{
+   const signal=fsSaleLinks[row.id];
+   if(!signal)return row;
+   const offer=opportunityCards[signal];
+   const [product,spec]=offer.product.split(" · ");
+   const current=offer.rows.find(([name])=>name==="当前售价");
+   const price=current?Number(current[1].replace("¥","")):399;
+   return goods({id:row.id,product,spec,price,image:offer.image,signal,slow:row.slow});
+  });
+ }
+ function countManaged(){
+  const rows=customRows().concat(stockRows(processRecords("goods")));
+  const selling=rows.filter(row=>row.status==="出售中");
+  const stock=selling.reduce((n,row)=>n+(row.stock??1),0);
+  const ready=rows.filter(row=>row.status==="待出价").length;
+  const shipping=rows.filter(row=>row.status==="待发货入仓").length;
+  return {stock,ready,shipping,selling};
+ }
+ const originalStart=startDirectory, originalMetrics=boardMetrics, originalFeed=renderDirectoryFeed;
+ startDirectory=function(page,status){
+  originalStart(page,status);
+  if(fourActive()&&page==="goods"&&["在售库存","入仓未出价","无法动销","30天未动销"].includes(status))dirOptions.metric=status;
+ };
+ boardMetrics=function(rows){
+  const metrics=originalMetrics(rows);
+  if(!fourActive())return metrics;
+  return metrics.map(([name,n,key])=>name==="在售库存"?[name,stockTotal(rows.filter(row=>row.status==="出售中")),key]:
+   name==="入仓未出价"?[name,rows.filter(row=>row.status==="待出价").length,"directory:ready"]:[name,n,key]);
+ };
+ renderDirectoryFeed=function(rows,reset=true){
+  originalFeed(rows,reset);
+  if(!fourActive()||dirPage!=="goods"||!dirOptions.metric)return;
+  const filter=document.createElement("div");
+  filter.className="dir-summary";
+  filter.innerHTML='<b>'+dirOptions.metric+'</b><button type="button" class="text-link">清除筛选</button>';
+  filter.querySelector("button").onclick=()=>{
+   delete dirOptions.metric;
+   renderDirectory(true);
+   managerFeed.focus({preventScroll:true});
+  };
+  managerFeed.prepend(filter);
+ };
+ directoryRecords=function(){
+  const rows=getRows();
+  if(!fourActive())return rows;
+  if(dirPage==="goods")return customRows().concat(stockRows(rows));
+  if(dirPage==="warehouse"){
+   const priced=goods(checked);
+   rows.unshift({...checked,number:"RK20261217021",tab:"已入仓",status:!priced.pending?"已出价":"查验通过，待出价",
+    detail:!priced.pending?"已出价 ¥"+priced.price+"，可进入在售管理查看。":"商品已通过查验，完成出价后可参与匹配。",
+    payment:"未预付",source:"主动入仓",action:!priced.pending?"查看关联出价":"去出价"});
+   if(state.fourEdits?.transfer)rows.unshift({...transfer,number:"RK20261217022",tab:"待入仓",status:state.fourSent?"已寄仓":"待发货",
+    detail:"已出价 ¥"+state.fourEdits.transfer.price+"，"+(state.fourSent?"等待仓库签收。":"请寄往平台仓库。"),
+    payment:"未预付",source:"出售转入",action:state.fourSent?"查看关联出价":"去发货"});
+  }
+  return rows;
+ };
+ directoryItem=function(row){
+  const html=card(row);
+  if(!row.fourItem)return html;
+  const price=row.pending?"参考价":"售价";
+  return html.replace(/<small>共 1 个规格，[^<]+<\/small>/,
+   '<small class="four-current">'+price+' <b>¥'+row.price+'</b> · '+row.stock+' 件</small>');
+ };
+ function editableRow(key){
+  if(!fourActive()||!managementView||!key.startsWith("directory:item:"))return;
+  const id=key.slice("directory:item:".length);
+  const row=directoryRecords().find(item=>item.id===id);
+  if(row?.fourItem||(dirPage==="warehouse"&&["checked","transfer"].includes(id)))return row;
+ }
+ directoryRoute=function(key){
+  if(fourActive()&&dirPage==="goods"&&(key==="directory:ready"||key==="directory:stock")){
+   const stock=key==="directory:stock";
+   const rows=directoryRecords().filter(row=>row.status===(stock?"出售中":"待出价"));
+   return [stock?"在售库存":"入仓未出价","在售管理",rows.length?"选择商品查看详情。":"暂无对应商品。",
+    rows.map(item=>[item.product,item.spec+" × "+item.stock,item.route||"directory:item:"+item.id]),"模拟数据"];
+  }
+  const row=editableRow(key);
+  if(!row)return route(key);
+  const warehouse=dirPage==="warehouse", pending=row.pending;
+  const fields=[["商品",row.product],["规格",row.spec]];
+  if(warehouse){
+   fields.push(["入仓单号",row.number],["状态",row.status]);
+   if(row.id==="transfer"&&!state.fourSent)fields.push(["收货仓","廊坊仓 B 区 2 号收货口"],["入仓数量","1 件"]);
+  }else fields.push([pending?"参考价":"当前售价","¥"+row.price],["库存",row.stock+" 件"]);
+  return [warehouse?"入仓单详情":pending?"商品出价":row.id==="transfer"?"关联出价":"调价 / 管理库存",
+   (warehouse?"仓发管理":"在售管理")+" · "+row.tab,row.detail,fields,"仅模拟操作，不会实际出价或发货。"];
+ };
+ renderRoute=function(key,entry,feedback){
+  draw(key,entry,feedback);
+  const row=editableRow(key);
+  if(!row)return;
+  const actions=node("drawer-actions");
+  actions.hidden=false;
+  function button(label,run){
+   const control=document.createElement("button");
+   control.type="button";control.className="drawer-primary";control.textContent=label;
+   control.onclick=run;
+   actions.append(control);
+  }
+  function refresh(message){
+   renderHome();
+   renderRoute(key,directoryRoute(key),message);
+   closeButton.focus({preventScroll:true});
+  }
+  if(dirPage==="warehouse"){
+   if(row.id==="transfer"&&!state.fourSent)button("模拟确认发货入仓",()=>{
+    state.fourSent=true;
+    refresh("已确认发货，等待仓库签收。");
+   });
+   const tab=goods(row.id==="checked"?checked:transfer).tab;
+   button(row.id==="checked"&&goods(checked).pending?"去出价":"查看关联出价",()=>{
+    fourManageJump("goods",tab,row.id);
+    openRoute(key);
+   });
+   return;
+  }
+  const pending=row.pending;
+  if(row.id==="transfer"&&!pending){
+   button(row.action,()=>fourManageJump("warehouse","待入仓",row.id));
+   return;
+  }
+  if(feedback){
+   button(row.tab==="出售中"?"查看在售商品":"查看已售罄商品",()=>fourManageJump("goods",row.tab,row.id));
+   return;
+  }
+  const form=document.createElement("form");
+  form.className="four-stock-form";
+  form.innerHTML='<label>'+(pending?"出价":"售价")+'（元）<input name="price" inputmode="decimal" type="number" step="0.01" min="0.01" required></label>'+
+   (pending?'':'<label>库存（件）<input name="stock" inputmode="numeric" type="number" min="0" step="1" required></label>')+
+   '<button type="submit" class="drawer-primary">'+(pending?"确认出价":"保存修改")+'</button>';
+  form.elements.price.value=String(row.price).replace(/[¥￥,]/g,"");
+  if(!pending)form.elements.stock.value=row.stock;
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const price=form.elements.price.valueAsNumber,stock=pending?row.stock:form.elements.stock.valueAsNumber;
+   state.fourEdits??={};
+   state.fourEdits[row.id]={price,stock};
+   if(row.signal&&(!stock||(opportunityCards[row.signal].type==='pricing'&&row.price!==price)))state.opportunities.delete(row.signal);
+   refresh(pending?row.id==="transfer"?"已出价，请继续发货入仓。":"已出价，商品已进入出售中。":
+     "修改已保存，售价 ¥"+price+"，库存 "+stock+" 件。");
+  };
+  actions.append(form);
+ };
+ return countManaged;
+})();
+
+
 node("seller-score-value").textContent = experienceScore + " 分";
 renderTradeData();
 installTaskGuide();
-setPreviewMode("demo");
+setPreviewMode("four");
 </script>
 </body>
 </html>
