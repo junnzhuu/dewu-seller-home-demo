@@ -987,6 +987,10 @@ body{background:#f3f5f7}
 [data-layout="top"] .process-metrics .data-point{min-height:54px;padding:3px 0 7px;gap:2px}
 [data-layout="top"] .process-metrics .data-point+.data-point::before{top:11px;bottom:15px}
 [data-layout="top"] .process-metrics .data-point strong{font-weight:650;color:var(--ink)}
+[data-layout="top"] .process-metrics .has-pending strong{position:relative;padding-inline:6px}
+[data-layout="top"] .process-metrics .has-pending strong::after{
+ content:"";position:absolute;right:0;top:0;width:5px;height:5px;border-radius:50%;background:var(--notice)
+}
 [data-layout="top"] .process-metrics .data-point>span{display:inline-flex;align-items:center;gap:5px}
 [data-layout="top"] .process-metrics .data-point>span::after{
  content:"";width:5px;height:5px;border:solid #a4a7b4;border-width:1.25px 1.25px 0 0;transform:rotate(45deg)
@@ -1132,6 +1136,8 @@ body{background:#f3f5f7}
 .directory .dir-footer small{margin-left:auto;color:var(--quiet);font-size:12px;font-weight:400;display:flex;align-items:center;gap:4px}
 .directory .dir-footer small svg{stroke:currentColor;width:16px}
 .directory .dir-empty{background:white;font-size:13px;color:var(--quiet);text-align:center;padding:60px 10px}
+.directory .dir-summary{display:flex;align-items:center;justify-content:space-between;padding:9px var(--pad);color:var(--quiet);font-size:11px;background:#f3fbfb}
+.directory .dir-summary b{color:var(--ink);font-size:12px;font-weight:600}
 @container(max-width:355px){
  #manager.directory .manage-filters{padding:0 5px}
  .directory .management-filter{font-size:13px;padding-inline:6px}
@@ -2537,6 +2543,10 @@ function processRecords(domain) {
   addTasks("after-sale");
   addSamples("已完成",24,0,"订单号 2026120800","这笔订单已完成交易。");
   addSamples("已关闭",1,24,"订单号 2026120800","这笔订单已关闭，无需发货。");
+  if(topLayout()){
+   addSamples("已发货",3,25,"订单号 2026120800","订单已发货。");
+   addSamples("交易失败",2,32,"订单号 2026120800","这笔订单交易失败。");
+  }
  } else if (domain === "warehouse") {
   addTasks("inbound");
   addSamples("查验中",2,12,"入仓单 RK20261211","仓库已签收，正在查验商品。");
@@ -2603,6 +2613,22 @@ shortcuts.addEventListener("click",event=>{
 viewTabs.innerHTML=viewKeys.map(key=>
  `<button type="button" class="process-link" role="tab" id="pv-${key}" data-view-tab="${key}" aria-controls="process-data">${processViews[key].name}管理</button>`
 ).join("");
+// Totals in the two reference screenshots include more records than the interactive samples.
+// Keep the displayed snapshot and the drill-down totals in sync as samples change state.
+function topCounts(domain){
+ const sample=scenarios[choice];
+ if(domain==="orders"){
+  const shipped=sample.orders.filter(id=>sampleOrders[id].type==="shipment"&&!state.orders.has(id)).length;
+  return {"待发货":choice==="fulfill"?80-shipped:0,"已发货":2439+shipped,"交易成功":4812,"交易失败":9709};
+ }
+ if(domain==="goods"){
+  const pending=activeInventory()["awaiting-bid"].length;
+  const listed=sample.inventory["awaiting-bid"].length-pending;
+  return {"30天未动销":156,"无法动销":choice==="fulfill"?12:0,
+   "入仓未出价":choice==="fulfill"?1066-listed:pending,"在售库存":180+listed};
+ }
+ return {};
+}
 function renderProcess(){
  const metrics=node("process-metrics");
  if(entryLayout()){
@@ -2621,6 +2647,10 @@ function renderProcess(){
    {status:"待发货",count:ordersFor("shipment").length,domain:"orders"},
    {status:"待售后",count:ordersFor("after-sale").length,route:"after-sale"}
   ];
+ }else if(topLayout()&&currentView!=="warehouse"){
+  points=Object.entries(topCounts(currentView)).map(([status,count])=>({
+   status,count,domain:currentView,actionable:false
+  }));
  }else{
   const rows=processRecords(currentView);
   points=statuses.map(status=>({
@@ -2632,7 +2662,8 @@ function renderProcess(){
  metrics.innerHTML=points.map(({status,count,domain,route,actionable=count>0})=>{
   const target=route?`data-route="${route}" aria-haspopup="dialog"`:`data-manager="${domain}" data-filter="${status}"`;
   const prefix=domain?processViews[domain].name+"，":"";
-  return `<button type="button" class="data-point${actionable?" actionable":""}" ${target} aria-label="${prefix}${status} ${count}，查看明细"><strong>${count}</strong><span>${status}</span></button>`;
+  const dot=topLayout()&&domain==="orders"&&status==="待发货"&&count>0;
+  return `<button type="button" class="data-point${actionable?" actionable":""}${dot?" has-pending":""}" ${target} aria-label="${prefix}${status} ${count}，查看明细"><strong>${count}</strong><span>${status}</span></button>`;
  }).join("");
  if(independentLayout()){
   processWindow.setAttribute("aria-label","待出价、待发货、待售后");
@@ -2822,7 +2853,7 @@ let dirPage, dirOptions;
 // The incoming status and the rows must resolve to the same directory tab.
 function directoryTab(page,status){
  if(page==="warehouse")return status==="已上架"?"已入仓":"待入仓";
- if(page==="goods")return status==="待出价"?"待处理":"出售中";
+ if(page==="goods")return status==="待出价"||status==="入仓未出价"?"待处理":"出售中";
  return ({已完成:"交易成功",已关闭:"交易关闭"})[status]||status;
 }
 function startDirectory(page,status) {
@@ -2830,6 +2861,7 @@ function startDirectory(page,status) {
  node("manage-filters").replaceChildren();
  managementFilter=status?directoryTab(page,status):dirPages[page].initial;
  dirOptions={};
+ if(topLayout()&&page==="goods"&&Object.hasOwn(topCounts(page),status))dirOptions.metric=status;
  if(status && (page==="warehouse" || status==="待出价"))dirOptions.status=status;
  dirQuery.value="";
  dirSearch.hidden=true;
@@ -2843,6 +2875,12 @@ function directoryRecords(){
    const slow=["goods-006","goods-007","goods-008","goods-009"].includes(row.id);
    return {stock:1,tag:"转赠",...row,slow,tab:directoryTab(dirPage,row.status)};
   });
+  if(topLayout()){
+   for(const id of activeInventory().unsellable){
+    const [tag,label]=inventoryRows[id], [product,spec]=label.split(" · ");
+    live.push({id,tag,product,spec,status:"无法动销",tab:"出售中",number:"商品编号 SP120",image:"shoe",stock:1,detail:label+" · "+tag});
+   }
+  }
   for(const id of rankedOpportunities()){
    const offer=opportunityCards[id];
    if(offer.type!=="restock")continue;
@@ -2891,8 +2929,10 @@ function renderDirectory(reset){
  node("dir-service").hidden=managementView!=="orders";
  const tabBar=node("manage-filters");
  const previousOffset=tabBar.querySelector(".dir-tabs")?.scrollLeft||0;
- tabBar.innerHTML=`<div class="dir-tabs">${page.tabs.map(tab=>{
-  const n=forTab(tab).length;
+ const tabs=topLayout()&&dirPage==="orders"?[...page.tabs,"交易失败"]:page.tabs;
+ const totals=topLayout()?topCounts(dirPage):{};
+ tabBar.innerHTML=`<div class="dir-tabs">${tabs.map(tab=>{
+  const n=totals[tab==="待处理"?"入仓未出价":tab]??forTab(tab).length;
   const badge=(tab==="待处理"||tab==="待发货")&&n?`<sup>${n}</sup>`:warehouse&&n?'<i class="dir-dot"></i>':"";
   return `<button class="management-filter" type="button" data-status="${tab}" aria-pressed="${tab===managementFilter}">${tab}${badge}</button>`;
  }).join("")}</div>`+(dirPage==="goods"?dirPicker("tag","筛选",["转赠","官方改地址"],true):"");
@@ -2923,20 +2963,30 @@ function renderDirectory(reset){
 }
 function boardMetrics(rows){
  const onSale=rows.filter(row=>row.tab==="出售中");
+ const totals=topLayout()?topCounts("goods"):{};
  return [
   ["30天未动销",onSale.filter(row=>row.slow).length,"directory:slow"],
   ["无法动销",activeInventory().unsellable.length,"unsellable"],
   ["入仓未出价",rows.filter(row=>row.status==="待出价").length,"awaiting-bid"],
   ["在售库存",stockTotal(onSale),"directory:stock"]
- ];
+ ].map(([label,n,route])=>[label,totals[label]??n,route]);
 }
 function dirBoard(rows){
  return `<section class="dir-overview"><button type="button" class="dir-board" data-route="directory:overview">出售看板 ${dirIcon("arrow")}</button>
- <div class="dir-stats">${boardMetrics(rows).map(([label,count,route])=>`<button type="button" data-route="${route}"><b>${count}</b>${label}</button>`).join("")}</div></section>`;
+ <div class="dir-stats">${boardMetrics(rows).map(([label,count,route])=>`<button type="button" ${topLayout()?`data-board-metric="${label}"`:`data-route="${route}"`}><b>${count}</b>${label}</button>`).join("")}</div></section>`;
+}
+function matchesGoodsMetric(row){
+ switch(dirOptions.metric){
+  case "30天未动销":return row.slow;
+  case "无法动销":return row.status==="无法动销";
+  case "入仓未出价":return row.status==="待出价";
+  case "在售库存":return row.status==="出售中"&&row.stock>0;
+  default:return true;
+ }
 }
 function dirList(rows){
  const query=dirQuery.value.trim().toLowerCase();
- const filtered=rows.filter(row=>row.tab===managementFilter&&
+ const filtered=rows.filter(row=>row.tab===managementFilter&&matchesGoodsMetric(row)&&
   (!dirOptions.late||row.due<=0)&&
   ["status","kind","payment","source","tag"].every(key=>!dirOptions[key]||row[key]===dirOptions[key])&&
   (!query||[row.product,row.spec,row.number,row.sku,row.status].join(" ").toLowerCase().includes(query)));
@@ -2950,9 +3000,14 @@ function dirList(rows){
  return filtered;
 }
 function renderDirectoryFeed(rows,reset=true) {
- const board=dirPage==="goods"&&managementFilter==="出售中"&&!dirQuery.value?dirBoard(rows):"";
+ const board=dirPage==="goods"&&managementFilter==="出售中"&&!dirOptions.metric&&!dirQuery.value?dirBoard(rows):"";
+ const label=dirOptions.metric||managementFilter;
+ const count=topLayout()?topCounts(dirPage)[label]:undefined;
+ const unit=dirPage==="orders"?" 单":label==="在售库存"?" 件":"";
+ const summary=count===undefined?"":`<div class="dir-summary"><b>${label} ${count}${unit}</b>仅展示示例明细</div>`;
  const cards=dirList(rows).map(directoryItem).join("");
- managerFeed.innerHTML=board+(cards||`<div class="dir-empty">${dirQuery.value||Object.values(dirOptions).some(Boolean)?"没有符合条件的记录":"暂无"+managementFilter+"记录"}</div>`);
+ const empty=count?"暂无符合条件的示例明细":dirQuery.value||Object.values(dirOptions).some(Boolean)?"没有符合条件的记录":"暂无"+managementFilter+"记录";
+ managerFeed.innerHTML=board+summary+(cards||`<div class="dir-empty">${empty}</div>`);
  if(reset)managerFeed.scrollTop=0;
 }
 function directoryItem(row){
@@ -2962,7 +3017,8 @@ function directoryItem(row){
  let head,info,foot;
  if(dirPage==="goods"){
   const selling=row.tab==="出售中";
-  head=`<span class="dir-tag">${row.tag}</span><span>${selling?"正在出售":row.status}</span>`;
+  const status=dirOptions.metric==="入仓未出价"?"入仓未出价":selling&&row.status==="出售中"?"正在出售":row.status;
+  head=`<span class="dir-tag">${row.tag}</span><span>${status}</span>`;
   info=`<strong>${row.product}</strong><span>${row.spec} × ${row.stock}</span><span>货号: ${row.number.split(" ").pop()}</span>`;
   foot=`<div class="dir-actions"><small>共 1 个规格，${row.stock} 个商品库存</small><button class="primary" type="button" data-route="${route}">${row.action||"管理库存"}</button></div>`;
  }else if(dirPage==="orders"){
@@ -3027,6 +3083,8 @@ dirQuery.addEventListener("keydown",event=>{
  if(event.key==="Enter")dirQuery.blur();
 });
 manager.addEventListener("click",event=>{
+ const metric=event.target.closest("[data-board-metric]");
+ if(metric){startDirectory("goods",metric.dataset.boardMetric);renderDirectory(true)}
  const page=event.target.closest("[data-dir-page]");
  if(page){startDirectory(page.dataset.dirPage);renderDirectory(true)}
  if(event.target.closest(".dir-timeout")){dirOptions.late=!dirOptions.late;renderDirectory(true)}
