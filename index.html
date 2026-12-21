@@ -3129,12 +3129,12 @@ function startDirectory(page,status) {
 }
 // The three lists use the same pending tasks and actions as the home counters.
 // Extra read-only examples illustrate the warehouse notices and past sales.
-function directoryRecords(){
- const records=processRecords(managementView);
- if(dirPage==="goods"){
+function directoryRecords(page=dirPage){
+ const records=processRecords(page);
+ if(page==="goods"){
   const live=records.filter(row=>row.status!=="仓库中").map(row=>{
    const slow=["goods-006","goods-007","goods-008","goods-009"].includes(row.id);
-   return {stock:1,tag:"转赠",...row,slow,tab:directoryTab(dirPage,row.status)};
+   return {stock:1,tag:"转赠",...row,slow,tab:directoryTab(page,row.status)};
   });
   if(topLayout()){
    for(const id of activeInventory().unsellable){
@@ -3150,16 +3150,16 @@ function directoryRecords(){
   }
   return live;
  }
- if(dirPage==="outbound")return [
+ if(page==="outbound")return [
   {id:"out-1",tab:"待出仓",number:"CK20261210001",product:"休闲板鞋",spec:"42 码 × 1",image:"shoe",status:"等待出仓",detail:"已提交取回申请，等待仓库发货。"},
   {id:"out-2",tab:"已出仓",number:"CK20261209002",product:"运动智能手环",spec:"白色 × 1",image:"watch",status:"已出仓",detail:"商品已从仓库寄出。"}
  ];
- if(dirPage==="warehouse"){
+ if(page==="warehouse"){
   const received=[
    "商品质检有瑕疵，平台处理中，您的货物将会自动退回",
    "商品正在发往质检不通过货架。请您耐心等待 2-24h 后可操作转 95 分 / 立即变现 / 焕新分销 / 取回等动作"
   ].map((detail,i)=>({id:"received-"+i,number:"JS20261216000"+(i+1),tab:"待入仓",status:"平台已收货",product:"Nike 男女同款儿童运动鞋",sku:"AH8396-201",spec:"36 × 1",image:"runner",detail}));
-  return received.concat(records.map(row=>({...row,tab:directoryTab(dirPage,row.status),number:row.number.replace(/^入仓单 /,"")}))).map((row,i)=>({
+  return received.concat(records.map(row=>({...row,tab:directoryTab(page,row.status),number:row.number.replace(/^入仓单 /,"")}))).map((row,i)=>({
    ...row,source:i%3===2?"出售转入":"主动入仓",payment:i%3===1?"已预付":"未预付"
   }));
  }
@@ -3167,7 +3167,7 @@ function directoryRecords(){
  const pricing={"ship-shoe":[999,"989.72"],"ship-tshirt":[599,"589.72"],"ship-hat":[199,"193.20"],"ship-bag":[329,"320.40"],"ship-coat":[699,"682.30"],"ship-jacket":[469,"458.60"]};
  return records.map(row=>{
   const [price,income]=pricing[row.id]||[399,"390.60"];
-  const tab=directoryTab(dirPage,row.status);
+  const tab=directoryTab(page,row.status);
   const kind=tab==="退款中"?"售后":row.id==="ship-bag"?"闪电直发":"现货";
   return {...row,tab,price,income,kind,sku:row.number.split(" ").pop().slice(-6),
    due:sampleOrders[row.id]?.due,number:row.number.replace(/^订单号 /,"")};
@@ -5006,14 +5006,13 @@ function fourPaint(view){
  const rows={todo:view.key.slice(0,3),goods,orders:relevant('shipment','after-sale'),warehouse:inbound};
  const a=(manager,filter='')=>'data-fmanage="'+manager+'" data-ffilter="'+filter+'"';
  const t=tab=>'data-ftodo="'+tab+'"';
- const o=id=>{const found=goods.find(g=>g.id===id);return [found?.count||0,found?'data-route="'+found.route+'"':t('opp')]};
- const orders=processRecords('orders');
+ const orders=directoryRecords('orders');
  const m=(k)=>ordersFor(k).length;
  const r=(k)=>relevant(k)[0]?.route||'tasks:'+k;
  const stats={
   todo:[['重要待办',view.key.length,t('key')],['售前准备',view.pre.length,t('pre')],['售后结算',view.post.length,t('post')],['成交机会',view.opp.length,t('opp')]],
-  goods:[['在售库存',pending.stock,a('goods','在售库存')],['待响应',...o('respond')],['待补货',...o('restock')],['建议调价',...o('pricing')]],
-  orders:[['待发货',m('shipment'),a('orders','待发货')],['待审退款',m('after-sale'),'data-route="'+r('after-sale')+'"'],['已发货',viewCount(orders,'已发货'),a('orders','已发货')],['交易成功',viewCount(orders,'已完成'),a('orders','交易成功')]],
+  goods:pending.metrics.map(([label,count])=>[label,count,a('goods',label)]),
+  orders:['待发货','已发货','交易成功','交易关闭'].map(label=>[label,orders.filter(row=>row.tab===label).length,a('orders',label)]),
   warehouse:[['待发货入仓',m('inbound')+pending.shipping,a('warehouse','待发货')],['待处理瑕疵',m('defect'),'data-route="'+r('defect')+'"'],['入仓待出价',pending.ready,a('goods','入仓未出价')]]
  };
  const link={todo:'查看全部待办',goods:'进入在售管理',orders:'进入订单管理',warehouse:'进入仓发管理'};
@@ -5323,12 +5322,12 @@ const fourManageCounts=(()=>{
   });
  }
  function countManaged(){
-  const rows=customRows().concat(stockRows(processRecords("goods")));
+  const rows=directoryRecords("goods");
   const selling=rows.filter(row=>row.status==="出售中");
-  const stock=selling.reduce((n,row)=>n+(row.stock??1),0);
-  const ready=rows.filter(row=>row.status==="待出价").length;
-  const shipping=rows.filter(row=>row.status==="待发货入仓").length;
-  return {stock,ready,shipping,selling};
+  const metrics=boardMetrics(rows);
+  const totals=Object.fromEntries(metrics);
+  const shipping=viewCount(rows,"待发货入仓");
+  return {stock:totals["在售库存"],ready:totals["入仓未出价"],shipping,selling,metrics};
  }
  const originalStart=startDirectory, originalMetrics=boardMetrics, originalFeed=renderDirectoryFeed;
  startDirectory=function(page,status){
@@ -5354,11 +5353,11 @@ const fourManageCounts=(()=>{
   };
   managerFeed.prepend(filter);
  };
- directoryRecords=function(){
-  const rows=getRows();
+ directoryRecords=function(page=dirPage){
+  const rows=getRows(page);
   if(!fourActive())return rows;
-  if(dirPage==="goods")return customRows().concat(stockRows(rows));
-  if(dirPage==="warehouse"){
+  if(page==="goods")return customRows().concat(stockRows(rows));
+  if(page==="warehouse"){
    const priced=goods(checked);
    rows.unshift({...checked,number:"RK20261217021",tab:"已入仓",status:!priced.pending?"已出价":"查验通过，待出价",
     detail:!priced.pending?"已出价 ¥"+priced.price+"，可进入在售管理查看。":"商品已通过查验，完成出价后可参与匹配。",
