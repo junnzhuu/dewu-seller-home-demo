@@ -1944,6 +1944,32 @@ button:active{filter:brightness(.97)}
 
 #tech-notes h2 #tech-kind{margin-left:10px;font-size:12px;font-weight:400;color:#617380}
 </style>
+<style>
+/* The upper row switches business areas. The lower row switches task lists. */
+#presentation.split-todos #fs-tab-todo[aria-selected=true]{color:#006e72;font-weight:700}
+#presentation.split-todos #fs-tab-todo[aria-selected=true]:after{width:26px;left:calc(50% - 13px)}
+.split-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:9px 14px 6px}
+#presentation.split-todos .split-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 0;min-height:42px;line-height:16px;font-size:12px;font-weight:450;color:#616575;border-radius:5px;background:#f6f7f9;white-space:nowrap}
+#presentation.split-todos .split-tabs button b{font:600 18px/22px Arial,sans-serif;color:#171921}
+#presentation.split-todos .split-tabs button[aria-selected=true]{box-shadow:inset 0 0 0 1px #4acbcd;color:#006f73;background:#e4f9f8;font-weight:650}
+#presentation.split-todos .split-tabs button[aria-selected=true] b{color:inherit}
+#presentation.split-todos .split-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:-3px;width:6px;height:6px;background:#e4f9f8;border:solid #4acbcd;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#presentation.split-todos #split-list .fs-all{color:#00777c}
+#presentation.split-todos #tech-switch{white-space:nowrap}
+#tech-versions{width:180px}
+#tech-versions button:not([aria-pressed=true]) svg{display:none}
+#presentation.split-todos .tech-tabs button:first-child[aria-pressed=true]{background:#d9f5f4;color:#006b70}
+#presentation.split-todos .tech-tab-note strong{font-weight:650;color:#00797c}
+@container (max-width:360px){
+ .split-tabs{margin-inline:9px;gap:4px}
+ #presentation.split-todos .split-tabs button{font-size:11.5px}
+}
+@media(max-width:720px){
+ #presentation.split-todos .tech-title .tech-tag{display:none}
+ #presentation.split-todos .split-tabs button{min-height:44px}
+}
+@media(max-width:365px){#presentation .mode-switch button{flex:1;padding-inline:6px}}
+</style>
 </head>
 <body>
 <main class="shell" id="presentation" data-mode="four" data-edition="meeting">
@@ -1953,6 +1979,7 @@ button:active{filter:brightness(.97)}
   <div class="preview-heading">
    <h1>个卖中心首页</h1>
    <div class="mode-switch" id="mode-switch" role="group" aria-label="页面版本">
+    <button type="button" data-mode-choice="split" aria-pressed="false">二级 Tab 版</button>
     <button type="button" data-mode-choice="tech" aria-pressed="false">研发预评审</button>
     <button type="button" data-mode-choice="four" aria-pressed="true">四 Tab 版</button><button type="button" data-mode-choice="demo" aria-pressed="false">原演示版</button>
     <button type="button" data-mode-choice="review" aria-pressed="false">评审初稿</button>
@@ -2153,7 +2180,7 @@ button:active{filter:brightness(.97)}
 <header class="tech-ui tech-head">
  <div class="tech-title">
   <h1>个卖首页改版</h1>
-  <button id="tech-switch" class="tech-switch" aria-expanded="false" aria-controls="tech-versions">研发预评审<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+  <button id="tech-switch" class="tech-switch" aria-expanded="false" aria-controls="tech-versions"><span id="review-variant">研发预评审</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
  </div>
  <div class="tech-actions">
   <span class="tech-mock">点击标题定位模块　·　数据为模拟</span>
@@ -2162,6 +2189,7 @@ button:active{filter:brightness(.97)}
   <button id="tech-reset" title="重置到初始场景" aria-label="重置演示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.3 10.3A8.2 8.2 0 1 1 5.5 17"/></svg><span>重置</span></button>
  </div>
  <div class="tech-pop" id="tech-versions" role="group" aria-label="切换演示版本" hidden>
+  <button data-version="split" aria-pressed="false">待办二级 Tab 版<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 8 4 4 8-8"/></svg></button>
   <button data-version="tech" aria-pressed="true">研发预评审<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 8 4 4 8-8"/></svg></button>
   <button data-version="four">四 Tab 版</button>
   <button data-version="demo">原演示版</button>
@@ -3509,6 +3537,9 @@ function dirPicker(key,placeholder,options,compact=false){
   <select data-picker="${key}" aria-label="${placeholder}"><option value="">全部${placeholder==="排序"?"（默认排序）":""}</option>${options.map(o=>`<option${o===current?' selected':''}>${o}</option>`).join("")}</select>
  </label>`;
 }
+function splitGoodsQueue(){
+ return splitMode()&&dirPage==="goods"&&managementFilter==="待处理";
+}
 function renderDirectory(reset){
  const page=dirPages[dirPage], warehouse=managementView==="warehouse";
  const rows=directoryRecords();
@@ -3518,8 +3549,21 @@ function renderDirectory(reset){
   `<span class="dir-switch">${["warehouse","outbound"].map(key=>`<button type="button" data-dir-page="${key}" aria-pressed="${key===dirPage}">${dirPages[key].title}</button>`).join("")}</span>`:page.title;
  node("dir-service").hidden=managementView!=="orders";
  const tabBar=node("manage-filters");
+ tabBar.hidden=splitGoodsQueue();
+ if(tabBar.hidden){
+  const transfer=dirOptions.related==="transfer";
+  const item=transfer&&rows.find(r=>r.id==="transfer");
+  node("manage-title").textContent=item?item.status:"入仓未出价";
+  tabBar.replaceChildren();
+  node("dir-filters").replaceChildren();
+  dirFooter.hidden=true;
+  dirFooter.replaceChildren();
+  renderDirectoryFeed(rows,reset);
+  return;
+ }
  const previousOffset=tabBar.querySelector(".dir-tabs")?.scrollLeft||0;
- const tabs=topLayout()&&dirPage==="orders"?[...page.tabs,"交易失败"]:page.tabs;
+ const tabs=splitMode()&&dirPage==="goods"?page.tabs.filter(tab=>tab!=="待处理"):
+  topLayout()&&dirPage==="orders"?[...page.tabs,"交易失败"]:page.tabs;
  const totals=topLayout()?topCounts(dirPage):{};
  tabBar.innerHTML=`<div class="dir-tabs">${tabs.map(tab=>{
   const n=totals[tab==="待处理"?"入仓未出价":tab]??forTab(tab).length;
@@ -3536,7 +3580,7 @@ function renderDirectory(reset){
   processViews[dirPage].statuses.filter(s=>directoryTab(dirPage,s)===managementFilter)) : "";
  if(dirPage==="goods"&&statusPicker)filters=`<div class="dir-filterbar">${statusPicker}</div>`;
  if(dirPage==="warehouse"){
-  filters=`<button type="button" class="dir-alert" data-route="defect">${dirIcon("notice")}需要批量处理质检瑕疵商品？<span>去处理 ${dirIcon("arrow")}</span></button>
+  filters=`<button type="button" class="dir-alert" data-route="${splitMode()?'v5:defect':'defect'}">${dirIcon("notice")}需要批量处理质检瑕疵商品？<span>去处理 ${dirIcon("arrow")}</span></button>
   <div class="dir-filterbar">${statusPicker}${dirPicker("payment","预付款状态",["已预付","未预付"])}${dirPicker("source","单据来源",["主动入仓","出售转入"])}</div>`;
  }
  if(dirPage==="orders"){
@@ -3577,6 +3621,7 @@ function matchesGoodsMetric(row){
 function dirList(rows){
  const query=dirQuery.value.trim().toLowerCase();
  const filtered=rows.filter(row=>row.tab===managementFilter&&matchesGoodsMetric(row)&&
+  (!splitGoodsQueue()||(dirOptions.related?row.id===dirOptions.related:row.status==="待出价"))&&
   (!dirOptions.late||row.due<=0)&&
   ["status","kind","payment","source","tag"].every(key=>!dirOptions[key]||row[key]===dirOptions[key])&&
   (!query||[row.product,row.spec,row.number,row.sku,row.status].join(" ").toLowerCase().includes(query)));
@@ -3596,7 +3641,7 @@ function renderDirectoryFeed(rows,reset=true) {
  const unit=dirPage==="orders"?" 单":label==="在售库存"?" 件":"";
  const summary=count===undefined?"":`<div class="dir-summary"><b>${label} ${count}${unit}</b>仅展示示例明细</div>`;
  const cards=dirList(rows).map(directoryItem).join("");
- const empty=count?"暂无符合条件的示例明细":dirQuery.value||Object.values(dirOptions).some(Boolean)?"没有符合条件的记录":"暂无"+managementFilter+"记录";
+ const empty=splitGoodsQueue()&&!dirQuery.value?"暂无入仓未出价的商品":count?"暂无符合条件的示例明细":dirQuery.value||Object.values(dirOptions).some(Boolean)?"没有符合条件的记录":"暂无"+managementFilter+"记录";
  managerFeed.innerHTML=board+summary+(cards||`<div class="dir-empty">${empty}</div>`);
  if(reset)managerFeed.scrollTop=0;
 }
@@ -3673,8 +3718,14 @@ dirQuery.addEventListener("keydown",event=>{
  if(event.key==="Enter")dirQuery.blur();
 });
 manager.addEventListener("click",event=>{
+ if(splitMode()&&event.target.closest('.dir-alert[data-route="v5:defect"]'))leaveManager(false);
  const metric=event.target.closest("[data-board-metric]");
- if(metric){startDirectory("goods",metric.dataset.boardMetric);renderDirectory(true)}
+ if(metric){
+  startDirectory("goods",metric.dataset.boardMetric);
+  if(splitGoodsQueue())dirOptions.fromBoard=true;
+  renderDirectory(true);
+  if(splitGoodsQueue())node("manage-back").focus({preventScroll:true});
+ }
  const page=event.target.closest("[data-dir-page]");
  if(page){startDirectory(page.dataset.dirPage);renderDirectory(true)}
  if(event.target.closest(".dir-timeout")){dirOptions.late=!dirOptions.late;renderDirectory(true)}
@@ -3708,6 +3759,12 @@ function showManager(origin,fromTask=false){
 }
 function leaveManager(restore=true){
  if(manager.hidden)return;
+ if(restore&&manager.classList.contains("directory")&&splitGoodsQueue()&&dirOptions.fromBoard){
+  startDirectory("goods");
+  renderDirectory(true);
+  managerFeed.querySelector('[data-board-metric="入仓未出价"]')?.focus({preventScroll:true});
+  return;
+ }
  closeDrawer(false);
  manager.hidden=true;
  managerFeed.replaceChildren();
@@ -4412,7 +4469,7 @@ function switchScenario(key,keepOptions=false) {
  closeDrawer(false);
  choice = key;
  state = createState(key);
- if(fourActive())fourSeed(key);
+ if(fourActive()){splitTab=null;fourSeed(key)}
  acknowledgedNotices.clear();
  noticeCategory = "全部";
  noticeUnreadOnly = false;
@@ -4704,7 +4761,13 @@ function meetingView(){
   for(const id of group)remaining.delete(id);
   if(group.length)opp.push(meetingOpportunity(type,group));
  }
- return {tasks,opp,pre:tasks.filter(t=>t.tab==="pre"),post:tasks.filter(t=>t.tab==="post"),
+ const pre=tasks.filter(t=>t.tab==='pre');
+ if(splitMode()&&choice==='fulfill'&&!state.fourEdits?.transfer){
+  pre.splice(2,0,{id:'confirm-price',tab:'pre',ids:[],custom:true,icon:'🏷️',
+   title:'1 件商品待确认出价',note:'户外斜挎包 · 确认出价后需发货入仓',art:fsImg('bag'),
+   action:'去确认',route:'split-transfer',act:'data-route="split-transfer"'});
+ }
+ return {tasks,opp,pre,post:tasks.filter(t=>t.tab==="post"),
   key:[...important,...opp.filter(t=>t.tier)],featured:important.slice(0,3)};
 }
 function completeV5(ids){
@@ -5012,7 +5075,8 @@ const v5Detail=(()=>{
   const ship=type==='shipment',defect=type==='defect',n=shown.length;
   const earliest=n?shown.map(id=>sampleOrders[id]).sort((a,b)=>a.due-b.due)[0].deadline:'';
   const tabs=ship?['待买家付款','待发货','已发货','交易成功','交易关闭']:['待处理','出售中','已售罄','已取消'];
-  const cat=ship?'订单管理':'在售管理';
+  const directList=splitMode()&&!ship;
+  const cat=directList?(defect?'瑕疵商品处理':'待缴纳'+(bondNames[type]||'保证金')):ship?'订单管理':'在售管理';
   let filters,hint,bar,empty;
   if(ship){
    filters=`<div class="p2-filters">${picker('sort',['排序','时限从短到长','时限从长到短'],sort)}${picker('sale',['出售类型','现货','闪电直发'],sale)}${button('发货超时','late','','warn')}</div>`;
@@ -5033,8 +5097,8 @@ const v5Detail=(()=>{
    bar=button('批量处理','pay','','',!n)+button('一键支付','pay-all','','',!n);
   }
   root.innerHTML=`<header class="p2-nav"><button data-vact="back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><span class="title">${cat}</span><span></span></header>
-   <nav class="p2-tabs">${tabs.map(t=>tab(t,t===(ship?'待发货':'待处理'),t,t==='待发货'?`<i class="n">${ordersFor('shipment').length}</i>`:'')).join('')}</nav>
-   ${ship?'':`<nav class="subtabs">${tab('待支付',isPay(),'待支付')}${tab('待发货入仓',false,'待发货入仓')}${tab('瑕疵待处理',defect,'瑕疵待处理','<i class="n">'+ordersFor('defect').length+'</i>')}${tab('待出价',false,'待出价')}</nav>`}
+   ${directList?'':`<nav class="p2-tabs">${tabs.map(t=>tab(t,t===(ship?'待发货':'待处理'),t,t==='待发货'?`<i class="n">${ordersFor('shipment').length}</i>`:'')).join('')}</nav>`}
+   ${ship||directList?'':`<nav class="subtabs">${tab('待支付',isPay(),'待支付')}${tab('待发货入仓',false,'待发货入仓')}${tab('瑕疵待处理',defect,'瑕疵待处理','<i class="n">'+ordersFor('defect').length+'</i>')}${tab('待出价',false,'待出价')}</nav>`}
    <div class="p2-scroll">${filters}${feedback?`<div role="status" class="notice-ok">${feedback}</div>`:''}
    ${n?`<div class="hintbar">${hint}</div><div>${shown.map(item).join('')}</div>`:`<p class="blank">${empty}</p>`}</div>
    <footer class="p2-bar">${bar}</footer>`;
@@ -5054,7 +5118,8 @@ const v5Detail=(()=>{
   root.hidden=true; root.replaceChildren(); type=null;
   screenScroll.inert=bottomNav.hidden=!todoCenter.hidden;
   todoCenter.inert=false;
-  (origin?.isConnected?origin:todoCenter.hidden?screenScroll:todoFeed).focus({preventScroll:true});
+  const fallback=splitMode()&&fsChosen==='todo'&&todoCenter.hidden?node('split-'+splitTab):null;
+  (origin?.isConnected?origin:fallback||(todoCenter.hidden?screenScroll:todoFeed)).focus({preventScroll:true});
  }
  function dismiss(){
   root.querySelector('.detail-mask')?.remove();
@@ -5151,7 +5216,10 @@ function inDemoMode(){
  return node("presentation").dataset.mode==="demo";
 }
 function setPreviewMode(version){
- const tech=version==='tech',mode=tech?'four':version;
+ const split=version==='split',tech=version==='tech'||split,mode=tech?'four':version;
+ node('presentation').classList.toggle('split-todos',split);
+ node('review-variant').innerHTML=split?'<span class="tech-tag">研发预评审 · </span>二级 Tab 版':'研发预评审';
+ for(const b of node('tech-versions').querySelectorAll('[data-version]'))b.setAttribute('aria-pressed',String(b.dataset.version===version));
  shopping.close(false);
  walkthrough.present(tech);
  if(compactScreen.matches && mode==="four")showOptions(false);
@@ -5173,7 +5241,7 @@ function setPreviewMode(version){
  optionsPanel.scrollTop=0;
  sizePresentation();
  const url=new URL(location.href);
- if(version==='tech'||url.searchParams.has('view')||reviewFile){
+ if(tech||url.searchParams.has('view')||reviewFile){
   url.searchParams.set('view',version);
   if(url.href!==location.href&&url.protocol.startsWith('http'))history.replaceState(history.state,'',url);
  }
@@ -5192,6 +5260,38 @@ const fsHome=node('fs-body'), fsTabs=node('fs-tabs'), fsModule=node('opportunity
 const fsTitles={todo:'经营待办',goods:'在售商品',orders:'订单管理',warehouse:'仓发管理'};
 const fsSellerSwitch=sellerSwitch.innerHTML;
 let fsChosen='todo',fsFigures=true,fsFrequent=true,fsChild=false,fsBack=null;
+// One selection per seller scenario. A refresh never overrides a manual selection.
+let splitTab=null;
+function splitMode(){return node('presentation').classList.contains('split-todos')}
+function splitSelect(key){
+ if(!splitMode()||!Object.hasOwn(todoLabels,key))return;
+ splitTab=key;
+ fourPick('todo');
+ node('split-'+key).focus({preventScroll:true});
+}
+function splitMarkup(view,rows){
+ const tabs=Object.entries(todoLabels).map(([key,label])=>{
+  const on=splitTab===key;
+  return `<button type="button" role="tab" id="split-${key}" data-split="${key}" aria-selected="${on}" aria-controls="split-list" tabindex="${on?0:-1}">${fsFigures?'<b>'+view[key].length+'</b>':''}<span>${label}</span></button>`;
+ }).join('');
+ const label=todoLabels[splitTab],all='查看全部'+label;
+ const items=rows.length?rows.map(fsItem).join(''):`<div class="fs-none"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>暂无${label}${splitTab==='pre'||splitTab==='post'?'事项':''}</div>`;
+ return `<div class="split-tabs" role="tablist" aria-label="经营待办分类">${tabs}</div>
+  <div id="split-list" role="tabpanel" aria-labelledby="split-${splitTab}"><div class="fs-rows">${items}</div>
+  <button class="fs-all" type="button" data-ftodo="${splitTab}">${all} <i></i></button></div>`;
+}
+fsHome.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-split]');
+ if(tab)splitSelect(tab.dataset.split);
+});
+fsHome.addEventListener('keydown',e=>{
+ const tab=e.target.closest('[data-split]');
+ if(!tab)return;
+ const keys=Object.keys(todoLabels),idx=keys.indexOf(tab.dataset.split);
+ const n=({ArrowLeft:(idx+3)%4,ArrowRight:(idx+1)%4,Home:0,End:3})[e.key];
+ if(n!=null){e.preventDefault();splitSelect(keys[n])}
+});
+
 function fourActive(){return node('presentation').dataset.mode==='four'}
 function fourFocus(){
  if(!buyerCenter.hidden){(buyerCenter.querySelector('[data-route=inventory]')||buyerCenter).focus({preventScroll:true});return}
@@ -5257,6 +5357,11 @@ function fourComplete(key){
  }
 }
 function fourRoute(key){
+ if(splitMode()&&key==='split-transfer'){
+  fsBack=document.activeElement;
+  fourManageJump('goods','待处理','transfer');
+  openRoute('directory:item:transfer');return true;
+ }
  if(key==='switch'||key==='seller-center'||key==='fs-secondary'){
   const active=key==='switch';
   const restore=fsChild;
@@ -5343,7 +5448,9 @@ function fourPaint(view){
  const inbound=relevant('inbound','inbound-bond','defect','proof','inspection');
  if(pending.ready)inbound.splice(inbound[0]?.id==='inbound-bond'?1:0,0,{custom:true,title:'1 件商品入仓后待出价',note:'轻量缓震跑鞋 · 已通过查验',art:fsImg('runner'),act:'data-route="fs-checked"',action:'去出价'});
  if(pending.shipping)inbound.splice(inbound[0]?.id==='inbound-bond'?1:0,0,{custom:true,title:'1 单出价后待发货入仓',note:'户外斜挎包 · 按入仓单寄出',art:fsImg('bag'),act:'data-route="fs-transfer"',action:'去发货'});
- const rows={todo:view.key.slice(0,3),goods,orders:relevant('shipment','after-sale'),warehouse:inbound};
+ const split=splitMode()&&fsChosen==='todo';
+ if(split&&splitTab===null)splitTab=Object.keys(todoLabels).find(k=>view[k].length)||'key';
+ const rows={todo:view[split?splitTab:'key'].slice(0,3),goods,orders:relevant('shipment','after-sale'),warehouse:inbound};
  const a=(manager,filter='')=>'data-fmanage="'+manager+'" data-ffilter="'+filter+'"';
  const t=tab=>'data-ftodo="'+tab+'"';
  const orders=directoryRecords('orders');
@@ -5363,15 +5470,15 @@ function fourPaint(view){
  const act=fsChosen==='todo'?t('key'):a(fsChosen);
  const body=rows[fsChosen];
  fsHome.setAttribute('aria-labelledby','fs-tab-'+fsChosen);
- fsHome.innerHTML=(fsFigures?fsStats(stats[fsChosen]):'')+
+ fsHome.innerHTML=split?splitMarkup(view,body):(fsFigures?fsStats(stats[fsChosen]):'')+
   '<div class="fs-rows">'+(body.length?body.map(fsItem).join(''):fsRecords(fsChosen))+'</div>'+
   `<button class="fs-all" type="button" ${act}>${link[fsChosen]} <i></i></button>`;
  meetingOffers({opp:fresh});
- fsModule.hidden=!fresh.length;
+ fsModule.hidden=!fresh.length||(split&&splitTab==='opp');
  fsModule.querySelector('.meeting-only').textContent='更多经营机会';
  node('opp-all').textContent='全部机会';
  walkthrough.sync(body.length>0);
- node('variant-status').textContent=fsTitles[fsChosen]+'，'+body.length+' 条展示事项';
+ node('variant-status').textContent=(split?todoLabels[splitTab]:fsTitles[fsChosen])+'，'+body.length+' 条展示事项';
 }
 function fourPick(k){
  if(!fsTitles[k])return;
@@ -5424,7 +5531,7 @@ fsTabs.addEventListener('keydown',e=>{
 });
 const fsBoard=fsHome.closest('.fs-board');
 let fsTouch=null;
-fsBoard.addEventListener('touchstart',e=>{fsTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
+fsBoard.addEventListener('touchstart',e=>{fsTouch=e.touches.length===1&&!e.target.closest('.split-tabs')?e.touches[0]:null},{passive:true});
 fsBoard.addEventListener('touchend',e=>{
  const start=fsTouch;fsTouch=null;
  if(!start)return;
@@ -5755,6 +5862,7 @@ function fourManageJump(page,tab,id){
  managementView=page;
  startDirectory(page);
  managementFilter=tab;
+ if(splitGoodsQueue()&&id)dirOptions.related=id;
  renderManager();
  const target=id&&managerFeed.querySelector('.dir-product[data-route="directory:item:'+id+'"]');
  if(target)managerFeed.scrollTop=target.closest("article").getBoundingClientRect().top-managerFeed.getBoundingClientRect().top;
@@ -5820,7 +5928,7 @@ const fourManageCounts=(()=>{
  };
  renderDirectoryFeed=function(rows,reset=true){
   originalFeed(rows,reset);
-  if(!fourActive()||dirPage!=="goods"||!dirOptions.metric)return;
+  if(!fourActive()||dirPage!=="goods"||!dirOptions.metric||splitGoodsQueue())return;
   const filter=document.createElement("div");
   filter.className="dir-summary";
   filter.innerHTML='<b>'+dirOptions.metric+'</b><button type="button" class="text-link">清除筛选</button>';
@@ -5875,7 +5983,7 @@ const fourManageCounts=(()=>{
    if(row.id==="transfer"&&!state.fourSent)fields.push(["收货仓","廊坊仓 B 区 2 号收货口"],["入仓数量","1 件"]);
   }else fields.push([pending?"参考价":"当前售价","¥"+row.price],["库存",row.stock+" 件"]);
   return [warehouse?"入仓单详情":pending?"商品出价":row.id==="transfer"?"关联出价":"调价 / 管理库存",
-   (warehouse?"仓发管理":"在售管理")+" · "+row.tab,row.detail,fields,"仅模拟操作，不会实际出价或发货。"];
+   (warehouse?"仓发管理":"在售管理")+" · "+(splitMode()&&row.tab==="待处理"?(row.status==="待出价"?"入仓未出价":row.status):row.tab),row.detail,fields,"仅模拟操作，不会实际出价或发货。"];
  };
  renderRoute=function(key,entry,feedback){
   draw(key,entry,feedback);
@@ -5978,6 +6086,19 @@ const walkthrough=(()=>{
   setText('tech-secondary',sub);
   setText('tech-offer-text',fsModule.hidden?'没有需要新出价的商品时，首页隐藏这块内容。':'只推荐需要新出价的商品。还价、补货、调价在「在售商品」处理。');
   node('tech-offer-link').hidden=fsModule.hidden;
+  if(splitMode()){
+   if(fsChosen==='todo'){
+    const name=todoLabels[splitTab];
+    setText('tech-action',fsFigures?'首次选中第一个有内容的二级 Tab。点数字或名称切换。':'隐藏数字后，仍可点分类名称切换待办列表。');
+    const why={key:'优先展示紧急事项。处理完返回时，保留当前分类。',pre:'缴纳保证金、确认出价或处理入仓瑕疵，点卡片直接办理。',post:'集中处理退款审核和待缴款事项。',opp:'查看还价、补货、调价和新增出价机会。'};
+    setText('tech-primary',hasRows?why[splitTab]:'当前没有「'+name+'」事项，仍可切换其他分类。');
+    setText('tech-secondary','「查看全部'+name+'」进入待处理页的「'+name+'」。');
+    if(splitTab==='opp')setText('tech-offer-text','已在上方展示「成交机会」，下方整块收起，避免重复。');
+   }else if(fsChosen==='goods'){
+    setText('tech-primary','在售管理仅保留「出售中」「已售罄」「已取消」。');
+    setText('tech-secondary','「入仓未出价」直达商品清单。「待确认出价」在「售前准备」。');
+   }
+  }
   for(const btn of notes.querySelectorAll('[data-explain]'))btn.setAttribute('aria-pressed',String(btn.dataset.explain===fsChosen));
   drawSoon();
  }
@@ -6035,7 +6156,10 @@ const walkthrough=(()=>{
   const wasOpen=notes.classList.contains('is-open');
   if(wasOpen)showNotes(false,true);
   const target=targets[id];
-  if(id==='offers'&&target.hidden){drawSoon();return}
+  if(id==='offers'&&target.hidden){
+   if(splitMode()&&fsChosen==='todo'&&splitTab==='opp')locate('manage');
+   drawSoon();return
+  }
   const zoom=screenScroll.getBoundingClientRect().height/screenScroll.offsetHeight;
   const top=id==='tools'?screenScroll.scrollHeight:id==='offers'?
    screenScroll.scrollTop+(target.getBoundingClientRect().top-targets.account.getBoundingClientRect().bottom)/zoom-12:0;
@@ -6059,7 +6183,7 @@ const walkthrough=(()=>{
   showNotes(false);
   if(on){
    fsFigures=true;fsFrequent=true;
-   document.title='个卖首页改版 · 研发预评审';
+   document.title=splitMode()?'个卖首页改版 · 待办二级 Tab 版':'个卖首页改版 · 研发预评审';
   }else document.title=title;
  }
  notes.addEventListener('click',e=>{
@@ -6077,9 +6201,10 @@ const walkthrough=(()=>{
   const btn=e.target.closest('[data-version]');
   if(!btn)return;
   pop(null,true);
-  if(btn.dataset.version!=='tech'){
+  if(btn.getAttribute('aria-pressed')!=='true'){
    setPreviewMode(btn.dataset.version);
-   if(compactScreen.matches)showOptions(false,true);
+   if(active())switcher.focus({preventScroll:true});
+   else if(compactScreen.matches)showOptions(false,true);
    else node('mode-switch').querySelector('[aria-pressed=true]').focus({preventScroll:true});
   }
  });
@@ -6105,7 +6230,8 @@ const walkthrough=(()=>{
 
 const initialView=new URLSearchParams(location.search).get('view');
 const reviewFile=location.protocol==='file:'&&location.pathname.endsWith(encodeURIComponent('研发预评审版.html'));
-setPreviewMode(['tech','four','demo','review'].includes(initialView)?initialView:reviewFile?'tech':'four');
+const splitFile=location.protocol==='file:'&&location.pathname.endsWith(encodeURIComponent('经营待办二级Tab版.html'));
+setPreviewMode(['split','tech','four','demo','review'].includes(initialView)?initialView:splitFile?'split':reviewFile?'tech':'four');
 </script>
 </body>
 </html>
