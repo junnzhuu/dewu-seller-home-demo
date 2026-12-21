@@ -1839,6 +1839,111 @@ button:active{filter:brightness(.97)}
 #presentation:has(.is-market) #mobile-tools{display:none!important}
 
 </style>
+<style>
+/* Engineering walkthrough. The handset is the original interactive four-tab view. */
+#presentation:not(.technical) .tech-ui,
+#presentation.technical #demo-options,#presentation.technical #mobile-tools,
+#presentation.technical .tech-note-head,#presentation.technical .tech-notes-btn{display:none!important}
+#presentation .mode-switch{flex-wrap:wrap;max-width:100%}
+.technical{--accent-ink:#007b80;--accent-dot:#00b8b9;--head-ink:#19212a;--text-ink:#465260;--note-pad:2.25em;
+  --tech-size:clamp(14px,min(1.32vw,1.82vh),17px);--title-size:clamp(17px,min(1.6vw,2.29vh),21px)}
+.tech-ui{color:var(--head-ink);font-size:var(--tech-size);line-height:1.55;text-align:left;letter-spacing:0}
+.tech-ui button{display:inline-flex;align-items:center;justify-content:center;color:inherit;gap:7px;font:inherit;border:0;background:none;padding:0;border-radius:4px;white-space:nowrap;cursor:pointer;line-height:1.5}
+.tech-ui button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.tech-ui svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.tech-ui button:hover{color:var(--accent-ink)}
+.tech-head,.tech-title,.tech-actions{display:flex;align-items:center}
+.tech-head{position:relative;z-index:10;width:100%;justify-content:space-between;gap:12px;border-bottom:1px solid #dce3e8;color:#18212c;font-size:14px}
+.tech-title{gap:15px;flex-shrink:0}
+.tech-title h1{margin:0;font-size:clamp(21px,1.85vw,26px);letter-spacing:-.025em;line-height:1.35;font-weight:690}
+.tech-title h1:after{content:"";display:inline-block;margin-left:16px;background:#cdd6dc;width:1px;height:.8em;vertical-align:-.035em}
+.tech-head .tech-switch{color:var(--accent-ink);font-weight:600;gap:6px;line-height:32px;font-size:15px}
+.tech-switch svg,.tech-pop svg{width:15px;height:15px}
+.tech-switch[aria-expanded=true] svg{transform:rotate(180deg)}
+.tech-actions{gap:9px;color:#394956}
+.tech-actions button{padding:7px 10px;font-weight:500;gap:6px;border-radius:6px}
+.tech-actions button:last-child{margin-right:-8px}
+.tech-actions button:is(:hover,[aria-expanded=true]){background:#e1eeee;color:#006e72}
+.tech-mock{font-size:12.5px;color:#667685;padding-right:18px;margin-right:2px;border-right:1px solid #d6dee3}
+.tech-pop{position:absolute;top:calc(100% - 5px);z-index:12;box-shadow:0 10px 35px #243e5518,0 1px 4px #182b3c09;background:#fff;border:1px solid #dfe5e9;border-radius:12px;padding:6px}
+#tech-versions{left:calc(6em + 5.5vw);width:160px;max-width:calc(100% - 15px)}
+#tech-versions button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:9px 12px;font-size:14px}
+#tech-versions button:hover,#tech-versions button[aria-pressed=true]{color:var(--accent-ink);background:#eaf8f7}
+#tech-settings{right:0;width:min(380px,100%);padding:18px 19px;display:grid;gap:16px;max-height:calc(100dvh - 72px);overflow:auto}
+#tech-settings [role=group]>div{display:flex;gap:3px;background:#f1f4f6;border-radius:7px;margin-top:7px;padding:3px}
+#tech-settings button{padding:8px 2px;color:#4b5966;flex:1;font-size:13px}
+#tech-settings button[aria-pressed=true]{background:white;color:var(--accent-ink);font-weight:600;box-shadow:0 1px 4px #1d3d541a}
+#tech-settings p{color:#687885;font-size:12px;margin:0}
+#tech-lines{position:absolute;display:block;top:0;left:0;pointer-events:none;z-index:3;overflow:visible}
+#tech-lines path{fill:none;stroke:#85c2c5;stroke-width:1.25}
+#tech-lines circle{fill:var(--accent-dot);stroke:white;stroke-width:1.7}
+#tech-notes{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#tech-notes h2{font-size:var(--title-size);font-weight:660;line-height:1.4;letter-spacing:0;margin:0 0 .2em}
+#tech-notes h2 button{position:relative;line-height:1.4;display:flex;gap:0;justify-content:flex-start}
+#tech-notes h2 span{width:var(--note-pad);font:600 var(--tech-size)/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--accent-ink);text-align:left;letter-spacing:.012em}
+#tech-notes p{margin:0 0 0 var(--note-pad);color:var(--text-ink);line-height:1.6;text-wrap:pretty}
+#tech-notes p+p{margin-top:1px}
+#tech-notes h2 small{display:inline-flex;align-items:center;margin-left:12px;gap:3px;font-size:12px;color:var(--accent-ink);font-weight:500}
+#tech-notes h2 small svg{width:13px;height:13px}
+.tech-tabs{margin:clamp(6px,1.25vh,13px) 0 0 var(--note-pad);display:flex;gap:0;align-items:center;border-radius:7px;background:#e9eef2;padding:3px}
+.tech-tabs button{position:relative;flex:1;padding:clamp(4px,.6vh,8px) 0;font-size:.925em;font-weight:500;color:#52616e}
+.tech-tabs button[aria-pressed=true]{background:#fff;box-shadow:0px 1px 3px #0a314118;color:#007b80;font-weight:650;border-radius:5px}
+.tech-tabs button:hover{color:#006d70}
+.tech-tab-note{position:relative;margin-top:clamp(6px,1vh,12px)}
+#tech-notes .tech-tab-note p{color:#364955}
+@media(min-width:721px){
+ #presentation.technical{
+  --tech-head:clamp(52px,7.6dvh,76px);--gutter:clamp(12px,2.5dvh,30px);
+  --usable:clamp(565px,calc(100dvh - var(--tech-head) - 2 * var(--gutter)),990px);
+  --device:min(39.5vw,calc(var(--usable) * 418 / 890));--space:clamp(56px,7.55vw,130px);
+  position:relative;align-content:center;align-items:start;min-height:100dvh;
+  display:grid;padding:0 clamp(20px,3.2vw,55px) var(--gutter);
+  grid-template-columns:var(--device) minmax(0,clamp(488px,41.5vw,600px));grid-template-rows:var(--tech-head) auto;
+  gap:var(--gutter) var(--space);justify-content:center;max-width:none;margin:0;
+  background:radial-gradient(ellipse 520px 84% at calc(50% - 330px) 49%,#e9f3f4 0%,transparent 96%),#f7f9fa;
+ }
+ body:has(.technical){background:#f7f9fa}
+ .technical .tech-head{grid-row:1;grid-column:1/-1;align-self:stretch}
+ .technical .device-stage{grid-row:2;grid-column:1;position:sticky;top:12px;align-self:start}
+ #tech-notes{grid-row:2;grid-column:2;align-self:stretch;padding:clamp(5px,3.25vh,36px) 0 clamp(4px,1.8vh,20px)}
+}
+@media(min-width:721px) and (max-width:940px){
+ #presentation.technical{--space:5.75vw;--device:min(38vw,calc(var(--usable) * 418 / 890));--note-pad:1.95em;--tech-size:clamp(13px,1.63vw,14px);padding-inline:2.7vw}
+ .tech-actions{gap:3px}
+ #tech-notes{padding:5px 0;gap:10px}
+ .tech-mock{display:none}
+}
+@media(min-width:721px) and (max-height:755px){
+ #presentation.technical{--tech-size:clamp(13px,2vh,14.75px);--title-size:17.5px;--gutter:12px;--tech-head:52px}
+ #tech-notes{padding:8px 0 6px;gap:9px}
+ .tech-tabs{margin-top:6px}
+ .tech-tabs button{padding-block:4px}
+ .tech-tab-note{margin-top:6px}
+}
+@media(max-width:720px){
+ #presentation.technical{--tech-size:14px;--title-size:17px;--note-pad:1.9em;position:relative;background:#f7f9fa}
+ #presentation.technical .tech-head{order:-1;padding:0 10px;min-height:46px;background:#f7f9fa;gap:4px}
+ .tech-title h1,.tech-mock,.tech-actions button>span,#tech-lines{display:none}
+ .tech-actions{gap:4px}
+ .tech-actions button{padding:6px 7px;min-height:36px;font-size:13px}
+ .tech-head .tech-switch{font-size:14px;min-height:40px;gap:2px}
+ .tech-actions button:last-child{margin-right:-4px}
+ #presentation.technical .tech-notes-btn{display:flex!important;background:#e1f3f3;color:#006c72;font-weight:600;padding:4px 9px}
+ #tech-versions{left:8px}
+ #tech-settings{width:calc(100% - 12px);right:6px;padding:15px 10px}
+ #tech-settings button{font-size:clamp(11px,3.2vw,13px)}
+ #presentation.technical #tech-notes:not(.is-open){display:none}
+ #tech-notes{position:absolute;inset:0;z-index:20;background:#fafbfc;padding:0 16px max(26px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;gap:21px;justify-content:flex-start}
+ #presentation.technical .tech-note-head{position:sticky;top:0;z-index:2;display:flex!important;align-items:center;justify-content:space-between;padding-block:11px;background:#fafbfc;border-bottom:1px solid #dce5ea;font-size:17px}
+ #tech-dismiss{color:var(--accent-ink);font-size:14px;min-height:32px}
+ .tech-tabs button{min-height:36px;font-size:clamp(12px,3.2vw,14px)}
+ #tech-notes .tech-tabs{margin-left:0}
+ #tech-notes h2{margin-bottom:5px}
+}
+
+
+#tech-notes h2 #tech-kind{margin-left:10px;font-size:12px;font-weight:400;color:#617380}
+</style>
 </head>
 <body>
 <main class="shell" id="presentation" data-mode="four" data-edition="meeting">
@@ -1848,6 +1953,7 @@ button:active{filter:brightness(.97)}
   <div class="preview-heading">
    <h1>个卖中心首页</h1>
    <div class="mode-switch" id="mode-switch" role="group" aria-label="页面版本">
+    <button type="button" data-mode-choice="tech" aria-pressed="false">研发预评审</button>
     <button type="button" data-mode-choice="four" aria-pressed="true">四 Tab 版</button><button type="button" data-mode-choice="demo" aria-pressed="false">原演示版</button>
     <button type="button" data-mode-choice="review" aria-pressed="false">评审初稿</button>
    </div>
@@ -2042,6 +2148,70 @@ button:active{filter:brightness(.97)}
    </ol>
   </details>
   <p>待办按任务卡计数，单据数和金额随模拟操作更新。消息场景参考 2026.09.10–12.08 的公告与铃铛盘点，具体接入范围待确认。</p>
+ </section>
+</aside>
+<header class="tech-ui tech-head">
+ <div class="tech-title">
+  <h1>个卖首页改版</h1>
+  <button id="tech-switch" class="tech-switch" aria-expanded="false" aria-controls="tech-versions">研发预评审<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+ </div>
+ <div class="tech-actions">
+  <span class="tech-mock">点击标题定位模块　·　数据为模拟</span>
+  <button class="tech-notes-btn" id="tech-notes-btn" aria-controls="tech-notes" aria-expanded="false">模块说明</button>
+  <button id="tech-settings-btn" aria-label="演示设置" title="演示设置" aria-controls="tech-settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>演示设置</span></button>
+  <button id="tech-reset" title="重置到初始场景" aria-label="重置演示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.3 10.3A8.2 8.2 0 1 1 5.5 17"/></svg><span>重置</span></button>
+ </div>
+ <div class="tech-pop" id="tech-versions" role="group" aria-label="切换演示版本" hidden>
+  <button data-version="tech" aria-pressed="true">研发预评审<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 8 4 4 8-8"/></svg></button>
+  <button data-version="four">四 Tab 版</button>
+  <button data-version="demo">原演示版</button>
+  <button data-version="review">评审初稿</button>
+ </div>
+ <div class="tech-pop" id="tech-settings" aria-label="演示设置" role="group" hidden>
+   <div role="group" aria-label="卖家场景"><b>卖家场景</b><div>
+    <button data-scenario="fulfill">有待办和机会</button><button data-scenario="opportunities">仅新增出价</button><button data-scenario="empty">无待办和机会</button>
+   </div></div>
+   <div role="group" aria-label="经营数据"><b>经营数据</b><div><button data-active-seller="yes">活跃卖家</button><button data-active-seller="no">低频卖家</button></div></div>
+   <div role="group" aria-label="管理区数量"><b>管理区数量</b><div><button data-fig="yes">显示数字</button><button data-fig="no">隐藏数字</button></div></div>
+   <p>用于对比展示效果，卖家分层标准待定。</p>
+ </div>
+</header>
+<svg class="tech-ui" id="tech-lines" aria-hidden="true"></svg>
+<aside class="tech-ui" id="tech-notes" aria-label="首页模块说明">
+ <div class="tech-note-head"><b>首页模块说明</b><button id="tech-dismiss" aria-label="关闭模块说明">返回演示 ×</button></div>
+ <section data-note="account">
+  <h2><button data-locate="account"><span>01</span>商家信息</button></h2>
+  <p>查看体验分、费率和通知，也可切回买家「我」页。</p>
+ </section>
+ <section data-note="trade">
+  <h2><button data-locate="trade"><span>02</span>经营数据<small id="tech-kind"></small></button></h2>
+  <p id="tech-period"></p>
+  <p>点数字看交易概览，点「结算账单」按月对账。</p>
+ </section>
+ <section data-note="manage">
+  <h2><button data-locate="manage"><span>03</span>经营管理</button></h2>
+  <p id="tech-action"></p>
+  <div class="tech-tabs" role="group" aria-label="切换经营管理说明">
+   <button data-explain="todo">经营待办</button>
+   <button data-explain="goods">在售商品</button>
+   <button data-explain="orders">订单管理</button>
+   <button data-explain="warehouse">仓发管理</button>
+  </div>
+  <div class="tech-tab-note" aria-live="polite" aria-atomic="true"><p id="tech-primary"></p><p id="tech-secondary"></p></div>
+ </section>
+ <section data-note="offers">
+  <h2><button data-locate="offers"><span>04</span>更多经营机会</button></h2>
+  <p id="tech-offer-text"></p>
+  <p id="tech-offer-link">「全部机会」进入「待处理 → 成交机会」，数据来自个卖商机。</p>
+ </section>
+ <section data-note="tools">
+  <h2><button data-locate="tools"><span>05</span>常用工具与商家课堂<small id="tech-more">下滑查看<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11m-5-5 5 5 5-5"/></svg></small></button></h2>
+  <p>查仓储余额、申请上架，或查看调价等操作教程。</p>
+ </section>
+ <section data-note="bar">
+  <h2><button data-locate="bar"><span>06</span>底部操作栏</button></h2>
+  <p>底栏固定，点「在售」「订单」「仓发」直达管理页。</p>
+  <p>「搜商品」打开购买推荐页，「我要出售」直接选品出价。</p>
  </section>
 </aside>
 <div class="device-stage">
@@ -4285,7 +4455,7 @@ function sizePresentation() {
  stage.style.setProperty("--scale", stage.getBoundingClientRect().width / 418);
  const modal = compactScreen.matches && !comparePanel.hidden;
  const options = compactScreen.matches && node("presentation").classList.contains("show-options");
- stage.inert=modal||options;
+ stage.inert=modal||options||node('tech-notes').classList.contains('is-open');
  optionsPanel.inert=modal;
  toolsBar.inert=modal||options;
 }
@@ -4980,15 +5150,17 @@ const v5Detail=(()=>{
 function inDemoMode(){
  return node("presentation").dataset.mode==="demo";
 }
-function setPreviewMode(mode){
+function setPreviewMode(version){
+ const tech=version==='tech',mode=tech?'four':version;
  shopping.close(false);
+ walkthrough.present(tech);
  if(compactScreen.matches && mode==="four")showOptions(false);
  fourPrepMode(mode);
  const shell=node("presentation"), demo=mode==="demo";
  if(!comparePanel.hidden)setComparison(false);
  shell.dataset.mode=mode;
  for(const button of node("mode-switch").querySelectorAll("[data-mode-choice]"))
-  button.setAttribute("aria-pressed",String(button.dataset.modeChoice===mode));
+  button.setAttribute("aria-pressed",String(button.dataset.modeChoice===version));
  for(const button of shell.querySelectorAll("[data-scenario],[data-edition-choice]"))
   button.disabled=demo;
  for(const detail of optionsPanel.querySelectorAll("details[open]"))detail.open=false;
@@ -4999,12 +5171,18 @@ function setPreviewMode(mode){
  switchScenario("fulfill",true);
  setDataLayout(demo?"entry":"top",false);if(fourActive())fourPaint(meetingView());
  optionsPanel.scrollTop=0;
+ sizePresentation();
+ const url=new URL(location.href);
+ if(version==='tech'||url.searchParams.has('view')||reviewFile){
+  url.searchParams.set('view',version);
+  if(url.href!==location.href&&url.protocol.startsWith('http'))history.replaceState(history.state,'',url);
+ }
 }
 node("mode-switch").addEventListener("click",event=>{
  const button=event.target.closest("[data-mode-choice]");
- if(!button||button.dataset.modeChoice===node("presentation").dataset.mode)return;
+ if(!button||button.getAttribute("aria-pressed")==="true")return;
  setPreviewMode(button.dataset.modeChoice);
- button.focus({preventScroll:true});
+ (walkthrough.active()?node('tech-switch'):button).focus({preventScroll:true});
  node("variant-status").textContent="已切换至"+button.textContent;
 });
 
@@ -5192,6 +5370,7 @@ function fourPaint(view){
  fsModule.hidden=!fresh.length;
  fsModule.querySelector('.meeting-only').textContent='更多经营机会';
  node('opp-all').textContent='全部机会';
+ walkthrough.sync(body.length>0);
  node('variant-status').textContent=fsTitles[fsChosen]+'，'+body.length+' 条展示事项';
 }
 function fourPick(k){
@@ -5761,7 +5940,172 @@ const fourManageCounts=(()=>{
 node("seller-score-value").textContent = experienceScore + " 分";
 renderTradeData();
 installTaskGuide();
-setPreviewMode("four");
+// Keep the review independent from the business state. The original handset owns every action.
+const walkthrough=(()=>{
+ const shell=node('presentation'),notes=node('tech-notes'),lines=node('tech-lines');
+ const settingsButton=node('tech-settings-btn'), switcher=node('tech-switch'),more=node('tech-more');
+ const notesButton=node('tech-notes-btn'),bar=shell.querySelector('.tech-head');
+ const versions=node('tech-versions');
+ const title=document.title;
+ const active=()=>shell.classList.contains('technical');
+ const targets={account:screenScroll.querySelector('.account'),trade:screenScroll.querySelector('.fs-trade'),
+  manage:screenScroll.querySelector('.fs-board'),offers:fsModule,tools:node('tools-title').closest('.panel'),bar:node('fs-bar')};
+ const labels=Object.fromEntries([...notes.querySelectorAll('[data-locate]')].map(el=>[el.dataset.locate,el]));
+ const views={
+  todo:['先列出最紧急的事项，标明剩余时间和逾期影响。','点「去发货」处理订单，点「查看全部待办」进入待处理页。','仍可点「查看全部待办」进入待处理页，或切换其他 Tab。'],
+  goods:['优先展示还价、补货和调价提醒。没有提醒时列出在售商品。','点「入仓未出价」找到查验通过、还没出价的商品。','展示在售商品，仍可进在售管理调价或改库存。'],
+  orders:['优先处理发货和退款。没有待办时展示历史订单。','可按待发货、已发货、交易成功、交易关闭查看订单。','展示历史订单，仍可进订单管理查全部订单。'],
+  warehouse:['商品入仓查验通过后，提醒卖家出价。','出价后需要寄仓的，提醒卖家按入仓单发货。','展示入仓记录，仍可进仓发管理查看进度。']
+ };
+ let frame=0,current=null;
+ function busy(){
+  return [buyerCenter,manager,todoCenter,overlay,node('v5-detail'),node('purchase-home'),node('sell-flow')].some(el=>!el.hidden);
+ }
+ function setText(id,value){
+  const el=node(id);
+  if(el.textContent!==value)el.textContent=value;
+ }
+ function sync(hasRows){
+  if(!active())return;
+  setText('tech-kind',fsFrequent?'活跃卖家示例':'低频卖家示例');
+  setText('tech-period',fsFrequent?'展示今日成交额、订单数和退款额，另列本月成交额。':'按本月累计展示成交金额、订单数和退款金额。');
+  setText('tech-action',fsFigures?'切换 Tab 不跳页。点数字看对应清单，每栏都能查看全部。':'切换 Tab 不跳页。隐藏数字后，每栏仍能查看全部。');
+  const copy=views[fsChosen];
+  setText('tech-primary',hasRows?copy[0]:['当前没有重要待办。','当前没有需要处理的在售商品。','当前没有待发货或待退款的订单。','当前没有需要处理的仓发事项。'][Object.keys(views).indexOf(fsChosen)]);
+  let sub=hasRows?copy[1]:copy[2];
+  if(hasRows&&fsChosen==='goods'&&!fsFigures)sub='也可以进入在售管理，自己选商品、改价格或库存。';
+  if(hasRows&&fsChosen==='todo'&&!ordersFor('shipment').length)sub='点「查看全部待办」进入待处理页，查看其余事项。';
+  setText('tech-secondary',sub);
+  setText('tech-offer-text',fsModule.hidden?'没有需要新出价的商品时，首页隐藏这块内容。':'只推荐需要新出价的商品。还价、补货、调价在「在售商品」处理。');
+  node('tech-offer-link').hidden=fsModule.hidden;
+  for(const btn of notes.querySelectorAll('[data-explain]'))btn.setAttribute('aria-pressed',String(btn.dataset.explain===fsChosen));
+  drawSoon();
+ }
+ function drawSoon(){
+  if(!active()||frame)return;
+  frame=requestAnimationFrame(draw);
+ }
+ function draw(){
+  frame=0;
+  if(!active())return;
+  const off=busy(),mobile=compactScreen.matches;
+  if(mobile||off){lines.replaceChildren();more.hidden=mobile;return}
+  const main=shell.getBoundingClientRect(),pc=stage.getBoundingClientRect(),sc=screenScroll.getBoundingClientRect();
+  const edge=targets.account.getBoundingClientRect().bottom;
+  const start=pc.right+4,end=notes.getBoundingClientRect().left-12;
+  const markup=[];
+  let toolsVisible=false;
+  for(const [id,el] of Object.entries(targets)){
+   if(el.hidden)continue;
+   const r=el.getBoundingClientRect(),label=labels[id].getBoundingClientRect();
+   const fixed=id==='account'||id==='bar';
+   const high=fixed?r.top:Math.max(edge,r.top),low=fixed?r.bottom:Math.min(sc.bottom,r.bottom);
+   if(low-high<18)continue;
+   const y2=label.top+label.height*.5-main.top;
+   const ref=['manage','offers','tools'].includes(id) ? .15 : .5;
+   const y=Math.min(low-8,Math.max(high+8,r.top+r.height*ref))-main.top;
+   const x=start-main.left,x2=end-main.left,gap=x2-x;
+   if(id==='tools')toolsVisible=true;
+   markup.push(`<path d="M${x} ${y} H${x+gap*.14} C${x+gap*.48} ${y} ${x+gap*.5} ${y2} ${x+gap*.86} ${y2} H${x2}"/><circle cx="${x}" cy="${y}" r="4.25"/>`);
+  }
+  more.hidden=toolsVisible;
+  lines.setAttribute('width',main.width);
+  lines.setAttribute('height',main.height);
+  lines.innerHTML=markup.join('');
+ }
+ function showNotes(on,restore=false){
+  const open=!!on&&compactScreen.matches;
+  notes.classList.toggle('is-open',open);
+  notesButton.setAttribute('aria-expanded',String(open));
+  if(active()&&open){
+   stage.inert=bar.inert=true;
+   node('tech-dismiss').focus({preventScroll:true});
+  }else{
+   bar.inert=false;sizePresentation();
+   if(restore)notesButton.focus({preventScroll:true});
+  }
+ }
+ function locate(id,tab){
+  const secondary=busy();
+  if(secondary){
+   shopping.close(false);closeSellFlow(false);v5Detail.close();leaveManager(false);
+   leaveTodoCenter(false);closeDrawer(false);setBuyerView(false,false);
+  }
+  if(tab)fourPick(tab);
+  const wasOpen=notes.classList.contains('is-open');
+  if(wasOpen)showNotes(false,true);
+  const target=targets[id];
+  if(id==='offers'&&target.hidden){drawSoon();return}
+  const zoom=screenScroll.getBoundingClientRect().height/screenScroll.offsetHeight;
+  const top=id==='tools'?screenScroll.scrollHeight:id==='offers'?
+   screenScroll.scrollTop+(target.getBoundingClientRect().top-targets.account.getBoundingClientRect().bottom)/zoom-12:0;
+  if(id!=='bar')screenScroll.scrollTo({top,behavior:'instant'});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   target.animate([{outline:'2px solid #00a7ab',outlineOffset:'-2px'},{outline:'2px solid transparent',outlineOffset:'-2px'}],{duration:1000,easing:'ease-in'});
+  }
+  drawSoon();
+ }
+ function pop(button=null,focus=false){
+  for(const btn of [settingsButton,switcher]){
+   const el=node(btn.getAttribute('aria-controls'));
+   el.hidden=button!==btn;
+   btn.setAttribute('aria-expanded',String(button===btn));
+  }
+  if(focus&&current)current.focus({preventScroll:true});
+  current=button;
+ }
+ function present(on){
+  pop();shell.classList.toggle('technical',on);
+  showNotes(false);
+  if(on){
+   fsFigures=true;fsFrequent=true;
+   document.title='个卖首页改版 · 研发预评审';
+  }else document.title=title;
+ }
+ notes.addEventListener('click',e=>{
+  const to=e.target.closest('[data-locate]'),tab=e.target.closest('[data-explain]');
+  if(to)locate(to.dataset.locate);
+  if(tab)locate('manage',tab.dataset.explain);
+ });
+ for(const button of [settingsButton,switcher])button.addEventListener('click',()=>pop(current===button?null:button));
+ notesButton.addEventListener('click',()=>{pop();showNotes(true)});
+ node('tech-dismiss').addEventListener('click',()=>showNotes(false,true));
+ node('tech-reset').addEventListener('click',()=>{
+  pop();fsFigures=true;fsFrequent=true;switchScenario('fulfill');screenScroll.scrollTop=0;drawSoon();
+ });
+ versions.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-version]');
+  if(!btn)return;
+  pop(null,true);
+  if(btn.dataset.version!=='tech'){
+   setPreviewMode(btn.dataset.version);
+   if(compactScreen.matches)showOptions(false,true);
+   else node('mode-switch').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  }
+ });
+ document.addEventListener('click',e=>{
+  if(current&&!node(current.getAttribute('aria-controls')).contains(e.target)&&!current.contains(e.target))pop();
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||!active()||(!current&&!notes.classList.contains('is-open')))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(current)pop(null,true);else showNotes(false,true);
+ },true);
+ compactScreen.addEventListener('change',()=>{if(active()){pop();showNotes(false);drawSoon()}});
+ screenScroll.addEventListener('scroll',drawSoon,{passive:true});
+ window.addEventListener('scroll',drawSoon,{passive:true});
+ window.addEventListener('resize',drawSoon);
+ const layoutObserver=new ResizeObserver(drawSoon);
+ for(const el of [stage,notes,...Object.values(targets)])layoutObserver.observe(el);
+ const layerObserver=new MutationObserver(drawSoon);
+ for(const el of [buyerCenter,todoCenter,manager,overlay,node('v5-detail'),node('sell-flow'),node('purchase-home')])
+  layerObserver.observe(el,{attributeFilter:['hidden']});
+ return {active,sync,present};
+})();
+
+const initialView=new URLSearchParams(location.search).get('view');
+const reviewFile=location.protocol==='file:'&&location.pathname.endsWith(encodeURIComponent('研发预评审版.html'));
+setPreviewMode(['tech','four','demo','review'].includes(initialView)?initialView:reviewFile?'tech':'four');
 </script>
 </body>
 </html>
